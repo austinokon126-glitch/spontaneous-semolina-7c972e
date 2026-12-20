@@ -28,6 +28,18 @@ video.preview,.mediaBox video{width:100%;max-width:360px;border-radius:14px;disp
 .selfieVideo,.selfiePreview{width:100%;max-width:320px;aspect-ratio:1/1;object-fit:cover;border-radius:16px;background:#000;display:block;margin:8px 0}
 .selfieVideo{transform:scaleX(-1)}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
+.tabs{display:flex;gap:8px;margin-bottom:16px}.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font-weight:750;cursor:pointer;color:var(--ink)}.tab.active{background:var(--purple);border-color:var(--purple);color:#fff}
+.badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:#d8b35e;color:#211033;font-size:.78rem;text-align:center;margin-left:4px}
+.clist{display:grid;gap:10px;margin-bottom:18px}.crow{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff;width:100%;text-align:left;color:var(--ink)}button.crow{cursor:pointer}button.crow:hover{border-color:var(--violet)}
+.mini{flex:none;width:46px;height:46px;border-radius:50%;object-fit:cover;background:var(--lav);color:var(--purple);display:flex;align-items:center;justify-content:center;font-weight:800}
+.cinfo{flex:1;min-width:0}.cinfo strong{display:block}.cinfo span{display:block;color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow{flex-wrap:wrap}.crow .btn{padding:8px 14px;font-size:.88rem}.crow .btns{display:flex;gap:8px;flex:none}@media(max-width:520px){.crow .btns{width:100%}.crow .btns .btn{flex:1}}
+.chatHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.chatHead .small{padding:6px 12px;font-size:.82rem}
+.chatLog{height:min(55vh,460px);overflow-y:auto;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--lav);display:flex;flex-direction:column;gap:8px}
+.bubble{max-width:82%;padding:9px 13px;border-radius:16px;background:#fff;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}.bubble.me{align-self:flex-end;background:var(--purple);border-color:var(--purple);color:#fff}
+.bubble time{display:block;font-size:.72rem;opacity:.7;margin-top:3px}
+.chatForm{display:flex;gap:10px;margin-top:12px;align-items:flex-end}.chatForm textarea{flex:1;padding:12px 13px;border:1px solid #d8cfe1;border-radius:11px;resize:none}
+.cbox{margin-top:10px}.cbox .btn[disabled]{opacity:.6;cursor:default}
 </style>
 </head>
 <body>
@@ -62,7 +74,22 @@ video.preview,.mediaBox video{width:100%;max-width:360px;border-radius:14px;disp
 <p id="discoverStatus" class="small" role="status" aria-live="polite"></p>
 </div></div></section></div>
 
-<div class="page" id="messages"><div class="pageTop"><div class="wrap"><div class="kicker">Your conversations</div><h2>Messages</h2><p>Private conversations will be available after the secure messaging service is configured.</p></div></div><section class="section"><div class="wrap"><div class="panel"><h3>Messaging is not open yet</h3><p class="muted">No sample conversations are shown, and this page will not pretend a message has been sent. Secure conversations require verified member profiles, conversation permissions, database policies and abuse-reporting tools.</p><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a></div></div></section></div>
+<div class="page" id="messages"><div class="pageTop"><div class="wrap"><div class="kicker">Your conversations</div><h2>Messages</h2><p>Chat privately with members who have accepted your request. Be kind, be honest, and never share money or passwords.</p></div></div><section class="section"><div class="wrap">
+<div id="msgGate" class="panel" hidden><h3 id="msgGateTitle">Take the selfie check first</h3><p class="muted" id="msgGateText"></p><p id="msgGateLink"><a class="btn" href="#profile" data-page="profile">Go to my profile</a></p></div>
+<div id="msgMain" hidden>
+<div id="msgLists">
+<div class="tabs" role="tablist"><button type="button" class="tab active" id="tabChats" role="tab" aria-selected="true">Chats</button><button type="button" class="tab" id="tabReq" role="tab" aria-selected="false">Requests <span id="reqCount" class="badge" hidden>0</span></button></div>
+<div id="chatsPane"><div id="chatList" class="clist"></div><p id="chatsEmpty" class="muted" hidden>No chats yet. Find someone in Discover and tap Connect. When they accept, your chat opens here.</p></div>
+<div id="reqPane" hidden><h3>Received</h3><div id="reqIn" class="clist"></div><p id="reqInEmpty" class="muted" hidden>No requests waiting for you.</p><h3>Sent</h3><div id="reqOut" class="clist"></div><p id="reqOutEmpty" class="muted" hidden>You have no requests waiting for an answer.</p></div>
+</div>
+<div id="chatView" class="panel" hidden>
+<div class="chatHead"><button type="button" class="btn outline" id="chatBack" style="color:var(--purple)">&larr; Back</button><strong id="chatName"></strong><button type="button" class="btn outline small" id="chatEnd" style="color:#a02323">End chat</button></div>
+<div id="chatLog" class="chatLog" aria-live="polite"></div>
+<form id="chatForm" class="chatForm"><textarea id="chatInput" maxlength="1000" rows="2" aria-label="Your message" placeholder="Write a kind message…"></textarea><button class="btn" id="chatSend" type="submit">Send</button></form>
+<p id="chatStatus" class="small" role="status" aria-live="polite"></p>
+</div>
+<p id="msgStatus" class="small" role="status" aria-live="polite"></p>
+</div></div></section></div>
 
 <div class="page" id="welcome"><div class="pageTop"><div class="wrap"><div class="kicker">Your space</div><h2>Welcome, <span id="welcomeName">member</span>.</h2><p id="welcomeNote">You are logged in to Aveli.</p></div></div><section class="section"><div class="wrap"><div class="grid3"><article class="card"><h3>Your account</h3><p>Signed in as <strong id="welcomeEmail"></strong>.</p></article><article class="card"><h3>Next steps</h3><p>1. Take the selfie check. 2. Complete your profile with a photo and a short video. 3. Browse members in Discover. Private messaging is still being prepared.</p></article><article class="card"><h3>Stay safe</h3><p>Read our safety principles and community standards.</p><p><a href="#safety" data-page="safety">Safety centre →</a></p></article></div><p style="margin-top:22px"><a class="btn" href="#profile" data-page="profile">Complete my profile</a> <button class="btn outline" type="button" data-signout style="color:var(--purple)">Log out</button></p></div></section></div>
 
@@ -110,7 +137,7 @@ video.preview,.mediaBox video{width:100%;max-width:360px;border-radius:14px;disp
 <script>
 const pages=[...document.querySelectorAll('.page')];
 const authPages=['messages','welcome','profile'];
-let signedIn=false,appReady=false,currentUser=null,myProfile=null,myStatus='none',cameraStream=null,selfieBlob=null,discoverList=[];
+let signedIn=false,appReady=false,currentUser=null,myProfile=null,myStatus='none',cameraStream=null,selfieBlob=null,discoverList=[],connMap={},connList=[],openChat=null,chatTimer=null,chatSig='',pendingOpenId=null,pendingTab=null;
 function currentId(){const h=location.hash.slice(1);return h.split('&')[0].split('?')[0]}
 function showPage(id){
   let target=document.getElementById(id);
@@ -123,6 +150,8 @@ function showPage(id){
   window.scrollTo({top:0,behavior:'auto'});
   if(appReady){
     if(id!=='profile')stopCamera();
+    if(id!=='messages')stopChatPoll();
+    if(id==='messages')loadMessages();
     if(id==='profile')loadMyProfile();
     if(id==='discover')loadDiscover();
   }
@@ -505,6 +534,7 @@ async function loadDiscover(){
     if(!s.error&&s.data)s.data.forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl});
   }
   discoverList=rows.map(r=>({...r,photoUrl:urls[r.photo_path]||null}));
+  await loadConnections();
   renderMembers();
 }
 function renderMembers(){
@@ -532,7 +562,7 @@ function renderMembers(){
     [m.connection_goal,m.country].filter(Boolean).forEach(t=>{const c=document.createElement('span');c.className='chip';c.textContent=t;chips.appendChild(c)});
     body.appendChild(chips);
     if(m.video_path){
-      const actions=document.createElement('div');actions.className='actions';
+      const vbox=document.createElement('div');vbox.className='actions';
       const b=document.createElement('button');b.type='button';b.className='btn outline';b.style.color='var(--purple)';
       b.textContent='Watch introduction';
       b.addEventListener('click',async()=>{
@@ -540,10 +570,11 @@ function renderMembers(){
         const url=await signedUrl('profile-videos',m.video_path);
         if(!url){b.disabled=false;b.textContent='Could not load. Try again';return}
         const v=document.createElement('video');v.className='preview';v.controls=true;v.playsInline=true;v.src=url;
-        actions.replaceChildren(v);v.play().catch(()=>{});
+        vbox.replaceChildren(v);v.play().catch(()=>{});
       });
-      actions.appendChild(b);body.appendChild(actions);
+      vbox.appendChild(b);body.appendChild(vbox);
     }
+    if(myStatus==='approved')body.appendChild(connectBox(m));
     art.appendChild(body);grid.appendChild(art);
   });
   st.textContent=discoverList.length===0
@@ -552,5 +583,204 @@ function renderMembers(){
 }
 byId('dsGoal').addEventListener('change',renderMembers);
 byId('dsSearch').addEventListener('input',renderMembers);
+
+// ---------- connections and chat ----------
+function showTab(which){
+  const chats=which==='chats';
+  byId('chatsPane').hidden=!chats;byId('reqPane').hidden=chats;
+  byId('tabChats').classList.toggle('active',chats);byId('tabReq').classList.toggle('active',!chats);
+  byId('tabChats').setAttribute('aria-selected',String(chats));byId('tabReq').setAttribute('aria-selected',String(!chats));
+}
+byId('tabChats').addEventListener('click',()=>showTab('chats'));
+byId('tabReq').addEventListener('click',()=>showTab('req'));
+function goMessages(){history.pushState({id:'messages'},'','#messages');showPage('messages')}
+function fmtTime(iso){
+  try{return new Date(iso).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}
+}
+async function loadConnections(){
+  if(!signedIn||!aveliSupabase||!currentUser)return null;
+  const {data,error}=await aveliSupabase.rpc('my_connections');
+  if(error)return error;
+  connList=data||[];connMap={};
+  connList.forEach(c=>{connMap[c.other_id]=c});
+  return null;
+}
+function connectBox(m){
+  const box=document.createElement('div');box.className='cbox';
+  const c=connMap[m.user_id];
+  if(c&&c.status==='declined')return box;
+  const msg=document.createElement('p');msg.className='small';msg.setAttribute('role','status');
+  const btn=document.createElement('button');btn.type='button';btn.className='btn';
+  if(!c){
+    btn.textContent='Connect';
+    btn.addEventListener('click',async()=>{
+      btn.disabled=true;btn.textContent='Sending…';
+      const {error}=await aveliSupabase.rpc('send_connection_request',{p_recipient:m.user_id});
+      if(error){btn.disabled=false;btn.textContent='Connect';msg.textContent=error.message;return}
+      await loadConnections();renderMembers();
+    });
+  }else if(c.status==='pending'&&c.direction==='outgoing'){
+    btn.textContent='Request sent';btn.disabled=true;
+  }else if(c.status==='pending'){
+    btn.textContent='Answer their request';
+    btn.addEventListener('click',()=>{pendingTab='req';goMessages()});
+  }else{
+    btn.textContent='Open chat';
+    btn.addEventListener('click',()=>{pendingOpenId=c.id;goMessages()});
+  }
+  box.appendChild(btn);box.appendChild(msg);
+  return box;
+}
+function rowAvatar(c){
+  if(c.photoUrl){const i=document.createElement('img');i.className='mini';i.alt='';i.src=c.photoUrl;return i}
+  const d=document.createElement('div');d.className='mini';d.textContent=(c.other_name||'?').charAt(0).toUpperCase();return d;
+}
+function rowInfo(c,sub){
+  const d=document.createElement('div');d.className='cinfo';
+  const s=document.createElement('strong');s.textContent=c.other_name||'Member';
+  const t=document.createElement('span');t.textContent=sub;
+  d.appendChild(s);d.appendChild(t);return d;
+}
+function actBtn(label,cls,fn){
+  const b=document.createElement('button');b.type='button';b.className='btn'+(cls?' '+cls:'');b.textContent=label;
+  if(cls==='outline')b.style.color='var(--purple)';
+  b.addEventListener('click',async()=>{b.disabled=true;await fn(b);b.disabled=false});
+  return b;
+}
+async function respondTo(c,action){
+  const {error}=await aveliSupabase.rpc('respond_connection',{p_id:c.id,p_action:action});
+  if(error){byId('msgStatus').textContent=error.message;return}
+  if(action==='accept')pendingOpenId=c.id;
+  await loadMessages();
+}
+async function renderConnLists(){
+  const paths=connList.filter(c=>c.status!=='declined'&&c.other_photo).map(c=>c.other_photo);
+  const urls={};
+  if(paths.length){
+    const s=await aveliSupabase.storage.from('profile-photos').createSignedUrls(paths,3600);
+    if(!s.error&&s.data)s.data.forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl});
+  }
+  connList.forEach(c=>{c.photoUrl=urls[c.other_photo]||null});
+  const chats=connList.filter(c=>c.status==='accepted');
+  const inc=connList.filter(c=>c.status==='pending'&&c.direction==='incoming');
+  const out=connList.filter(c=>c.status==='pending'&&c.direction==='outgoing');
+  const cl=byId('chatList');cl.replaceChildren();
+  chats.forEach(c=>{
+    const b=document.createElement('button');b.type='button';b.className='crow';
+    b.appendChild(rowAvatar(c));
+    b.appendChild(rowInfo(c,c.last_message||'Say hello!'));
+    b.addEventListener('click',()=>openChatWith(c));
+    cl.appendChild(b);
+  });
+  byId('chatsEmpty').hidden=chats.length>0;
+  const ri=byId('reqIn');ri.replaceChildren();
+  inc.forEach(c=>{
+    const r=document.createElement('div');r.className='crow';
+    r.appendChild(rowAvatar(c));r.appendChild(rowInfo(c,'would like to connect'));
+    const bs=document.createElement('div');bs.className='btns';
+    bs.appendChild(actBtn('Accept','',()=>respondTo(c,'accept')));
+    bs.appendChild(actBtn('Decline','outline',()=>respondTo(c,'decline')));
+    r.appendChild(bs);ri.appendChild(r);
+  });
+  byId('reqInEmpty').hidden=inc.length>0;
+  const ro=byId('reqOut');ro.replaceChildren();
+  out.forEach(c=>{
+    const r=document.createElement('div');r.className='crow';
+    r.appendChild(rowAvatar(c));r.appendChild(rowInfo(c,'Waiting for an answer'));
+    const bs=document.createElement('div');bs.className='btns';
+    bs.appendChild(actBtn('Cancel','outline',()=>respondTo(c,'cancel')));
+    r.appendChild(bs);ro.appendChild(r);
+  });
+  byId('reqOutEmpty').hidden=out.length>0;
+  const bd=byId('reqCount');bd.textContent=String(inc.length);bd.hidden=inc.length===0;
+}
+async function loadMessages(){
+  const st=byId('msgStatus');
+  if(!signedIn||!aveliSupabase||!currentUser)return;
+  stopChatPoll();
+  byId('chatView').hidden=true;byId('msgLists').hidden=false;
+  st.textContent='Loading…';
+  const me=await aveliSupabase.from('profiles').select('verification_status').eq('user_id',currentUser.id).maybeSingle();
+  myStatus=(me.data&&me.data.verification_status)||'none';
+  const gate=byId('msgGate'),main=byId('msgMain');
+  if(myStatus!=='approved'){
+    const pending=myStatus==='pending';
+    byId('msgGateTitle').textContent=pending?'Your selfie check is being reviewed':'Take the selfie check first';
+    byId('msgGateText').textContent=pending
+      ?'Messaging opens as soon as your selfie check is approved.'
+      :'To keep Aveli safe, messaging opens after your selfie check is approved.';
+    byId('msgGateLink').hidden=pending;
+    gate.hidden=false;main.hidden=true;st.textContent='';return;
+  }
+  gate.hidden=true;main.hidden=false;
+  const err=await loadConnections();
+  if(err){st.textContent='We could not load your messages: '+err.message;return}
+  st.textContent='';
+  await renderConnLists();
+  if(pendingTab){showTab(pendingTab);pendingTab=null}
+  if(pendingOpenId){
+    const c=connList.find(x=>x.id===pendingOpenId);pendingOpenId=null;
+    if(c&&c.status==='accepted'){showTab('chats');openChatWith(c)}
+  }
+}
+function stopChatPoll(){
+  if(chatTimer){clearInterval(chatTimer);chatTimer=null}
+  openChat=null;chatSig='';
+}
+function openChatWith(c){
+  stopChatPoll();
+  openChat=c;
+  byId('chatName').textContent=c.other_name||'Member';
+  byId('msgLists').hidden=true;byId('chatView').hidden=false;
+  byId('chatLog').replaceChildren();byId('chatStatus').textContent='';byId('chatInput').value='';
+  refreshChat(true);
+  chatTimer=setInterval(()=>{if(!document.hidden)refreshChat(false)},5000);
+}
+async function refreshChat(force){
+  const c=openChat;if(!c)return;
+  const {data,error}=await aveliSupabase.from('messages')
+    .select('id,sender_id,body,created_at').eq('connection_id',c.id)
+    .order('created_at',{ascending:true}).limit(300);
+  if(openChat!==c)return;
+  if(error){byId('chatStatus').textContent='Could not load messages: '+error.message;return}
+  const rows=data||[];
+  const sig=rows.length+':'+(rows.length?rows[rows.length-1].id:'');
+  if(sig===chatSig&&!force)return;
+  chatSig=sig;
+  const log=byId('chatLog');
+  const nearBottom=force||(log.scrollHeight-log.scrollTop-log.clientHeight<80);
+  log.replaceChildren();
+  if(!rows.length){const p=document.createElement('p');p.className='muted small';p.textContent='No messages yet. Say hello!';log.appendChild(p)}
+  rows.forEach(r=>{
+    const d=document.createElement('div');d.className='bubble'+(r.sender_id===currentUser.id?' me':'');
+    d.appendChild(document.createTextNode(r.body));
+    const t=document.createElement('time');t.textContent=fmtTime(r.created_at);d.appendChild(t);
+    log.appendChild(d);
+  });
+  if(nearBottom)log.scrollTop=log.scrollHeight;
+}
+byId('chatForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!openChat)return;
+  const input=byId('chatInput'),btn=byId('chatSend'),st=byId('chatStatus');
+  const body=input.value.trim();
+  if(!body){st.textContent='Please write a message first.';return}
+  btn.disabled=true;st.textContent='';
+  const {error}=await aveliSupabase.rpc('send_message',{p_connection:openChat.id,p_body:body});
+  btn.disabled=false;
+  if(error){st.textContent=error.message;return}
+  input.value='';
+  await refreshChat(true);
+});
+byId('chatBack').addEventListener('click',()=>loadMessages());
+byId('chatEnd').addEventListener('click',async()=>{
+  if(!openChat)return;
+  if(!confirm('End this chat? You will not be able to message each other again.'))return;
+  const c=openChat;
+  const {error}=await aveliSupabase.rpc('respond_connection',{p_id:c.id,p_action:'end'});
+  if(error){byId('chatStatus').textContent=error.message;return}
+  await loadMessages();
+});
+
 </script>
 </body></html>
