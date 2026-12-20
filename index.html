@@ -24,7 +24,8 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 
 .member img.photo{width:100%;height:220px;object-fit:cover;display:block}
 .mediaBox img{max-width:180px;border-radius:14px;display:block;margin-bottom:8px}
-video.preview,.mediaBox video{width:100%;max-width:360px;border-radius:14px;display:block;margin:8px 0;background:#000}
+.dob{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:8px}.dob select{width:100%;padding:12px 10px;border:1px solid #d8cfe1;border-radius:11px;background:#fff;color:var(--ink)}
+.disBox{border:1px solid var(--line);border-radius:14px;padding:14px}.disBox legend{font-weight:750;padding:0 6px}.checks{display:grid;gap:8px;margin:10px 0}.checks label,.disBox label.small{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;font-weight:400;margin:0}.disBox input[type=checkbox]{width:20px;height:20px;flex:none;padding:0;margin:2px 0 0}
 .selfieVideo,.selfiePreview{width:100%;max-width:320px;aspect-ratio:1/1;object-fit:cover;border-radius:16px;background:#000;display:block;margin:8px 0}
 .selfieVideo{transform:scaleX(-1)}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
@@ -62,15 +63,15 @@ video.preview,.mediaBox video{width:100%;max-width:360px;border-radius:14px;disp
 
 <div class="page" id="about"><div class="pageTop"><div class="wrap"><div class="kicker">Our purpose</div><h2>More than a profile. A place to belong.</h2><p>Aveli is being built to make inclusive social connection easier, safer and more accessible.</p></div></div><section class="section"><div class="wrap two"><div><h2>Inclusion with dignity.</h2><p class="muted">Aveli is intended for adults with disabilities and adults without disabilities who genuinely welcome and respect them. Disability does not define a person's personality, dreams, interests or worth.</p><p class="muted">We want disabled adults to help shape the platform, its features and its community standards from the beginning.</p></div><div class="card"><h3>Our values</h3><p>Respect and dignity</p><p>Choice and consent</p><p>Privacy and trust</p><p>Accessibility by design</p><p>Authentic human connection</p></div></div></section></div>
 
-<div class="page" id="signup"><div class="pageTop"><div class="wrap"><div class="kicker">Become a member</div><h2>Create your Aveli account</h2><p>Set up a profile and start building genuine connections.</p></div></div><section class="section"><div class="wrap" style="max-width:760px"><div class="panel"><div class="notice">Create your secure Aveli account. You may need to confirm your email before logging in.</div><form id="signupForm"><div class="formgrid"><div class="field"><label for="suName">Display name</label><input id="suName" required placeholder="How you want to be known"></div><div class="field"><label for="suEmail">Email</label><input id="suEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div><div class="field"><label for="suPass">Password</label><input id="suPass" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters"></div><div class="field"><label for="suAge">Age confirmation</label><select id="suAge" required><option value="">Choose one</option><option value="yes">I am 18 or older</option><option value="no">I am under 18</option></select></div><div class="field"><label for="suGoal">What are you looking for?</label><select id="suGoal"><option>Friendship</option><option>Romantic relationship</option><option>Both friendship and relationships</option><option>Community and conversation</option></select></div><div class="field"><label for="suCountry">Country</label><input id="suCountry" placeholder="Your country (optional)"></div></div><label class="small"><input type="checkbox" required> I agree to follow respectful community guidelines and the Aveli terms.</label><p><button class="btn" type="submit">Create account</button></p><div id="signupStatus" role="status" aria-live="polite"></div></form><p class="small">Aveli is for adults aged 18 and over. Keep your password private.</p></div></div></section></div>
+<div class="page" id="signup"><div class="pageTop"><div class="wrap"><div class="kicker">Become a member</div><h2>Create your Aveli account</h2><p>Set up a profile and start building genuine connections.</p></div></div><section class="section"><div class="wrap" style="max-width:760px"><div class="panel"><div class="notice">Create your secure Aveli account. You may need to confirm your email before logging in.</div><form id="signupForm"><div class="formgrid"><div class="field"><label for="suName">Display name</label><input id="suName" required placeholder="How you want to be known"></div><div class="field"><label for="suEmail">Email</label><input id="suEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div><div class="field"><label for="suPass">Password</label><input id="suPass" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters"></div><div class="field"><label for="suDay">Date of birth</label><div class="dob"><select id="suDay" required aria-label="Day"></select><select id="suMonth" required aria-label="Month"></select><select id="suYear" required aria-label="Year"></select></div><p class="small">You must be 18 or older. Other members see only your age.</p></div><div class="field"><label for="suGender">Gender</label><select id="suGender" required><option value="">Choose one</option><option>Male</option><option>Female</option></select></div><div class="field"><label for="suGoal">What are you looking for?</label><select id="suGoal"><option>Friendship</option><option>Romantic relationship</option><option>Both friendship and relationships</option><option>Community and conversation</option></select></div><div class="field"><label for="suCountry">Country</label><input id="suCountry" placeholder="Your country (optional)"></div></div><label class="small"><input type="checkbox" required> I agree to follow respectful community guidelines and the Aveli terms.</label><p><button class="btn" type="submit">Create account</button></p><div id="signupStatus" role="status" aria-live="polite"></div></form><p class="small">Aveli is for adults aged 18 and over. Keep your password private.</p></div></div></section></div>
 
 <div class="page" id="login"><div class="pageTop"><div class="wrap"><div class="kicker">Welcome back</div><h2>Log in to Aveli</h2><p>Return to your conversations and connections.</p></div></div><section class="section"><div class="wrap" style="max-width:520px"><div class="panel"><div class="notice">Log in with the email address and password you used to register.</div><form id="loginForm"><div class="field"><label for="liEmail">Email address</label><input id="liEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div><div class="field"><label for="liPass">Password</label><input id="liPass" type="password" required placeholder="Your password" autocomplete="current-password"></div><button class="btn" type="submit">Log in</button><p><a href="#reset" data-page="reset">Forgot password?</a></p><div id="loginStatus" role="status" aria-live="polite"></div></form></div></div></section></div>
 
 <div class="page" id="discover"><div class="pageTop"><div class="wrap"><div class="kicker">Discover</div><h2>Meet people through shared interests.</h2><p>Members who have passed the selfie check and chosen to show their profile appear here. You must be logged in to see them.</p></div></div><section class="section"><div class="wrap">
-<div id="discoverGuest" class="panel"><h3>Log in to meet members</h3><p class="muted">Profiles, photos and introductions are visible only to logged-in members.</p><p><a class="btn" href="#login" data-page="login">Log in</a> <a class="btn outline" style="color:var(--purple)" href="#signup" data-page="signup">Create an account</a></p></div>
+<div id="discoverGuest" class="panel"><h3>Log in to meet members</h3><p class="muted">Profiles and photos are visible only to logged-in members.</p><p><a class="btn" href="#login" data-page="login">Log in</a> <a class="btn outline" style="color:var(--purple)" href="#signup" data-page="signup">Create an account</a></p></div>
 <div id="discoverMember" hidden>
 <div id="discoverGate" class="panel" hidden><h3>Take the selfie check first</h3><p class="muted">To keep Aveli safe, every member sends a live selfie before browsing. It is stored privately and never shown to other members.</p><p><a class="btn" href="#profile" data-page="profile">Take my selfie</a></p></div>
-<div id="discoverBrowse"><div class="panel" style="margin-bottom:18px"><div class="formgrid"><div class="field"><label for="dsGoal">Connection type</label><select id="dsGoal"><option value="all">All interests</option><option>Friendship</option><option>Romantic relationship</option><option>Both friendship and relationships</option><option>Community and conversation</option></select></div><div class="field"><label for="dsSearch">Search</label><input id="dsSearch" placeholder="name, country or interest"></div></div></div><div class="memberGrid" id="memberGrid"></div></div>
+<div id="discoverBrowse"><div class="panel" style="margin-bottom:18px"><div class="formgrid"><div class="field"><label for="dsGoal">Connection type</label><select id="dsGoal"><option value="all">All interests</option><option>Friendship</option><option>Romantic relationship</option><option>Both friendship and relationships</option><option>Community and conversation</option></select></div><div class="field"><label for="dsGender">Show</label><select id="dsGender"><option value="all">Everyone</option><option value="Female">Women</option><option value="Male">Men</option></select></div><div class="field"><label for="dsSearch">Search</label><input id="dsSearch" placeholder="name, country or interest"></div></div></div><div class="memberGrid" id="memberGrid"></div></div>
 <p id="discoverStatus" class="small" role="status" aria-live="polite"></p>
 </div></div></section></div>
 
@@ -91,9 +92,9 @@ video.preview,.mediaBox video{width:100%;max-width:360px;border-radius:14px;disp
 <p id="msgStatus" class="small" role="status" aria-live="polite"></p>
 </div></div></section></div>
 
-<div class="page" id="welcome"><div class="pageTop"><div class="wrap"><div class="kicker">Your space</div><h2>Welcome, <span id="welcomeName">member</span>.</h2><p id="welcomeNote">You are logged in to Aveli.</p></div></div><section class="section"><div class="wrap"><div class="grid3"><article class="card"><h3>Your account</h3><p>Signed in as <strong id="welcomeEmail"></strong>.</p></article><article class="card"><h3>Next steps</h3><p>1. Take the selfie check. 2. Complete your profile with a photo and a short video. 3. Browse members in Discover. Private messaging is still being prepared.</p></article><article class="card"><h3>Stay safe</h3><p>Read our safety principles and community standards.</p><p><a href="#safety" data-page="safety">Safety centre →</a></p></article></div><p style="margin-top:22px"><a class="btn" href="#profile" data-page="profile">Complete my profile</a> <button class="btn outline" type="button" data-signout style="color:var(--purple)">Log out</button></p></div></section></div>
+<div class="page" id="welcome"><div class="pageTop"><div class="wrap"><div class="kicker">Your space</div><h2>Welcome, <span id="welcomeName">member</span>.</h2><p id="welcomeNote">You are logged in to Aveli.</p></div></div><section class="section"><div class="wrap"><div class="grid3"><article class="card"><h3>Your account</h3><p>Signed in as <strong id="welcomeEmail"></strong>.</p></article><article class="card"><h3>Next steps</h3><p>1. Take the selfie check. 2. Complete your profile with your date of birth and a photo. 3. Browse members in Discover and send a connection request.</p></article><article class="card"><h3>Stay safe</h3><p>Read our safety principles and community standards.</p><p><a href="#safety" data-page="safety">Safety centre →</a></p></article></div><p style="margin-top:22px"><a class="btn" href="#profile" data-page="profile">Complete my profile</a> <button class="btn outline" type="button" data-signout style="color:var(--purple)">Log out</button></p></div></section></div>
 
-<div class="page" id="profile"><div class="pageTop"><div class="wrap"><div class="kicker">Your profile</div><h2>Make your profile yours.</h2><p>Share only what you want. Your photo and introduction are visible only to logged-in members, and only if you choose to show your profile.</p></div></div><section class="section"><div class="wrap" style="max-width:760px">
+<div class="page" id="profile"><div class="pageTop"><div class="wrap"><div class="kicker">Your profile</div><h2>Make your profile yours.</h2><p>Share only what you want. Your photo and details are visible only to logged-in members, and only if you choose to show your profile. Your date of birth is never shown, only your age.</p></div></div><section class="section"><div class="wrap" style="max-width:760px">
 <div class="panel" id="verifyPanel" style="margin-bottom:18px"><h3>Selfie check</h3><p class="muted" id="verifyText"></p>
 <div id="selfieForm">
 <label class="small"><input type="checkbox" id="selfieConsent"> I agree that Aveli may store my selfie privately to check that a real adult is behind my account. It will never be shown to other members.</label>
@@ -109,10 +110,13 @@ video.preview,.mediaBox video{width:100%;max-width:360px;border-radius:14px;disp
 <div class="field"><label for="pfName">Display name</label><input id="pfName" maxlength="50" required></div>
 <div class="field"><label for="pfGoal">What are you looking for?</label><select id="pfGoal"><option>Friendship</option><option>Romantic relationship</option><option>Both friendship and relationships</option><option>Community and conversation</option></select></div>
 <div class="field"><label for="pfCountry">Country</label><input id="pfCountry" maxlength="60"></div>
+<div class="field"><label for="pfGender">Gender</label><select id="pfGender"><option value="">Choose one</option><option>Male</option><option>Female</option></select></div>
 </div>
+<div class="field" id="pfDobBox"><label for="pfDay">Date of birth</label><div class="dob"><select id="pfDay" aria-label="Day"></select><select id="pfMonth" aria-label="Month"></select><select id="pfYear" aria-label="Year"></select></div><p class="small">Required. You can only set this once, so choose carefully. Other members see only your age, never your birth date.</p></div>
+<p class="small" id="pfDobSaved" hidden>Your date of birth is saved. Other members see only your age.</p>
 <div class="field"><label for="pfBio">About you (up to 300 characters)</label><textarea id="pfBio" maxlength="300"></textarea></div>
+<fieldset class="field disBox"><legend>Do you have a disability? (optional)</legend><p class="small">Tick any that apply. This is personal health information. We keep it private unless you tick the box below to show it on your profile. You can change it at any time.</p><div id="pfDisList" class="checks"></div><label class="small"><input type="checkbox" id="pfShowDis"> Show my choices on my profile to other logged-in members</label></fieldset>
 <div class="field"><label for="pfPhoto">Profile photo</label><div class="mediaBox"><img id="pfPhotoPreview" alt="Your profile photo" hidden><input id="pfPhoto" type="file" accept="image/*"><p><button class="btn outline" id="pfPhotoRemove" type="button" style="color:var(--purple)" hidden>Remove photo</button></p></div><p class="small">We shrink large photos automatically.</p></div>
-<div class="field"><label for="pfVideo">Short video introduction (up to 30 seconds)</label><div class="mediaBox"><video id="pfVideoPreview" controls playsinline hidden></video><input id="pfVideo" type="file" accept="video/*"><p><button class="btn outline" id="pfVideoRemove" type="button" style="color:var(--purple)" hidden>Remove video</button></p></div><p class="small">Record with your camera or choose a video. Up to 30 seconds and 50 MB.</p></div>
 <label class="small"><input type="checkbox" id="pfVisible"> Show my profile to other logged-in members (after my selfie check is approved)</label>
 <p><button class="btn" type="submit">Save profile</button></p><div id="profileStatus" role="status" aria-live="polite"></div></form></div>
 </div></section></div>
@@ -137,7 +141,7 @@ video.preview,.mediaBox video{width:100%;max-width:360px;border-radius:14px;disp
 <script>
 const pages=[...document.querySelectorAll('.page')];
 const authPages=['messages','welcome','profile'];
-let signedIn=false,appReady=false,currentUser=null,myProfile=null,myStatus='none',cameraStream=null,selfieBlob=null,discoverList=[],connMap={},connList=[],openChat=null,chatTimer=null,chatSig='',pendingOpenId=null,pendingTab=null;
+let signedIn=false,appReady=false,currentUser=null,myProfile=null,myStatus='none',cameraStream=null,selfieBlob=null,discoverList=[],myHasDob=false,connMap={},connList=[],openChat=null,chatTimer=null,chatSig='',pendingOpenId=null,pendingTab=null;
 function currentId(){const h=location.hash.slice(1);return h.split('&')[0].split('?')[0]}
 function showPage(id){
   let target=document.getElementById(id);
@@ -174,8 +178,8 @@ if (supabaseConfigured && window.supabase) {
 document.getElementById('signupForm').addEventListener('submit', async e => {
   e.preventDefault();
   const status = document.getElementById('signupStatus');
-  const age = document.getElementById('suAge').value;
-  if (age !== 'yes') { status.textContent = 'Aveli is for adults aged 18 and over.'; return; }
+  const dob = readDob('su');
+  if (dob.error) { status.textContent = dob.error; return; }
   if (!aveliSupabase) { status.textContent = 'Aveli connection details have not been added yet. Please contact the site administrator.'; return; }
   const button = e.submitter;
   if (button) button.disabled = true;
@@ -189,6 +193,8 @@ document.getElementById('signupForm').addEventListener('submit', async e => {
         data: {
           display_name: document.getElementById('suName').value.trim(),
           age_confirmed_18_plus: true,
+          date_of_birth: dob.iso,
+          gender: document.getElementById('suGender').value,
           connection_goal: document.getElementById('suGoal').value,
           country: document.getElementById('suCountry').value.trim()
         }
@@ -291,9 +297,36 @@ if (aveliSupabase) {
 
 document.querySelectorAll('[data-signout]').forEach(btn=>btn.addEventListener('click', async () => { if (!aveliSupabase) return; const { error } = await aveliSupabase.auth.signOut(); if (error) alert(error.message); else { history.pushState({}, '', '#home'); showPage('home'); } }));
 
-// ===== Stage 1: profiles, photo and video, selfie check, discover =====
+// ===== Stage 1: profiles, photo, selfie check, discover =====
 const byId=id=>document.getElementById(id);
 const stamp=()=>new Date().toISOString();
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DISABILITIES=['Mobility or physical disability','Blind or low vision','Deaf or hard of hearing','Speech or communication difference','Autism or neurodivergence','Learning disability','Intellectual disability','Mental health condition','Chronic illness or long-term health condition','Brain injury','Limb difference','Short stature','Albinism','Other disability','Prefer not to say'];
+function fillDob(p){
+  const d=byId(p+'Day'),m=byId(p+'Month'),y=byId(p+'Year');
+  d.replaceChildren(new Option('Day',''));for(let i=1;i<=31;i++)d.add(new Option(String(i),String(i)));
+  m.replaceChildren(new Option('Month',''));MONTHS.forEach((n,i)=>m.add(new Option(n,String(i+1))));
+  y.replaceChildren(new Option('Year',''));const top=new Date().getFullYear()-18;for(let i=top;i>=top-82;i--)y.add(new Option(String(i),String(i)));
+}
+function readDob(p){
+  const d=+byId(p+'Day').value,m=+byId(p+'Month').value,y=+byId(p+'Year').value;
+  if(!d||!m||!y)return {error:'Please choose your day, month and year of birth.'};
+  const dt=new Date(y,m-1,d);
+  if(dt.getFullYear()!==y||dt.getMonth()!==m-1||dt.getDate()!==d)return {error:'That date does not exist. Please check the day and month.'};
+  const t=new Date(),cutoff=new Date(t.getFullYear()-18,t.getMonth(),t.getDate());
+  if(dt>cutoff)return {error:'Aveli is for adults aged 18 and over.'};
+  return {iso:y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')};
+}
+fillDob('su');fillDob('pf');
+(function(){
+  const box=byId('pfDisList');
+  DISABILITIES.forEach(t=>{
+    const l=document.createElement('label'),i=document.createElement('input');
+    i.type='checkbox';i.value=t;l.appendChild(i);l.appendChild(document.createTextNode(' '+t));box.appendChild(l);
+  });
+})();
+function chosenDisabilities(){return [...byId('pfDisList').querySelectorAll('input:checked')].map(i=>i.value)}
+
 async function signedUrl(bucket,path){
   if(!path||!aveliSupabase)return null;
   const {data,error}=await aveliSupabase.storage.from(bucket).createSignedUrl(path,3600);
@@ -312,15 +345,6 @@ function resizeImage(file,max){
     };
     img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('We could not read that photo. Please choose a JPG or PNG.'))};
     img.src=url;
-  });
-}
-function videoDuration(file){
-  return new Promise((resolve,reject)=>{
-    const v=document.createElement('video');v.preload='metadata';
-    const url=URL.createObjectURL(file);
-    v.onloadedmetadata=()=>{URL.revokeObjectURL(url);resolve(v.duration)};
-    v.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('We could not read that video. Please choose an MP4 recorded on your phone.'))};
-    v.src=url;
   });
 }
 
@@ -390,20 +414,17 @@ byId('selfieSubmit').addEventListener('click',async e=>{
 
 // ---------- my profile ----------
 async function showMyMedia(){
-  const img=byId('pfPhotoPreview'),vid=byId('pfVideoPreview');
+  const img=byId('pfPhotoPreview');
   const pUrl=await signedUrl('profile-photos',myProfile&&myProfile.photo_path);
   if(pUrl){img.src=pUrl;img.hidden=false}else{img.removeAttribute('src');img.hidden=true}
-  const vUrl=await signedUrl('profile-videos',myProfile&&myProfile.video_path);
-  if(vUrl){vid.src=vUrl;vid.hidden=false}else{vid.removeAttribute('src');vid.hidden=true}
   byId('pfPhotoRemove').hidden=!(myProfile&&myProfile.photo_path);
-  byId('pfVideoRemove').hidden=!(myProfile&&myProfile.video_path);
 }
 async function loadMyProfile(){
   const st=byId('profileStatus');
   if(!signedIn||!aveliSupabase||!currentUser)return;
   st.textContent='Loading your profile…';
   const {data,error}=await aveliSupabase.from('profiles')
-    .select('display_name,bio,connection_goal,country,photo_path,video_path,is_visible,verification_status')
+    .select('display_name,bio,connection_goal,country,photo_path,is_visible,verification_status,gender,has_birthdate')
     .eq('user_id',currentUser.id).maybeSingle();
   if(error){st.textContent='We could not load your profile: '+error.message;return}
   myProfile=data||{};
@@ -415,7 +436,15 @@ async function loadMyProfile(){
   byId('pfCountry').value=myProfile.country||meta.country||'';
   byId('pfBio').value=myProfile.bio||'';
   byId('pfVisible').checked=!!myProfile.is_visible;
-  byId('pfPhoto').value='';byId('pfVideo').value='';
+  byId('pfPhoto').value='';
+  myHasDob=!!myProfile.has_birthdate;
+  byId('pfGender').value=myProfile.gender||'';
+  byId('pfDobBox').hidden=myHasDob;byId('pfDobSaved').hidden=!myHasDob;
+  const pi=await aveliSupabase.rpc('my_private_info');
+  const info=(!pi.error&&pi.data&&pi.data[0])||{};
+  const dis=info.disabilities||[];
+  byId('pfDisList').querySelectorAll('input').forEach(i=>{i.checked=dis.includes(i.value)});
+  byId('pfShowDis').checked=!!info.show_disabilities;
   renderVerification();
   await showMyMedia();
   st.textContent='';
@@ -424,24 +453,17 @@ byId('pfPhoto').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;
   const img=byId('pfPhotoPreview');img.src=URL.createObjectURL(f);img.hidden=false;
 });
-byId('pfVideo').addEventListener('change',e=>{
-  const f=e.target.files[0];if(!f)return;
-  const v=byId('pfVideoPreview');v.src=URL.createObjectURL(f);v.hidden=false;
-});
-async function removeMedia(kind){
+async function removeMedia(){
   const st=byId('profileStatus');
-  const bucket=kind==='photo'?'profile-photos':'profile-videos';
-  const col=kind==='photo'?'photo_path':'video_path';
-  const old=myProfile&&myProfile[col];
+  const old=myProfile&&myProfile.photo_path;
   if(!old||!currentUser)return;
-  const {error}=await aveliSupabase.from('profiles').update({[col]:null,updated_at:stamp()}).eq('user_id',currentUser.id);
+  const {error}=await aveliSupabase.from('profiles').update({photo_path:null,updated_at:stamp()}).eq('user_id',currentUser.id);
   if(error){st.textContent='We could not remove it: '+error.message;return}
-  await aveliSupabase.storage.from(bucket).remove([old]);
-  myProfile[col]=null;await showMyMedia();
-  st.textContent=(kind==='photo'?'Photo':'Video')+' removed.';
+  await aveliSupabase.storage.from('profile-photos').remove([old]);
+  myProfile.photo_path=null;await showMyMedia();
+  st.textContent='Photo removed.';
 }
-byId('pfPhotoRemove').addEventListener('click',()=>removeMedia('photo'));
-byId('pfVideoRemove').addEventListener('click',()=>removeMedia('video'));
+byId('pfPhotoRemove').addEventListener('click',()=>removeMedia());
 byId('profileForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const st=byId('profileStatus'),btn=e.submitter;
@@ -451,17 +473,14 @@ byId('profileForm').addEventListener('submit',async e=>{
   const uploaded=[];let saved=false;
   try{
     const uid=currentUser.id;
-    let photo_path=myProfile&&myProfile.photo_path||null,video_path=myProfile&&myProfile.video_path||null;
-    const oldPhoto=photo_path,oldVideo=video_path;
-    const photoFile=byId('pfPhoto').files[0],videoFile=byId('pfVideo').files[0];
-    let videoExt=null;
-    if(videoFile){
-      const types={'video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov','video/3gpp':'3gp'};
-      videoExt=types[videoFile.type];
-      if(!videoExt)throw new Error('Please choose an MP4, MOV, WebM or 3GP video.');
-      if(videoFile.size>50*1024*1024)throw new Error('That video is larger than 50 MB. Please record a shorter or lower-quality one.');
-      const dur=await videoDuration(videoFile);
-      if(dur>31)throw new Error('Your video is '+Math.round(dur)+' seconds long. Please keep it to 30 seconds or less.');
+    let photo_path=myProfile&&myProfile.photo_path||null;
+    const oldPhoto=photo_path;
+    const photoFile=byId('pfPhoto').files[0];
+    let dobIso=null;
+    if(!myHasDob){
+      const d=readDob('pf');
+      if(d.error)throw new Error(d.error);
+      dobIso=d.iso;
     }
     if(photoFile){
       st.textContent='Uploading your photo…';
@@ -472,23 +491,19 @@ byId('profileForm').addEventListener('submit',async e=>{
       uploaded.push({bucket:'profile-photos',path});
       photo_path=path;
     }
-    if(videoFile){
-      st.textContent='Uploading your video… this can take a minute.';
-      const path=uid+'/intro-'+Date.now()+'.'+videoExt;
-      const r=await aveliSupabase.storage.from('profile-videos').upload(path,videoFile,{contentType:videoFile.type});
-      if(r.error)throw r.error;
-      uploaded.push({bucket:'profile-videos',path});
-      video_path=path;
-    }
     const fields={
       display_name:byId('pfName').value.trim().slice(0,50),
       bio:byId('pfBio').value.trim().slice(0,300)||null,
       connection_goal:byId('pfGoal').value,
       country:byId('pfCountry').value.trim().slice(0,60)||null,
-      photo_path,video_path,
+      photo_path,
+      gender:byId('pfGender').value||null,
+      disabilities:chosenDisabilities().length?chosenDisabilities():null,
+      show_disabilities:chosenDisabilities().length>0&&byId('pfShowDis').checked,
       is_visible:byId('pfVisible').checked,
       updated_at:stamp()
     };
+    if(dobIso)fields.date_of_birth=dobIso;
     let res=await aveliSupabase.from('profiles').update(fields).eq('user_id',uid).select('user_id');
     if(res.error)throw res.error;
     if(!res.data||!res.data.length){
@@ -497,7 +512,6 @@ byId('profileForm').addEventListener('submit',async e=>{
     }
     saved=true;
     if(photoFile&&oldPhoto&&oldPhoto!==photo_path)await aveliSupabase.storage.from('profile-photos').remove([oldPhoto]);
-    if(videoFile&&oldVideo&&oldVideo!==video_path)await aveliSupabase.storage.from('profile-videos').remove([oldVideo]);
     await loadMyProfile();
     st.textContent=fields.is_visible&&myStatus!=='approved'
       ?'Profile saved. It will appear to other members once your selfie check is approved.'
@@ -515,14 +529,15 @@ async function loadDiscover(){
   if(!signedIn||!aveliSupabase||!currentUser){guest.hidden=false;member.hidden=true;return}
   guest.hidden=true;member.hidden=false;
   st.textContent='Loading members…';
-  const me=await aveliSupabase.from('profiles').select('verification_status').eq('user_id',currentUser.id).maybeSingle();
+  const me=await aveliSupabase.from('profiles').select('verification_status,has_birthdate').eq('user_id',currentUser.id).maybeSingle();
   myStatus=(me.data&&me.data.verification_status)||'none';
+  myHasDob=!!(me.data&&me.data.has_birthdate);
   if(myStatus==='none'||myStatus==='rejected'){
     gate.hidden=false;byId('discoverBrowse').hidden=true;st.textContent='';discoverList=[];return;
   }
   gate.hidden=true;byId('discoverBrowse').hidden=false;
   const {data,error}=await aveliSupabase.from('profiles')
-    .select('user_id,display_name,bio,connection_goal,country,photo_path,video_path')
+    .select('user_id,display_name,bio,connection_goal,country,photo_path,gender')
     .eq('is_visible',true).neq('user_id',currentUser.id).not('display_name','is',null)
     .order('updated_at',{ascending:false}).limit(60);
   if(error){st.textContent='We could not load members: '+error.message;return}
@@ -533,18 +548,24 @@ async function loadDiscover(){
     const s=await aveliSupabase.storage.from('profile-photos').createSignedUrls(paths,3600);
     if(!s.error&&s.data)s.data.forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl});
   }
-  discoverList=rows.map(r=>({...r,photoUrl:urls[r.photo_path]||null}));
+  const det={};
+  if(rows.length){
+    const dr=await aveliSupabase.rpc('member_details',{p_ids:rows.map(x=>x.user_id)});
+    if(!dr.error&&dr.data)dr.data.forEach(x=>{det[x.user_id]=x});
+  }
+  discoverList=rows.map(r=>({...r,photoUrl:urls[r.photo_path]||null,age:det[r.user_id]?det[r.user_id].age:null,disabilities:det[r.user_id]?det[r.user_id].disabilities:null}));
   await loadConnections();
   renderMembers();
 }
 function renderMembers(){
   const grid=byId('memberGrid'),st=byId('discoverStatus');
   grid.replaceChildren();
-  const goal=byId('dsGoal').value,term=byId('dsSearch').value.trim().toLowerCase();
+  const goal=byId('dsGoal').value,gender=byId('dsGender').value,term=byId('dsSearch').value.trim().toLowerCase();
   const list=discoverList.filter(m=>{
     if(goal!=='all'&&m.connection_goal!==goal)return false;
+    if(gender!=='all'&&m.gender!==gender)return false;
     if(!term)return true;
-    return [m.display_name,m.bio,m.country,m.connection_goal].some(v=>v&&v.toLowerCase().includes(term));
+    return [m.display_name,m.bio,m.country,m.connection_goal,(m.disabilities||[]).join(' ')].some(v=>v&&v.toLowerCase().includes(term));
   });
   list.forEach(m=>{
     const art=document.createElement('article');art.className='member';
@@ -556,32 +577,20 @@ function renderMembers(){
       av.textContent=(m.display_name||'?').charAt(0).toUpperCase();art.appendChild(av);
     }
     const body=document.createElement('div');body.className='memberBody';
-    const h=document.createElement('h3');h.textContent=m.display_name;body.appendChild(h);
+    const h=document.createElement('h3');h.textContent=m.display_name+(m.age?', '+m.age:'');body.appendChild(h);
     if(m.bio){const p=document.createElement('p');p.textContent=m.bio;body.appendChild(p)}
     const chips=document.createElement('div');chips.className='chips';
-    [m.connection_goal,m.country].filter(Boolean).forEach(t=>{const c=document.createElement('span');c.className='chip';c.textContent=t;chips.appendChild(c)});
+    [m.gender,m.connection_goal,m.country,...(m.disabilities||[])].filter(Boolean).forEach(t=>{const c=document.createElement('span');c.className='chip';c.textContent=t;chips.appendChild(c)});
     body.appendChild(chips);
-    if(m.video_path){
-      const vbox=document.createElement('div');vbox.className='actions';
-      const b=document.createElement('button');b.type='button';b.className='btn outline';b.style.color='var(--purple)';
-      b.textContent='Watch introduction';
-      b.addEventListener('click',async()=>{
-        b.disabled=true;b.textContent='Loading…';
-        const url=await signedUrl('profile-videos',m.video_path);
-        if(!url){b.disabled=false;b.textContent='Could not load. Try again';return}
-        const v=document.createElement('video');v.className='preview';v.controls=true;v.playsInline=true;v.src=url;
-        vbox.replaceChildren(v);v.play().catch(()=>{});
-      });
-      vbox.appendChild(b);body.appendChild(vbox);
-    }
-    if(myStatus==='approved')body.appendChild(connectBox(m));
+    if(myStatus==='approved'&&myHasDob)body.appendChild(connectBox(m));
     art.appendChild(body);grid.appendChild(art);
   });
   st.textContent=discoverList.length===0
     ?'No approved members have shown their profile yet. Check back soon.'
-    :list.length+' member(s) shown.';
+    :list.length+' member(s) shown.'+(myStatus==='approved'&&!myHasDob?' Add your date of birth in My profile to connect with members.':'');
 }
 byId('dsGoal').addEventListener('change',renderMembers);
+byId('dsGender').addEventListener('change',renderMembers);
 byId('dsSearch').addEventListener('input',renderMembers);
 
 // ---------- connections and chat ----------
@@ -700,16 +709,17 @@ async function loadMessages(){
   stopChatPoll();
   byId('chatView').hidden=true;byId('msgLists').hidden=false;
   st.textContent='Loading…';
-  const me=await aveliSupabase.from('profiles').select('verification_status').eq('user_id',currentUser.id).maybeSingle();
+  const me=await aveliSupabase.from('profiles').select('verification_status,has_birthdate').eq('user_id',currentUser.id).maybeSingle();
   myStatus=(me.data&&me.data.verification_status)||'none';
+  myHasDob=!!(me.data&&me.data.has_birthdate);
   const gate=byId('msgGate'),main=byId('msgMain');
-  if(myStatus!=='approved'){
-    const pending=myStatus==='pending';
-    byId('msgGateTitle').textContent=pending?'Your selfie check is being reviewed':'Take the selfie check first';
-    byId('msgGateText').textContent=pending
-      ?'Messaging opens as soon as your selfie check is approved.'
-      :'To keep Aveli safe, messaging opens after your selfie check is approved.';
-    byId('msgGateLink').hidden=pending;
+  if(myStatus!=='approved'||!myHasDob){
+    const pending=myStatus==='pending',needDob=myStatus==='approved'&&!myHasDob;
+    byId('msgGateTitle').textContent=needDob?'Add your date of birth first':(pending?'Your selfie check is being reviewed':'Take the selfie check first');
+    byId('msgGateText').textContent=needDob
+      ?'Messaging opens once your date of birth is saved in My profile.'
+      :(pending?'Messaging opens as soon as your selfie check is approved.':'To keep Aveli safe, messaging opens after your selfie check is approved.');
+    byId('msgGateLink').hidden=pending&&!needDob;
     gate.hidden=false;main.hidden=true;st.textContent='';return;
   }
   gate.hidden=true;main.hidden=false;
