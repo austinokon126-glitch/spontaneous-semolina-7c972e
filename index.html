@@ -21,13 +21,20 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 @media(max-width:780px){.navlinks{display:none;position:absolute;top:71px;left:0;right:0;padding:16px 20px;background:white;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.hamb{display:block}.hero{padding:48px 0}.heroGrid,.two{grid-template-columns:1fr}.heroLogo{order:-1}.heroLogo img{max-width:360px;display:block;margin:auto}.grid3,.memberGrid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.chatLayout{grid-template-columns:1fr}.section{padding:52px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .navlinks a.btn{color:#fff}.navlinks a.btn:hover{text-decoration:none}
+
+.member img.photo{width:100%;height:220px;object-fit:cover;display:block}
+.mediaBox img{max-width:180px;border-radius:14px;display:block;margin-bottom:8px}
+video.preview,.mediaBox video{width:100%;max-width:360px;border-radius:14px;display:block;margin:8px 0;background:#000}
+.selfieVideo,.selfiePreview{width:100%;max-width:320px;aspect-ratio:1/1;object-fit:cover;border-radius:16px;background:#000;display:block;margin:8px 0}
+.selfieVideo{transform:scaleX(-1)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#home" data-page="home"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 rx=%2240%22 fill=%22%23211033%22/%3E%3Cpath d=%22M100 154C80 137 43 111 43 77c0-34 43-47 57-14 14-33 57-20 57 14 0 34-37 60-57 77Z%22 fill=%22none%22 stroke=%22%23d3adff%22 stroke-width=%2210%22 stroke-linecap=%22round%22/%3E%3Ctext x=%22100%22 y=%22183%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2213%22 letter-spacing=%223%22 fill=%22white%22%3EAVELI%3C/text%3E%3C/svg%3E" alt="Aveli logo"><span>AVELI</span></a>
 <nav class="navlinks" id="navlinks" aria-label="Main navigation">
-<a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login" data-guest-only>Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#welcome" data-page="welcome" data-auth-only hidden>My Aveli</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages</a><button class="btn outline" id="signOutBtn" data-signout type="button" data-auth-only hidden>Log out</button>
+<a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login" data-guest-only>Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#welcome" data-page="welcome" data-auth-only hidden>My Aveli</a><a href="#profile" data-page="profile" data-auth-only hidden>My profile</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages</a><button class="btn outline" id="signOutBtn" data-signout type="button" data-auth-only hidden>Log out</button>
 </nav><button class="hamb" id="hamb" aria-expanded="false" aria-controls="navlinks">Menu</button></div></header>
 <main>
 <div class="page active" id="home">
@@ -38,7 +45,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <article class="card"><div class="icon">✦</div><h3>Relationships</h3><p>Explore romantic connections through mutual respect, honest communication and consent.</p></article>
 <article class="card"><div class="icon">◎</div><h3>Community</h3><p>Find a sense of belonging without being reduced to a diagnosis or a label.</p></article></div></div></section>
 <section class="section band"><div class="wrap two"><div class="darkPanel"><strong>Every person deserves to be seen, heard and respected.</strong><p>AVELI — LOVE • FRIENDSHIP • CONNECTIONS</p></div><div><div class="kicker">Aveli's promise</div><h2>Come as you are. Connect at your pace.</h2><p class="muted">Your story belongs to you. You decide what to share, who to connect with and when a conversation moves forward.</p><a class="btn" href="#safety" data-page="safety">Explore our safety principles</a></div></div></section>
-<section class="section"><div class="wrap"><div class="sectionHead"><div class="kicker">Start here</div><h2>Find your way around Aveli.</h2></div><div class="grid3"><article class="card"><h3>Discover people</h3><p>Create an account first. Member discovery will open when real, consent-based profiles are enabled.</p><a href="#discover" data-page="discover">Explore discovery →</a></article><article class="card"><h3>Create your profile</h3><p>Set up a profile that reflects your interests and what you are looking for.</p><a href="#signup" data-page="signup">Join Aveli →</a></article><article class="card"><h3>Stay safe</h3><p>Learn about privacy, boundaries, reporting and respectful behaviour.</p><a href="#safety" data-page="safety">Safety centre →</a></article></div></div></section>
+<section class="section"><div class="wrap"><div class="sectionHead"><div class="kicker">Start here</div><h2>Find your way around Aveli.</h2></div><div class="grid3"><article class="card"><h3>Discover people</h3><p>Log in to meet members who have chosen to show their profile. Everyone passes a selfie check first.</p><a href="#discover" data-page="discover">Explore discovery →</a></article><article class="card"><h3>Create your profile</h3><p>Set up a profile that reflects your interests and what you are looking for.</p><a href="#signup" data-page="signup">Join Aveli →</a></article><article class="card"><h3>Stay safe</h3><p>Learn about privacy, boundaries, reporting and respectful behaviour.</p><a href="#safety" data-page="safety">Safety centre →</a></article></div></div></section>
 </div>
 
 <div class="page" id="about"><div class="pageTop"><div class="wrap"><div class="kicker">Our purpose</div><h2>More than a profile. A place to belong.</h2><p>Aveli is being built to make inclusive social connection easier, safer and more accessible.</p></div></div><section class="section"><div class="wrap two"><div><h2>Inclusion with dignity.</h2><p class="muted">Aveli is intended for adults with disabilities and adults without disabilities who genuinely welcome and respect them. Disability does not define a person's personality, dreams, interests or worth.</p><p class="muted">We want disabled adults to help shape the platform, its features and its community standards from the beginning.</p></div><div class="card"><h3>Our values</h3><p>Respect and dignity</p><p>Choice and consent</p><p>Privacy and trust</p><p>Accessibility by design</p><p>Authentic human connection</p></div></div></section></div>
@@ -47,11 +54,41 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 
 <div class="page" id="login"><div class="pageTop"><div class="wrap"><div class="kicker">Welcome back</div><h2>Log in to Aveli</h2><p>Return to your conversations and connections.</p></div></div><section class="section"><div class="wrap" style="max-width:520px"><div class="panel"><div class="notice">Log in with the email address and password you used to register.</div><form id="loginForm"><div class="field"><label for="liEmail">Email address</label><input id="liEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div><div class="field"><label for="liPass">Password</label><input id="liPass" type="password" required placeholder="Your password" autocomplete="current-password"></div><button class="btn" type="submit">Log in</button><p><a href="#reset" data-page="reset">Forgot password?</a></p><div id="loginStatus" role="status" aria-live="polite"></div></form></div></div></section></div>
 
-<div class="page" id="discover"><div class="pageTop"><div class="wrap"><div class="kicker">Discover</div><h2>Meet people through shared interests.</h2><p>Real member profiles will appear here when the member directory and its privacy controls are enabled.</p></div></div><section class="section"><div class="wrap"><div class="panel" id="members"><h3>Member discovery is being prepared</h3><p class="muted">There are no public member profiles available yet. We will not display invented people as if they were real members. Sign-in, member profiles, privacy settings and moderation must all be configured before discovery opens.</p><a class="btn" href="#signup" data-page="signup">Create an account</a></div></div></section></div>
+<div class="page" id="discover"><div class="pageTop"><div class="wrap"><div class="kicker">Discover</div><h2>Meet people through shared interests.</h2><p>Members who have passed the selfie check and chosen to show their profile appear here. You must be logged in to see them.</p></div></div><section class="section"><div class="wrap">
+<div id="discoverGuest" class="panel"><h3>Log in to meet members</h3><p class="muted">Profiles, photos and introductions are visible only to logged-in members.</p><p><a class="btn" href="#login" data-page="login">Log in</a> <a class="btn outline" style="color:var(--purple)" href="#signup" data-page="signup">Create an account</a></p></div>
+<div id="discoverMember" hidden>
+<div id="discoverGate" class="panel" hidden><h3>Take the selfie check first</h3><p class="muted">To keep Aveli safe, every member sends a live selfie before browsing. It is stored privately and never shown to other members.</p><p><a class="btn" href="#profile" data-page="profile">Take my selfie</a></p></div>
+<div id="discoverBrowse"><div class="panel" style="margin-bottom:18px"><div class="formgrid"><div class="field"><label for="dsGoal">Connection type</label><select id="dsGoal"><option value="all">All interests</option><option>Friendship</option><option>Romantic relationship</option><option>Both friendship and relationships</option><option>Community and conversation</option></select></div><div class="field"><label for="dsSearch">Search</label><input id="dsSearch" placeholder="name, country or interest"></div></div></div><div class="memberGrid" id="memberGrid"></div></div>
+<p id="discoverStatus" class="small" role="status" aria-live="polite"></p>
+</div></div></section></div>
 
 <div class="page" id="messages"><div class="pageTop"><div class="wrap"><div class="kicker">Your conversations</div><h2>Messages</h2><p>Private conversations will be available after the secure messaging service is configured.</p></div></div><section class="section"><div class="wrap"><div class="panel"><h3>Messaging is not open yet</h3><p class="muted">No sample conversations are shown, and this page will not pretend a message has been sent. Secure conversations require verified member profiles, conversation permissions, database policies and abuse-reporting tools.</p><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a></div></div></section></div>
 
-<div class="page" id="welcome"><div class="pageTop"><div class="wrap"><div class="kicker">Your space</div><h2>Welcome, <span id="welcomeName">member</span>.</h2><p id="welcomeNote">You are logged in to Aveli.</p></div></div><section class="section"><div class="wrap"><div class="grid3"><article class="card"><h3>Your account</h3><p>Signed in as <strong id="welcomeEmail"></strong>.</p></article><article class="card"><h3>Discover and messages</h3><p>Member discovery and private messaging are still being prepared. They will open once privacy controls and moderation are ready.</p></article><article class="card"><h3>Stay safe</h3><p>Read our safety principles and community standards.</p><p><a href="#safety" data-page="safety">Safety centre →</a></p></article></div><p style="margin-top:22px"><button class="btn outline" type="button" data-signout style="color:var(--purple)">Log out</button></p></div></section></div>
+<div class="page" id="welcome"><div class="pageTop"><div class="wrap"><div class="kicker">Your space</div><h2>Welcome, <span id="welcomeName">member</span>.</h2><p id="welcomeNote">You are logged in to Aveli.</p></div></div><section class="section"><div class="wrap"><div class="grid3"><article class="card"><h3>Your account</h3><p>Signed in as <strong id="welcomeEmail"></strong>.</p></article><article class="card"><h3>Next steps</h3><p>1. Take the selfie check. 2. Complete your profile with a photo and a short video. 3. Browse members in Discover. Private messaging is still being prepared.</p></article><article class="card"><h3>Stay safe</h3><p>Read our safety principles and community standards.</p><p><a href="#safety" data-page="safety">Safety centre →</a></p></article></div><p style="margin-top:22px"><a class="btn" href="#profile" data-page="profile">Complete my profile</a> <button class="btn outline" type="button" data-signout style="color:var(--purple)">Log out</button></p></div></section></div>
+
+<div class="page" id="profile"><div class="pageTop"><div class="wrap"><div class="kicker">Your profile</div><h2>Make your profile yours.</h2><p>Share only what you want. Your photo and introduction are visible only to logged-in members, and only if you choose to show your profile.</p></div></div><section class="section"><div class="wrap" style="max-width:760px">
+<div class="panel" id="verifyPanel" style="margin-bottom:18px"><h3>Selfie check</h3><p class="muted" id="verifyText"></p>
+<div id="selfieForm">
+<label class="small"><input type="checkbox" id="selfieConsent"> I agree that Aveli may store my selfie privately to check that a real adult is behind my account. It will never be shown to other members.</label>
+<p><button class="btn" id="selfieStart" type="button" disabled>Open camera</button></p>
+<div id="selfieCamBox" hidden><video id="selfieVideo" class="selfieVideo" playsinline muted></video><p><button class="btn" id="selfieCapture" type="button">Take selfie</button></p></div>
+<div id="selfieReview" hidden><img id="selfiePreview" class="selfiePreview" alt="Your selfie preview"><p><button class="btn" id="selfieSubmit" type="button">Send selfie</button> <button class="btn outline" id="selfieRetake" type="button" style="color:var(--purple)">Retake</button></p></div>
+<canvas id="selfieCanvas" hidden></canvas>
+</div>
+<div id="selfieStatus" class="small" role="status" aria-live="polite"></div>
+<p class="small">This confirms a live person is using the camera. It is not a government age check.</p></div>
+<div class="panel"><form id="profileForm">
+<div class="formgrid">
+<div class="field"><label for="pfName">Display name</label><input id="pfName" maxlength="50" required></div>
+<div class="field"><label for="pfGoal">What are you looking for?</label><select id="pfGoal"><option>Friendship</option><option>Romantic relationship</option><option>Both friendship and relationships</option><option>Community and conversation</option></select></div>
+<div class="field"><label for="pfCountry">Country</label><input id="pfCountry" maxlength="60"></div>
+</div>
+<div class="field"><label for="pfBio">About you (up to 300 characters)</label><textarea id="pfBio" maxlength="300"></textarea></div>
+<div class="field"><label for="pfPhoto">Profile photo</label><div class="mediaBox"><img id="pfPhotoPreview" alt="Your profile photo" hidden><input id="pfPhoto" type="file" accept="image/*"><p><button class="btn outline" id="pfPhotoRemove" type="button" style="color:var(--purple)" hidden>Remove photo</button></p></div><p class="small">We shrink large photos automatically.</p></div>
+<div class="field"><label for="pfVideo">Short video introduction (up to 30 seconds)</label><div class="mediaBox"><video id="pfVideoPreview" controls playsinline hidden></video><input id="pfVideo" type="file" accept="video/*"><p><button class="btn outline" id="pfVideoRemove" type="button" style="color:var(--purple)" hidden>Remove video</button></p></div><p class="small">Record with your camera or choose a video. Up to 30 seconds and 50 MB.</p></div>
+<label class="small"><input type="checkbox" id="pfVisible"> Show my profile to other logged-in members (after my selfie check is approved)</label>
+<p><button class="btn" type="submit">Save profile</button></p><div id="profileStatus" role="status" aria-live="polite"></div></form></div>
+</div></section></div>
 
 <div class="page" id="safety"><div class="pageTop"><div class="wrap"><div class="kicker">Safety centre</div><h2>Kindness is a standard. Safety is a priority.</h2><p>These are the foundations planned for Aveli before real members are invited.</p></div></div><section class="section"><div class="wrap grid3"><article class="card"><div class="icon">18+</div><h3>Adults only</h3><p>Age assurance and clear processes to keep minors out of the service.</p></article><article class="card"><div class="icon">⊘</div><h3>Block and report</h3><p>Members must be able to block unwanted contact and report harmful behaviour.</p></article><article class="card"><div class="icon">⌑</div><h3>Privacy controls</h3><p>Control profile visibility and what personal details are shared.</p></article><article class="card"><div class="icon">✓</div><h3>Moderation</h3><p>Clear community rules, trained review processes and action on abuse.</p></article><article class="card"><div class="icon">♡</div><h3>Consent and boundaries</h3><p>No pressure, harassment, discrimination or unwanted sexual content.</p></article><article class="card"><div class="icon">♿</div><h3>Accessibility</h3><p>Keyboard support, screen-reader labels, contrast, captions and scalable text.</p></article></div><div class="wrap"><div class="notice">Before launch, Aveli needs a real moderation team/process, incident response, data protection plan, secure storage, age assurance and accessibility testing with disabled adults.</div></div></section></div>
 
@@ -59,7 +96,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <details class="card"><summary><strong>Who is Aveli for?</strong></summary><p class="muted">The planned platform is for adults aged 18 and over, including adults with disabilities and adults without disabilities who value inclusive connections.</p></details>
 <details class="card"><summary><strong>Will Aveli be free?</strong></summary><p class="muted">The initial goal is to make core community participation accessible. Any future optional paid features will be clearly explained before they are introduced.</p></details>
 <details class="card"><summary><strong>Can I use Aveli for friendship only?</strong></summary><p class="muted">Yes. Members should be able to state whether they are interested in friendship, relationships or community conversation.</p></details>
-<details class="card"><summary><strong>Is Aveli live now?</strong></summary><p class="muted">Account registration and login are being connected. Member discovery, messaging and moderation are not yet available.</p></details>
+<details class="card"><summary><strong>Is Aveli live now?</strong></summary><p class="muted">Aveli is in private testing. Accounts, profiles and discovery are being tested. Messaging and moderation tools are not ready yet.</p></details>
 <details class="card"><summary><strong>Do I have to disclose a disability or diagnosis?</strong></summary><p class="muted">The intended design should not require members to disclose medical or diagnostic details. Members should control what they choose to share.</p></details>
 </div></section></div>
 
@@ -72,8 +109,8 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <footer><div class="wrap foot"><strong>AVELI</strong><span>LOVE • FRIENDSHIP • CONNECTIONS</span><span><a href="#contact" data-page="contact">Contact</a> · <a href="#legal" data-page="legal">Policies</a> · <a href="#safety" data-page="safety">Safety</a></span><a href="#home" data-page="home">Back to top ↑</a></div></footer>
 <script>
 const pages=[...document.querySelectorAll('.page')];
-const authPages=['messages','welcome'];
-let signedIn=false;
+const authPages=['messages','welcome','profile'];
+let signedIn=false,appReady=false,currentUser=null,myProfile=null,myStatus='none',cameraStream=null,selfieBlob=null,discoverList=[];
 function currentId(){const h=location.hash.slice(1);return h.split('&')[0].split('?')[0]}
 function showPage(id){
   let target=document.getElementById(id);
@@ -84,6 +121,11 @@ function showPage(id){
   document.getElementById('navlinks').classList.remove('open');
   document.getElementById('hamb').setAttribute('aria-expanded','false');
   window.scrollTo({top:0,behavior:'auto'});
+  if(appReady){
+    if(id!=='profile')stopCamera();
+    if(id==='profile')loadMyProfile();
+    if(id==='discover')loadDiscover();
+  }
 }
 document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.dataset.page;history.pushState({id},'',`#${id}`);showPage(id)}));
 window.addEventListener('popstate',()=>showPage(currentId()||'home'));
@@ -179,26 +221,30 @@ const isConfirmLink=/access_token=/.test(location.hash)&&!isRecoveryLink;
 let confirmShown=false;
 if(isRecoveryLink){const area=document.getElementById('newPasswordArea');if(area)area.hidden=false;const note=document.getElementById('resetStatus');if(note)note.textContent='Enter a new password below.';}
 function applyAuthState(session){
+  const wasSignedIn=signedIn;
   signedIn=!!session?.user;
+  currentUser=signedIn?session.user:null;
   document.querySelectorAll('[data-auth-only]').forEach(el=>el.hidden=!signedIn);
   document.querySelectorAll('[data-guest-only]').forEach(el=>el.hidden=signedIn);
   if(signedIn){
-    const u=session.user, meta=u.user_metadata||{};
+    const meta=currentUser.user_metadata||{};
     document.getElementById('welcomeName').textContent=meta.display_name||'member';
-    document.getElementById('welcomeEmail').textContent=u.email||'';
-  }
+    document.getElementById('welcomeEmail').textContent=currentUser.email||'';
+  }else{myProfile=null;myStatus='none';}
   let id=currentId()||'home';
+  let changed=wasSignedIn!==signedIn;
   if(signedIn&&isConfirmLink&&!confirmShown){
     confirmShown=true;
     document.getElementById('welcomeNote').textContent='Your email is confirmed and you are logged in.';
     history.replaceState({}, '', '#welcome');
-    id='welcome';
-  } else if(signedIn&&(id==='login'||id==='signup')){
+    id='welcome';changed=true;
+  }else if(signedIn&&(id==='login'||id==='signup')){
     history.replaceState({}, '', '#welcome');
-    id='welcome';
+    id='welcome';changed=true;
   }
-  if(authPages.includes(id)||id==='welcome')showPage(id);
+  if(changed&&(authPages.includes(id)||id==='discover'))showPage(id);
 }
+appReady=true;
 applyAuthState(null);
 if (aveliSupabase) {
   // Show the correct nav buttons straight away after a refresh.
@@ -215,5 +261,296 @@ if (aveliSupabase) {
 }
 
 document.querySelectorAll('[data-signout]').forEach(btn=>btn.addEventListener('click', async () => { if (!aveliSupabase) return; const { error } = await aveliSupabase.auth.signOut(); if (error) alert(error.message); else { history.pushState({}, '', '#home'); showPage('home'); } }));
+
+// ===== Stage 1: profiles, photo and video, selfie check, discover =====
+const byId=id=>document.getElementById(id);
+const stamp=()=>new Date().toISOString();
+async function signedUrl(bucket,path){
+  if(!path||!aveliSupabase)return null;
+  const {data,error}=await aveliSupabase.storage.from(bucket).createSignedUrl(path,3600);
+  return error?null:data.signedUrl;
+}
+function resizeImage(file,max){
+  return new Promise((resolve,reject)=>{
+    const img=new Image();const url=URL.createObjectURL(file);
+    img.onload=()=>{
+      URL.revokeObjectURL(url);
+      const scale=Math.min(1,max/Math.max(img.width,img.height));
+      const w=Math.round(img.width*scale),h=Math.round(img.height*scale);
+      const c=document.createElement('canvas');c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      c.toBlob(b=>b?resolve(b):reject(new Error('We could not process that photo.')),'image/jpeg',0.85);
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('We could not read that photo. Please choose a JPG or PNG.'))};
+    img.src=url;
+  });
+}
+function videoDuration(file){
+  return new Promise((resolve,reject)=>{
+    const v=document.createElement('video');v.preload='metadata';
+    const url=URL.createObjectURL(file);
+    v.onloadedmetadata=()=>{URL.revokeObjectURL(url);resolve(v.duration)};
+    v.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('We could not read that video. Please choose an MP4 recorded on your phone.'))};
+    v.src=url;
+  });
+}
+
+// ---------- selfie check ----------
+function stopCamera(){
+  if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}
+  const v=byId('selfieVideo');if(v)v.srcObject=null;
+  const box=byId('selfieCamBox');if(box)box.hidden=true;
+}
+function renderVerification(){
+  const msgs={
+    none:'Take a live selfie so we can check that a real adult is behind this account. You need this to browse members and to appear on Aveli.',
+    pending:'Your selfie has been sent and is waiting for review. You can browse approved members now. Your profile appears once you are approved.',
+    approved:'Your selfie check is approved. Your profile can be shown to other members.',
+    rejected:'We could not approve your last selfie. Please take a new one.'
+  };
+  byId('verifyText').textContent=msgs[myStatus]||msgs.none;
+  byId('selfieForm').hidden=(myStatus==='pending'||myStatus==='approved');
+}
+byId('selfieConsent').addEventListener('change',e=>{byId('selfieStart').disabled=!e.target.checked});
+byId('selfieStart').addEventListener('click',async()=>{
+  const st=byId('selfieStatus');
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){st.textContent='This browser cannot open the camera. Please try Chrome or Safari.';return}
+  try{
+    stopCamera();
+    cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:720},height:{ideal:720}},audio:false});
+    const v=byId('selfieVideo');v.srcObject=cameraStream;
+    try{await v.play()}catch(_){}
+    byId('selfieCamBox').hidden=false;byId('selfieReview').hidden=true;
+    st.textContent='Look at the camera, then tap Take selfie.';
+  }catch(err){
+    st.textContent='We could not open your camera. Please allow camera access in your browser settings and try again.';
+  }
+});
+byId('selfieCapture').addEventListener('click',()=>{
+  const st=byId('selfieStatus'),v=byId('selfieVideo');
+  if(!v.videoWidth){st.textContent='The camera is not ready yet. Wait a moment and try again.';return}
+  const size=Math.min(v.videoWidth,v.videoHeight,720);
+  const c=byId('selfieCanvas');c.width=size;c.height=size;
+  c.getContext('2d').drawImage(v,(v.videoWidth-size)/2,(v.videoHeight-size)/2,size,size,0,0,size,size);
+  c.toBlob(b=>{
+    if(!b){st.textContent='We could not take the selfie. Please try again.';return}
+    selfieBlob=b;
+    byId('selfiePreview').src=URL.createObjectURL(b);
+    stopCamera();
+    byId('selfieReview').hidden=false;
+    st.textContent='Happy with it? Tap Send selfie, or Retake.';
+  },'image/jpeg',0.85);
+});
+byId('selfieRetake').addEventListener('click',()=>{selfieBlob=null;byId('selfieReview').hidden=true;byId('selfieStart').click()});
+byId('selfieSubmit').addEventListener('click',async e=>{
+  const st=byId('selfieStatus'),btn=e.currentTarget;
+  if(!selfieBlob||!currentUser||!aveliSupabase)return;
+  btn.disabled=true;st.textContent='Sending your selfie…';
+  try{
+    const path=currentUser.id+'/selfie-'+Date.now()+'.jpg';
+    const up=await aveliSupabase.storage.from('verification-selfies').upload(path,selfieBlob,{contentType:'image/jpeg'});
+    if(up.error)throw up.error;
+    const rpc=await aveliSupabase.rpc('submit_selfie',{p_path:path});
+    if(rpc.error)throw rpc.error;
+    selfieBlob=null;byId('selfieReview').hidden=true;
+    myStatus='pending';renderVerification();
+    st.textContent='Thank you. Your selfie has been sent for review.';
+  }catch(err){st.textContent=err.message||'We could not send your selfie. Please try again.'}
+  finally{btn.disabled=false}
+});
+
+// ---------- my profile ----------
+async function showMyMedia(){
+  const img=byId('pfPhotoPreview'),vid=byId('pfVideoPreview');
+  const pUrl=await signedUrl('profile-photos',myProfile&&myProfile.photo_path);
+  if(pUrl){img.src=pUrl;img.hidden=false}else{img.removeAttribute('src');img.hidden=true}
+  const vUrl=await signedUrl('profile-videos',myProfile&&myProfile.video_path);
+  if(vUrl){vid.src=vUrl;vid.hidden=false}else{vid.removeAttribute('src');vid.hidden=true}
+  byId('pfPhotoRemove').hidden=!(myProfile&&myProfile.photo_path);
+  byId('pfVideoRemove').hidden=!(myProfile&&myProfile.video_path);
+}
+async function loadMyProfile(){
+  const st=byId('profileStatus');
+  if(!signedIn||!aveliSupabase||!currentUser)return;
+  st.textContent='Loading your profile…';
+  const {data,error}=await aveliSupabase.from('profiles')
+    .select('display_name,bio,connection_goal,country,photo_path,video_path,is_visible,verification_status')
+    .eq('user_id',currentUser.id).maybeSingle();
+  if(error){st.textContent='We could not load your profile: '+error.message;return}
+  myProfile=data||{};
+  myStatus=myProfile.verification_status||'none';
+  const meta=currentUser.user_metadata||{};
+  byId('pfName').value=myProfile.display_name||meta.display_name||'';
+  const goal=myProfile.connection_goal||meta.connection_goal||'Friendship';
+  const sel=byId('pfGoal');sel.value=[...sel.options].some(o=>o.value===goal)?goal:'Friendship';
+  byId('pfCountry').value=myProfile.country||meta.country||'';
+  byId('pfBio').value=myProfile.bio||'';
+  byId('pfVisible').checked=!!myProfile.is_visible;
+  byId('pfPhoto').value='';byId('pfVideo').value='';
+  renderVerification();
+  await showMyMedia();
+  st.textContent='';
+}
+byId('pfPhoto').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=byId('pfPhotoPreview');img.src=URL.createObjectURL(f);img.hidden=false;
+});
+byId('pfVideo').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const v=byId('pfVideoPreview');v.src=URL.createObjectURL(f);v.hidden=false;
+});
+async function removeMedia(kind){
+  const st=byId('profileStatus');
+  const bucket=kind==='photo'?'profile-photos':'profile-videos';
+  const col=kind==='photo'?'photo_path':'video_path';
+  const old=myProfile&&myProfile[col];
+  if(!old||!currentUser)return;
+  const {error}=await aveliSupabase.from('profiles').update({[col]:null,updated_at:stamp()}).eq('user_id',currentUser.id);
+  if(error){st.textContent='We could not remove it: '+error.message;return}
+  await aveliSupabase.storage.from(bucket).remove([old]);
+  myProfile[col]=null;await showMyMedia();
+  st.textContent=(kind==='photo'?'Photo':'Video')+' removed.';
+}
+byId('pfPhotoRemove').addEventListener('click',()=>removeMedia('photo'));
+byId('pfVideoRemove').addEventListener('click',()=>removeMedia('video'));
+byId('profileForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const st=byId('profileStatus'),btn=e.submitter;
+  if(!signedIn||!aveliSupabase||!currentUser){st.textContent='Please log in first.';return}
+  if(btn)btn.disabled=true;
+  st.textContent='Saving…';
+  const uploaded=[];let saved=false;
+  try{
+    const uid=currentUser.id;
+    let photo_path=myProfile&&myProfile.photo_path||null,video_path=myProfile&&myProfile.video_path||null;
+    const oldPhoto=photo_path,oldVideo=video_path;
+    const photoFile=byId('pfPhoto').files[0],videoFile=byId('pfVideo').files[0];
+    let videoExt=null;
+    if(videoFile){
+      const types={'video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov','video/3gpp':'3gp'};
+      videoExt=types[videoFile.type];
+      if(!videoExt)throw new Error('Please choose an MP4, MOV, WebM or 3GP video.');
+      if(videoFile.size>50*1024*1024)throw new Error('That video is larger than 50 MB. Please record a shorter or lower-quality one.');
+      const dur=await videoDuration(videoFile);
+      if(dur>31)throw new Error('Your video is '+Math.round(dur)+' seconds long. Please keep it to 30 seconds or less.');
+    }
+    if(photoFile){
+      st.textContent='Uploading your photo…';
+      const blob=await resizeImage(photoFile,1200);
+      const path=uid+'/photo-'+Date.now()+'.jpg';
+      const r=await aveliSupabase.storage.from('profile-photos').upload(path,blob,{contentType:'image/jpeg'});
+      if(r.error)throw r.error;
+      uploaded.push({bucket:'profile-photos',path});
+      photo_path=path;
+    }
+    if(videoFile){
+      st.textContent='Uploading your video… this can take a minute.';
+      const path=uid+'/intro-'+Date.now()+'.'+videoExt;
+      const r=await aveliSupabase.storage.from('profile-videos').upload(path,videoFile,{contentType:videoFile.type});
+      if(r.error)throw r.error;
+      uploaded.push({bucket:'profile-videos',path});
+      video_path=path;
+    }
+    const fields={
+      display_name:byId('pfName').value.trim().slice(0,50),
+      bio:byId('pfBio').value.trim().slice(0,300)||null,
+      connection_goal:byId('pfGoal').value,
+      country:byId('pfCountry').value.trim().slice(0,60)||null,
+      photo_path,video_path,
+      is_visible:byId('pfVisible').checked,
+      updated_at:stamp()
+    };
+    let res=await aveliSupabase.from('profiles').update(fields).eq('user_id',uid).select('user_id');
+    if(res.error)throw res.error;
+    if(!res.data||!res.data.length){
+      res=await aveliSupabase.from('profiles').insert({user_id:uid,...fields});
+      if(res.error)throw res.error;
+    }
+    saved=true;
+    if(photoFile&&oldPhoto&&oldPhoto!==photo_path)await aveliSupabase.storage.from('profile-photos').remove([oldPhoto]);
+    if(videoFile&&oldVideo&&oldVideo!==video_path)await aveliSupabase.storage.from('profile-videos').remove([oldVideo]);
+    await loadMyProfile();
+    st.textContent=fields.is_visible&&myStatus!=='approved'
+      ?'Profile saved. It will appear to other members once your selfie check is approved.'
+      :'Profile saved.';
+  }catch(err){
+    if(!saved){for(const u of uploaded){try{await aveliSupabase.storage.from(u.bucket).remove([u.path])}catch(_){}}}
+    st.textContent=err.message||'We could not save your profile. Please try again.';
+  }
+  finally{if(btn)btn.disabled=false}
+});
+
+// ---------- discover ----------
+async function loadDiscover(){
+  const guest=byId('discoverGuest'),member=byId('discoverMember'),gate=byId('discoverGate'),st=byId('discoverStatus');
+  if(!signedIn||!aveliSupabase||!currentUser){guest.hidden=false;member.hidden=true;return}
+  guest.hidden=true;member.hidden=false;
+  st.textContent='Loading members…';
+  const me=await aveliSupabase.from('profiles').select('verification_status').eq('user_id',currentUser.id).maybeSingle();
+  myStatus=(me.data&&me.data.verification_status)||'none';
+  if(myStatus==='none'||myStatus==='rejected'){
+    gate.hidden=false;byId('discoverBrowse').hidden=true;st.textContent='';discoverList=[];return;
+  }
+  gate.hidden=true;byId('discoverBrowse').hidden=false;
+  const {data,error}=await aveliSupabase.from('profiles')
+    .select('user_id,display_name,bio,connection_goal,country,photo_path,video_path')
+    .eq('is_visible',true).neq('user_id',currentUser.id).not('display_name','is',null)
+    .order('updated_at',{ascending:false}).limit(60);
+  if(error){st.textContent='We could not load members: '+error.message;return}
+  const rows=data||[];
+  const paths=rows.map(r=>r.photo_path).filter(Boolean);
+  const urls={};
+  if(paths.length){
+    const s=await aveliSupabase.storage.from('profile-photos').createSignedUrls(paths,3600);
+    if(!s.error&&s.data)s.data.forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl});
+  }
+  discoverList=rows.map(r=>({...r,photoUrl:urls[r.photo_path]||null}));
+  renderMembers();
+}
+function renderMembers(){
+  const grid=byId('memberGrid'),st=byId('discoverStatus');
+  grid.replaceChildren();
+  const goal=byId('dsGoal').value,term=byId('dsSearch').value.trim().toLowerCase();
+  const list=discoverList.filter(m=>{
+    if(goal!=='all'&&m.connection_goal!==goal)return false;
+    if(!term)return true;
+    return [m.display_name,m.bio,m.country,m.connection_goal].some(v=>v&&v.toLowerCase().includes(term));
+  });
+  list.forEach(m=>{
+    const art=document.createElement('article');art.className='member';
+    if(m.photoUrl){
+      const img=document.createElement('img');img.className='photo';img.loading='lazy';
+      img.alt='Profile photo of '+m.display_name;img.src=m.photoUrl;art.appendChild(img);
+    }else{
+      const av=document.createElement('div');av.className='avatar';
+      av.textContent=(m.display_name||'?').charAt(0).toUpperCase();art.appendChild(av);
+    }
+    const body=document.createElement('div');body.className='memberBody';
+    const h=document.createElement('h3');h.textContent=m.display_name;body.appendChild(h);
+    if(m.bio){const p=document.createElement('p');p.textContent=m.bio;body.appendChild(p)}
+    const chips=document.createElement('div');chips.className='chips';
+    [m.connection_goal,m.country].filter(Boolean).forEach(t=>{const c=document.createElement('span');c.className='chip';c.textContent=t;chips.appendChild(c)});
+    body.appendChild(chips);
+    if(m.video_path){
+      const actions=document.createElement('div');actions.className='actions';
+      const b=document.createElement('button');b.type='button';b.className='btn outline';b.style.color='var(--purple)';
+      b.textContent='Watch introduction';
+      b.addEventListener('click',async()=>{
+        b.disabled=true;b.textContent='Loading…';
+        const url=await signedUrl('profile-videos',m.video_path);
+        if(!url){b.disabled=false;b.textContent='Could not load. Try again';return}
+        const v=document.createElement('video');v.className='preview';v.controls=true;v.playsInline=true;v.src=url;
+        actions.replaceChildren(v);v.play().catch(()=>{});
+      });
+      actions.appendChild(b);body.appendChild(actions);
+    }
+    art.appendChild(body);grid.appendChild(art);
+  });
+  st.textContent=discoverList.length===0
+    ?'No approved members have shown their profile yet. Check back soon.'
+    :list.length+' member(s) shown.';
+}
+byId('dsGoal').addEventListener('change',renderMembers);
+byId('dsSearch').addEventListener('input',renderMembers);
 </script>
 </body></html>
