@@ -20,17 +20,18 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 [hidden]{display:none!important}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media(max-width:780px){.navlinks{display:none;position:absolute;top:71px;left:0;right:0;padding:16px 20px;background:white;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.hamb{display:block}.hero{padding:48px 0}.heroGrid,.two{grid-template-columns:1fr}.heroLogo{order:-1}.heroLogo img{max-width:360px;display:block;margin:auto}.grid3,.memberGrid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.chatLayout{grid-template-columns:1fr}.section{padding:52px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.navlinks a.btn{color:#fff}.navlinks a.btn:hover{text-decoration:none}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#home" data-page="home"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 rx=%2240%22 fill=%22%23211033%22/%3E%3Cpath d=%22M100 154C80 137 43 111 43 77c0-34 43-47 57-14 14-33 57-20 57 14 0 34-37 60-57 77Z%22 fill=%22none%22 stroke=%22%23d3adff%22 stroke-width=%2210%22 stroke-linecap=%22round%22/%3E%3Ctext x=%22100%22 y=%22183%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2213%22 letter-spacing=%223%22 fill=%22white%22%3EAVELI%3C/text%3E%3C/svg%3E" alt="Aveli logo"><span>AVELI</span></a>
 <nav class="navlinks" id="navlinks" aria-label="Main navigation">
-<a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login">Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages</a><button class="btn outline" id="signOutBtn" type="button" data-auth-only hidden>Log out</button>
+<a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login" data-guest-only>Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#welcome" data-page="welcome" data-auth-only hidden>My Aveli</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages</a><button class="btn outline" id="signOutBtn" data-signout type="button" data-auth-only hidden>Log out</button>
 </nav><button class="hamb" id="hamb" aria-expanded="false" aria-controls="navlinks">Menu</button></div></header>
 <main>
 <div class="page active" id="home">
-<section class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">Love • Friendship • Connections</div><h1>A space for.<br><em>Meaningful connections.</em></h1><p>A welcoming online community being prepared for adults who want to meet, make friends and explore relationships with respect, dignity and inclusion at the heart of every connection.</p><div class="heroActions"><a class="btn light" href="#signup" data-page="signup">Create an account</a><a class="btn outline" href="#about" data-page="about">Discover Aveli</a></div></div><div class="heroLogo"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 rx=%2240%22 fill=%22%23211033%22/%3E%3Cpath d=%22M100 154C80 137 43 111 43 77c0-34 43-47 57-14 14-33 57-20 57 14 0 34-37 60-57 77Z%22 fill=%22none%22 stroke=%22%23d3adff%22 stroke-width=%2210%22 stroke-linecap=%22round%22/%3E%3Ctext x=%22100%22 y=%22183%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2213%22 letter-spacing=%223%22 fill=%22white%22%3EAVELI%3C/text%3E%3C/svg%3E" alt="Aveli logo and motto"></div></div></section>
+<section class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">Love • Friendship • Connections</div><h1>A space for<br><em>meaningful connections.</em></h1><p>A welcoming online community being prepared for adults who want to meet, make friends and explore relationships with respect, dignity and inclusion at the heart of every connection.</p><div class="heroActions"><a class="btn light" href="#signup" data-page="signup">Create an account</a><a class="btn outline" href="#about" data-page="about">Discover Aveli</a></div></div><div class="heroLogo"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 rx=%2240%22 fill=%22%23211033%22/%3E%3Cpath d=%22M100 154C80 137 43 111 43 77c0-34 43-47 57-14 14-33 57-20 57 14 0 34-37 60-57 77Z%22 fill=%22none%22 stroke=%22%23d3adff%22 stroke-width=%2210%22 stroke-linecap=%22round%22/%3E%3Ctext x=%22100%22 y=%22183%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2213%22 letter-spacing=%223%22 fill=%22white%22%3EAVELI%3C/text%3E%3C/svg%3E" alt="Aveli logo and motto"></div></div></section>
 <div class="strip">A community shaped by respect, choice, accessibility and belonging.</div>
 <section class="section"><div class="wrap"><div class="sectionHead"><div class="kicker">What brings us together</div><h2>Connection should be open to everyone.</h2><p>Aveli welcomes adults with disabilities and adults without disabilities who value inclusive, genuine relationships.</p></div><div class="grid3">
 <article class="card"><div class="icon">♡</div><h3>Friendship</h3><p>Meet people with shared interests and build supportive friendships at your own pace.</p></article>
@@ -49,6 +50,8 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <div class="page" id="discover"><div class="pageTop"><div class="wrap"><div class="kicker">Discover</div><h2>Meet people through shared interests.</h2><p>Real member profiles will appear here when the member directory and its privacy controls are enabled.</p></div></div><section class="section"><div class="wrap"><div class="panel" id="members"><h3>Member discovery is being prepared</h3><p class="muted">There are no public member profiles available yet. We will not display invented people as if they were real members. Sign-in, member profiles, privacy settings and moderation must all be configured before discovery opens.</p><a class="btn" href="#signup" data-page="signup">Create an account</a></div></div></section></div>
 
 <div class="page" id="messages"><div class="pageTop"><div class="wrap"><div class="kicker">Your conversations</div><h2>Messages</h2><p>Private conversations will be available after the secure messaging service is configured.</p></div></div><section class="section"><div class="wrap"><div class="panel"><h3>Messaging is not open yet</h3><p class="muted">No sample conversations are shown, and this page will not pretend a message has been sent. Secure conversations require verified member profiles, conversation permissions, database policies and abuse-reporting tools.</p><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a></div></div></section></div>
+
+<div class="page" id="welcome"><div class="pageTop"><div class="wrap"><div class="kicker">Your space</div><h2>Welcome, <span id="welcomeName">member</span>.</h2><p id="welcomeNote">You are logged in to Aveli.</p></div></div><section class="section"><div class="wrap"><div class="grid3"><article class="card"><h3>Your account</h3><p>Signed in as <strong id="welcomeEmail"></strong>.</p></article><article class="card"><h3>Discover and messages</h3><p>Member discovery and private messaging are still being prepared. They will open once privacy controls and moderation are ready.</p></article><article class="card"><h3>Stay safe</h3><p>Read our safety principles and community standards.</p><p><a href="#safety" data-page="safety">Safety centre →</a></p></article></div><p style="margin-top:22px"><button class="btn outline" type="button" data-signout style="color:var(--purple)">Log out</button></p></div></section></div>
 
 <div class="page" id="safety"><div class="pageTop"><div class="wrap"><div class="kicker">Safety centre</div><h2>Kindness is a standard. Safety is a priority.</h2><p>These are the foundations planned for Aveli before real members are invited.</p></div></div><section class="section"><div class="wrap grid3"><article class="card"><div class="icon">18+</div><h3>Adults only</h3><p>Age assurance and clear processes to keep minors out of the service.</p></article><article class="card"><div class="icon">⊘</div><h3>Block and report</h3><p>Members must be able to block unwanted contact and report harmful behaviour.</p></article><article class="card"><div class="icon">⌑</div><h3>Privacy controls</h3><p>Control profile visibility and what personal details are shared.</p></article><article class="card"><div class="icon">✓</div><h3>Moderation</h3><p>Clear community rules, trained review processes and action on abuse.</p></article><article class="card"><div class="icon">♡</div><h3>Consent and boundaries</h3><p>No pressure, harassment, discrimination or unwanted sexual content.</p></article><article class="card"><div class="icon">♿</div><h3>Accessibility</h3><p>Keyboard support, screen-reader labels, contrast, captions and scalable text.</p></article></div><div class="wrap"><div class="notice">Before launch, Aveli needs a real moderation team/process, incident response, data protection plan, secure storage, age assurance and accessibility testing with disabled adults.</div></div></section></div>
 
@@ -69,7 +72,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <footer><div class="wrap foot"><strong>AVELI</strong><span>LOVE • FRIENDSHIP • CONNECTIONS</span><span><a href="#contact" data-page="contact">Contact</a> · <a href="#legal" data-page="legal">Policies</a> · <a href="#safety" data-page="safety">Safety</a></span><a href="#home" data-page="home">Back to top ↑</a></div></footer>
 <script>
 const pages=[...document.querySelectorAll('.page')];
-const authPages=['messages'];
+const authPages=['messages','welcome'];
 let signedIn=false;
 function currentId(){const h=location.hash.slice(1);return h.split('&')[0].split('?')[0]}
 function showPage(id){
@@ -125,6 +128,7 @@ document.getElementById('signupForm').addEventListener('submit', async e => {
       ? 'Your Aveli account has been created. You are now registered.'
       : 'Your account has been created. Please check your email and confirm your address before logging in.';
     e.target.reset();
+    if (data.session) { applyAuthState(data.session); history.pushState({}, '', '#welcome'); showPage('welcome'); }
   } catch (err) {
     status.textContent = err.message || 'We could not create your account. Please try again.';
   } finally { if (button) button.disabled = false; }
@@ -142,7 +146,7 @@ document.getElementById('loginForm').addEventListener('submit', async e => {
       password: document.getElementById('liPass').value
     });
     if (error) throw error;
-    status.textContent = 'Welcome back to Aveli. You are logged in as ' + (data.user.email || 'a member') + '.';
+    applyAuthState(data.session); history.pushState({}, '', '#welcome'); showPage('welcome');
   } catch (err) {
     status.textContent = err.message || 'Login failed. Please check your details and try again.';
   } finally { if (button) button.disabled = false; }
@@ -171,12 +175,28 @@ document.getElementById('saveNewPassword').addEventListener('click', async () =>
     document.getElementById('newPassword').value = '';
   } catch (err) { status.textContent = err.message || 'We could not update your password.'; }
 });
+const isConfirmLink=/access_token=/.test(location.hash)&&!isRecoveryLink;
+let confirmShown=false;
 function applyAuthState(session){
   signedIn=!!session?.user;
   document.querySelectorAll('[data-auth-only]').forEach(el=>el.hidden=!signedIn);
   document.querySelectorAll('[data-guest-only]').forEach(el=>el.hidden=signedIn);
-  const id=currentId()||'home';
-  if(authPages.includes(id))showPage(id);
+  if(signedIn){
+    const u=session.user, meta=u.user_metadata||{};
+    document.getElementById('welcomeName').textContent=meta.display_name||'member';
+    document.getElementById('welcomeEmail').textContent=u.email||'';
+  }
+  let id=currentId()||'home';
+  if(signedIn&&isConfirmLink&&!confirmShown){
+    confirmShown=true;
+    document.getElementById('welcomeNote').textContent='Your email is confirmed and you are logged in.';
+    history.replaceState({}, '', '#welcome');
+    id='welcome';
+  } else if(signedIn&&(id==='login'||id==='signup')){
+    history.replaceState({}, '', '#welcome');
+    id='welcome';
+  }
+  if(authPages.includes(id)||id==='welcome')showPage(id);
 }
 applyAuthState(null);
 if (aveliSupabase) {
@@ -193,6 +213,6 @@ if (aveliSupabase) {
   });
 }
 
-document.getElementById('signOutBtn').addEventListener('click', async () => { if (!aveliSupabase) return; const { error } = await aveliSupabase.auth.signOut(); if (error) alert(error.message); else { history.pushState({}, '', '#home'); showPage('home'); } });
+document.querySelectorAll('[data-signout]').forEach(btn=>btn.addEventListener('click', async () => { if (!aveliSupabase) return; const { error } = await aveliSupabase.auth.signOut(); if (error) alert(error.message); else { history.pushState({}, '', '#home'); showPage('home'); } }));
 </script>
 </body></html>
