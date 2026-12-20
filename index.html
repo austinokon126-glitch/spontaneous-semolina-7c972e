@@ -158,7 +158,7 @@ document.getElementById('resetDemo').addEventListener('click', async () => {
   if (!aveliSupabase) { status.textContent = 'The account service is unavailable. Please try again later.'; return; }
   status.textContent = 'Sending a secure reset link…';
   try {
-    const { error } = await aveliSupabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname + '#reset' });
+    const { error } = await aveliSupabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
     if (error) throw error;
     status.textContent = 'If an account exists for that email, a password reset link will be sent.';
   } catch (err) { status.textContent = err.message || 'We could not send the reset email.'; }
@@ -177,6 +177,7 @@ document.getElementById('saveNewPassword').addEventListener('click', async () =>
 });
 const isConfirmLink=/access_token=/.test(location.hash)&&!isRecoveryLink;
 let confirmShown=false;
+if(isRecoveryLink){const area=document.getElementById('newPasswordArea');if(area)area.hidden=false;const note=document.getElementById('resetStatus');if(note)note.textContent='Enter a new password below.';}
 function applyAuthState(session){
   signedIn=!!session?.user;
   document.querySelectorAll('[data-auth-only]').forEach(el=>el.hidden=!signedIn);
