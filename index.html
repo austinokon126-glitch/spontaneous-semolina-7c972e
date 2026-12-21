@@ -59,13 +59,13 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 .adminCounts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.stat{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;text-align:center}.stat strong{display:block;font-size:1.5rem}.stat span{color:var(--muted);font-size:.82rem}
 @media(max-width:520px){.adminCounts{grid-template-columns:repeat(2,1fr)}}
 .rcard{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff;margin-bottom:12px;overflow-wrap:anywhere}.rcard img{max-width:100%;max-height:360px;border-radius:12px;display:block;margin:8px 0}.rcard blockquote{margin:8px 0;padding:8px 12px;border-left:4px solid var(--line);background:var(--lav)}.rcard input{width:100%;padding:10px 12px;border:1px solid #d8cfe1;border-radius:11px}
-.postText{padding:4px 16px 8px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.02rem}#postBody{width:100%;padding:12px;border:1px solid #d8cfe1;border-radius:12px;font:inherit}.bubble{-webkit-touch-callout:none}</style>
+.postText{padding:4px 16px 8px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.02rem}#postBody{width:100%;padding:12px;border:1px solid #d8cfe1;border-radius:12px;font:inherit}.bubble{-webkit-touch-callout:none}.btns .btn{margin:2px 0}</style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#home" data-page="home"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 rx=%2240%22 fill=%22%23211033%22/%3E%3Cpath d=%22M100 154C80 137 43 111 43 77c0-34 43-47 57-14 14-33 57-20 57 14 0 34-37 60-57 77Z%22 fill=%22none%22 stroke=%22%23d3adff%22 stroke-width=%2210%22 stroke-linecap=%22round%22/%3E%3Ctext x=%22100%22 y=%22183%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2213%22 letter-spacing=%223%22 fill=%22white%22%3EAVELI%3C/text%3E%3C/svg%3E" alt="Aveli logo"><span>AVELI</span></a>
 <nav class="navlinks" id="navlinks" aria-label="Main navigation">
-<a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login" data-guest-only>Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#welcome" data-page="welcome" data-auth-only hidden>My Aveli</a><a href="#profile" data-page="profile" data-auth-only hidden>My profile</a><a href="#feed" data-page="feed" data-auth-only hidden>Feed</a><a href="#photos" data-page="photos" data-auth-only hidden>Photos</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages</a><a href="#admin" data-page="admin" data-admin-only hidden>Admin</a><button class="btn outline" id="signOutBtn" data-signout type="button" data-auth-only hidden>Log out</button>
+<a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login" data-guest-only>Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#welcome" data-page="welcome" data-auth-only hidden>My Aveli</a><a href="#profile" data-page="profile" data-auth-only hidden>My profile</a><a href="#feed" data-page="feed" data-auth-only hidden>Feed</a><a href="#photos" data-page="photos" data-auth-only hidden>Photos</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages<span class="badge" id="navBadge" hidden></span></a><a href="#admin" data-page="admin" data-admin-only hidden>Admin</a><button class="btn outline" id="signOutBtn" data-signout type="button" data-auth-only hidden>Log out</button>
 </nav><button class="hamb" id="hamb" aria-expanded="false" aria-controls="navlinks">Menu</button></div></header>
 <main>
 <div class="page active" id="home">
@@ -124,7 +124,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 </div>
 <div id="selfieStatus" class="small" role="status" aria-live="polite"></div>
 <p class="small">This confirms a live person is using the camera. It is not a government age check.</p></div>
-<div class="tabs" role="tablist"><button type="button" class="tab active" id="pfTabOv" role="tab" aria-selected="true">Overview</button><button type="button" class="tab" id="pfTabPh" role="tab" aria-selected="false">My photos</button><button type="button" class="tab" id="pfTabEd" role="tab" aria-selected="false">Edit profile</button><button type="button" class="tab" id="pfTabSf" role="tab" aria-selected="false">Safety</button></div>
+<div class="tabs" role="tablist"><button type="button" class="tab active" id="pfTabOv" role="tab" aria-selected="true">Overview</button><button type="button" class="tab" id="pfTabPh" role="tab" aria-selected="false">My photos</button><button type="button" class="tab" id="pfTabEd" role="tab" aria-selected="false">Edit profile</button><button type="button" class="tab" id="pfTabFv" role="tab" aria-selected="false">Saved</button><button type="button" class="tab" id="pfTabSf" role="tab" aria-selected="false">Safety</button><button type="button" class="tab" id="pfTabAc" role="tab" aria-selected="false">Account</button></div>
 <div class="panel" id="pfOverview">
 <div class="ovTop"><div id="ovPic" class="ovPic"></div><div><h3 id="ovName"></h3><p class="muted" id="ovMeta"></p><p class="small" id="ovVis"></p></div></div>
 <dl class="ovList"><dt>Email</dt><dd id="ovEmail"></dd><dt>Looking for</dt><dd id="ovGoal"></dd><dt>Interested in</dt><dd id="ovSeek"></dd><dt>About me</dt><dd id="ovBio"></dd><dt>Disabilities</dt><dd id="ovDis"></dd><dt>Selfie check</dt><dd id="ovVer"></dd></dl>
@@ -137,6 +137,12 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <p><button class="btn" id="gpUpload" type="button">Upload</button></p>
 <p id="gpStatus" class="small" role="status" aria-live="polite"></p>
 <div id="myPhotoGrid" class="photoFeed"></div>
+</div>
+<div class="panel" id="pfSaved" hidden><h3>Saved members</h3><p class="muted">Members you saved with the star. Only you can see this list.</p><div id="savedList" class="clist"></div><p id="savedEmpty" class="muted" hidden>You have not saved anyone yet. Open a member's profile and tap Save.</p><p id="savedStatus" class="small" role="status" aria-live="polite"></p></div>
+<div class="panel" id="pfAccount" hidden>
+<h3>Change password</h3><div class="field"><label for="acPw1">New password (8+ characters)</label><input id="acPw1" type="password" autocomplete="new-password"></div><div class="field"><label for="acPw2">Type it again</label><input id="acPw2" type="password" autocomplete="new-password"></div><p><button type="button" class="btn" id="acPwSave">Change password</button></p><p id="acPwStatus" class="small" role="status" aria-live="polite"></p>
+<h3 style="margin-top:24px">Download my data</h3><p class="muted">Get a copy of the information Aveli holds about you (your profile, posts, comments and messages you sent). Your selfie is never included.</p><p><button type="button" class="btn outline" id="acExport" style="color:var(--purple)">Download my data</button></p><p id="acExStatus" class="small" role="status" aria-live="polite"></p>
+<h3 style="margin-top:24px;color:#a02323">Delete my account</h3><p class="muted">This permanently deletes your account, profile, photos, posts, comments and messages. It cannot be undone. To pause instead, untick "Show my profile" in Edit profile.</p><div class="field"><label for="acDelText">Type DELETE to confirm</label><input id="acDelText" autocomplete="off"></div><p><button type="button" class="btn outline" id="acDelete" disabled style="color:#a02323">Delete my account</button></p><p id="acDelStatus" class="small" role="status" aria-live="polite"></p>
 </div>
 <div class="panel" id="pfSafety" hidden><h3>Blocked members</h3><p class="muted">Blocked members cannot see your profile or contact you, and you will not see theirs. Unblocking does not reopen an old chat.</p><div id="blockList" class="clist"></div><p id="blockEmpty" class="muted" hidden>You have not blocked anyone.</p><p id="blockStatus" class="small" role="status" aria-live="polite"></p><h3 style="margin-top:20px">Staying safe</h3><p class="muted">Use <strong>Report</strong> on any profile, photo, comment or message that worries you. Never send money or share passwords. Read the <a href="#safety" data-page="safety">Safety centre</a>.</p></div>
 <div class="panel" id="pfEdit" hidden><form id="profileForm">
@@ -336,7 +342,7 @@ function applyAuthState(session){
     document.getElementById('welcomeName').textContent=meta.display_name||'member';
     document.getElementById('welcomeEmail').textContent=currentUser.email||'';
   }else{myProfile=null;myStatus='none';}
-  if(wasSignedIn!==signedIn)checkAdmin();
+  if(wasSignedIn!==signedIn){checkAdmin();if(signedIn)startCounts();else stopCounts()}
   let id=currentId()||'home';
   let changed=wasSignedIn!==signedIn;
   if(signedIn&&isConfirmLink&&!confirmShown){
@@ -870,7 +876,7 @@ byId('gpUpload').addEventListener('click',async()=>{
 
 // ----- profile tabs and overview -----
 function showPfTab(which){
-  const map={ov:['pfTabOv','pfOverview'],ph:['pfTabPh','pfPhotos'],ed:['pfTabEd','pfEdit'],sf:['pfTabSf','pfSafety']};
+  const map={ov:['pfTabOv','pfOverview'],ph:['pfTabPh','pfPhotos'],ed:['pfTabEd','pfEdit'],sf:['pfTabSf','pfSafety'],fv:['pfTabFv','pfSaved'],ac:['pfTabAc','pfAccount']};
   Object.keys(map).forEach(k=>{
     const on=k===which;
     byId(map[k][0]).classList.toggle('active',on);byId(map[k][0]).setAttribute('aria-selected',String(on));
@@ -878,11 +884,14 @@ function showPfTab(which){
   });
   if(which==='ph')loadMyPhotos();
   if(which==='sf')loadBlocks();
+  if(which==='fv')loadSaved();
 }
 byId('pfTabOv').addEventListener('click',()=>showPfTab('ov'));
 byId('pfTabPh').addEventListener('click',()=>showPfTab('ph'));
 byId('pfTabEd').addEventListener('click',()=>showPfTab('ed'));
 byId('pfTabSf').addEventListener('click',()=>showPfTab('sf'));
+byId('pfTabFv').addEventListener('click',()=>showPfTab('fv'));
+byId('pfTabAc').addEventListener('click',()=>showPfTab('ac'));
 byId('ovEdit').addEventListener('click',()=>showPfTab('ed'));
 byId('ovPhotos').addEventListener('click',()=>showPfTab('ph'));
 function seekText(p){
@@ -956,6 +965,7 @@ async function loadMember(){
     const bb=document.createElement('button');bb.type='button';bb.className='btn outline sm';bb.style.color='#a02323';bb.textContent='Block';
     bb.addEventListener('click',()=>blockMember(uid,m.display_name,byId('mvStatus'),()=>{history.pushState({id:'discover'},'','#discover');showPage('discover')}));
     sbox.appendChild(rb);sbox.appendChild(document.createTextNode(' '));sbox.appendChild(bb);body.appendChild(sbox);
+    addSaveButton(sbox,uid);
   }
   const r=await aveliSupabase.rpc('photo_feed',{p_owner:uid,p_limit:60});
   if(!r.error){
@@ -1140,6 +1150,11 @@ async function refreshChat(force,stay){
   if(openChat!==c)return;
   if(error){byId('chatStatus').textContent='Could not load messages: '+error.message;return}
   const rows=data||[];
+  const lastRow=rows[rows.length-1];
+  if(lastRow&&lastRow.sender_id!==currentUser.id&&lastMarked!==lastRow.id){
+    lastMarked=lastRow.id;
+    aveliSupabase.rpc('mark_chat_read',{p_connection:c.id}).then(()=>refreshCounts());
+  }
   const sig=rows.map(r=>r.id+':'+r.like_count+(r.liked_by_me?'y':'n')).join(',');
   if(sig===chatSig&&!force)return;
   chatSig=sig;
@@ -1548,6 +1563,103 @@ byId('postSend').addEventListener('click',async()=>{
     await loadFeed();
   }catch(err){st.textContent=err.message||'We could not post that.'}
   finally{btn.disabled=false}
+});
+
+// ---------- Stage 6: notifications, favourites, account ----------
+let countsTimer=null,lastMarked=null;
+async function refreshCounts(){
+  const b=byId('navBadge');
+  if(!signedIn||!aveliSupabase){b.textContent='';b.hidden=true;return}
+  const r=await aveliSupabase.rpc('my_counts');
+  const row=(!r.error&&r.data&&r.data[0])||null;
+  const n=row?(row.incoming_requests||0)+(row.unread_chats||0):0;
+  b.textContent=n>0?String(n>99?'99+':n):'';b.hidden=n<=0;
+  b.setAttribute('aria-label',n>0?(n+' new'):'');
+}
+function startCounts(){
+  if(countsTimer)clearInterval(countsTimer);
+  refreshCounts();
+  countsTimer=setInterval(()=>{if(!document.hidden)refreshCounts()},30000);
+}
+function stopCounts(){if(countsTimer){clearInterval(countsTimer);countsTimer=null}refreshCounts()}
+
+// favourites
+async function loadSaved(){
+  const list=byId('savedList'),st=byId('savedStatus');
+  if(!signedIn||!aveliSupabase)return;
+  const r=await aveliSupabase.rpc('my_favourites');
+  if(r.error){st.textContent='We could not load your saved members: '+r.error.message;return}
+  const rows=r.data||[];
+  const av=await signedMap('profile-photos',rows.map(x=>x.photo_path));
+  list.replaceChildren();
+  byId('savedEmpty').hidden=rows.length>0;
+  rows.forEach(m=>{
+    const row=document.createElement('div');row.className='crow';
+    row.appendChild(avatarEl(av[m.photo_path]||null,m.display_name,'mini'));
+    row.appendChild(rowInfo({other_name:m.display_name},[m.age!=null?m.age+' years':null,m.country].filter(Boolean).join(' · ')));
+    const bs=document.createElement('div');bs.className='btns';
+    bs.appendChild(actBtn('View profile','',()=>openMember(m.user_id)));
+    bs.appendChild(actBtn('Remove','outline',async()=>{
+      const rr=await aveliSupabase.rpc('toggle_favourite',{p_member:m.user_id});
+      if(rr.error){st.textContent=rr.error.message;return}
+      loadSaved();
+    }));
+    row.appendChild(bs);list.appendChild(row);
+  });
+}
+async function addSaveButton(box,uid){
+  const b=document.createElement('button');b.type='button';b.className='btn outline sm';b.style.color='var(--purple)';
+  const r=await aveliSupabase.rpc('is_favourite',{p_member:uid});
+  let on=!r.error&&r.data===true;
+  const set=()=>{b.textContent=on?'★ Saved':'☆ Save';b.setAttribute('aria-pressed',String(on))};
+  set();
+  b.addEventListener('click',async()=>{
+    b.disabled=true;
+    const rr=await aveliSupabase.rpc('toggle_favourite',{p_member:uid});
+    b.disabled=false;
+    if(rr.error){byId('mvStatus').textContent=rr.error.message;return}
+    on=rr.data===true;set();
+  });
+  box.insertBefore(document.createTextNode(' '),box.firstChild);box.insertBefore(b,box.firstChild);
+}
+
+// account tab
+byId('acPwSave').addEventListener('click',async()=>{
+  const st=byId('acPwStatus'),a=byId('acPw1').value,b=byId('acPw2').value;
+  if(a.length<8){st.textContent='Please use at least 8 characters.';return}
+  if(a!==b){st.textContent='The two passwords are not the same.';return}
+  byId('acPwSave').disabled=true;st.textContent='Saving…';
+  const r=await aveliSupabase.auth.updateUser({password:a});
+  byId('acPwSave').disabled=false;
+  if(r.error){st.textContent=r.error.message;return}
+  byId('acPw1').value='';byId('acPw2').value='';st.textContent='Your password has been changed.';
+});
+byId('acExport').addEventListener('click',async()=>{
+  const st=byId('acExStatus');st.textContent='Preparing…';
+  const r=await aveliSupabase.rpc('export_my_data');
+  if(r.error){st.textContent=r.error.message;return}
+  const blob=new Blob([JSON.stringify(r.data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-aveli-data.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  st.textContent='Your data file has been downloaded.';
+});
+byId('acDelText').addEventListener('input',()=>{byId('acDelete').disabled=byId('acDelText').value.trim()!=='DELETE'});
+byId('acDelete').addEventListener('click',async()=>{
+  const st=byId('acDelStatus');
+  if(byId('acDelText').value.trim()!=='DELETE')return;
+  if(!confirm('This permanently deletes your Aveli account, photos, posts and messages. It cannot be undone. Continue?'))return;
+  byId('acDelete').disabled=true;st.textContent='Deleting…';
+  const pr=await aveliSupabase.rpc('my_storage_paths');
+  if(pr.error){st.textContent=pr.error.message;byId('acDelete').disabled=false;return}
+  const byBucket={};
+  (pr.data||[]).forEach(x=>{(byBucket[x.bucket]=byBucket[x.bucket]||[]).push(x.path)});
+  for(const bk of Object.keys(byBucket)){await aveliSupabase.storage.from(bk).remove(byBucket[bk])}
+  const r=await aveliSupabase.rpc('delete_my_account');
+  if(r.error){st.textContent=r.error.message;byId('acDelete').disabled=false;return}
+  await aveliSupabase.auth.signOut();
+  byId('acDelText').value='';st.textContent='';
+  alert('Your account has been deleted.');
+  history.pushState({},'','#home');showPage('home');
 });
 </script>
 </body></html>
