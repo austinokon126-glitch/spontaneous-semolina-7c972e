@@ -41,13 +41,26 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 .bubble time{display:block;font-size:.72rem;opacity:.7;margin-top:3px}
 .chatForm{display:flex;gap:10px;margin-top:12px;align-items:flex-end}.chatForm textarea{flex:1;padding:12px 13px;border:1px solid #d8cfe1;border-radius:11px;resize:none}
 .cbox{margin-top:10px}.cbox .btn[disabled]{opacity:.6;cursor:default}
+.btn.sm{padding:7px 14px;font-size:.85rem}.linkBtn{background:none;border:0;color:var(--purple);font-weight:750;cursor:pointer;padding:0;text-decoration:underline}
+.ageRange{display:flex;align-items:center;gap:8px}.ageRange select{flex:1;padding:12px 10px;border:1px solid #d8cfe1;border-radius:11px;background:#fff;color:var(--ink)}
+.ovTop{display:flex;gap:16px;align-items:center;margin-bottom:12px}.ovPic{flex:none;width:96px;height:96px;border-radius:50%;overflow:hidden;background:var(--lav)}.ovImg{width:100%;height:100%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:800;color:var(--purple)}
+.ovTop h3{margin:0 0 4px}.ovList{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;margin:14px 0}.ovList dt{font-weight:750;color:var(--muted)}.ovList dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:520px){.ovList{grid-template-columns:1fr;gap:2px}.ovList dd{margin-bottom:10px}}
+.photoFeed{display:grid;gap:18px;margin-top:14px}.pcard{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+.pcHead{display:flex;align-items:center;gap:10px;padding:12px 14px}.pcHead .small{margin-left:auto}
+.pimg{width:100%;max-height:520px;object-fit:cover;display:block;background:var(--lav);min-height:120px}.pcap{margin:10px 14px 0}
+.pcAct{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px}.pmsg{margin:0 14px 12px;color:#a02323}
+.pcPanel{padding:0 14px 12px}.cmt{padding:6px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.cform{display:flex;gap:8px;margin-top:8px}.cform input{flex:1;padding:10px 12px;border:1px solid #d8cfe1;border-radius:11px;min-width:0}
+.replyBar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 12px;border-left:4px solid var(--purple);background:var(--lav);border-radius:8px;font-size:.88rem}
+.bubble .quote{border-left:3px solid currentColor;opacity:.8;padding:2px 8px;margin-bottom:6px;font-size:.84rem}
+.bacts{display:flex;gap:6px;margin-top:4px}.bbtn{background:none;border:0;color:inherit;opacity:.85;cursor:pointer;font-size:.8rem;padding:2px 6px;border-radius:8px}.bbtn:hover{background:rgba(127,127,127,.18)}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#home" data-page="home"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 rx=%2240%22 fill=%22%23211033%22/%3E%3Cpath d=%22M100 154C80 137 43 111 43 77c0-34 43-47 57-14 14-33 57-20 57 14 0 34-37 60-57 77Z%22 fill=%22none%22 stroke=%22%23d3adff%22 stroke-width=%2210%22 stroke-linecap=%22round%22/%3E%3Ctext x=%22100%22 y=%22183%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2213%22 letter-spacing=%223%22 fill=%22white%22%3EAVELI%3C/text%3E%3C/svg%3E" alt="Aveli logo"><span>AVELI</span></a>
 <nav class="navlinks" id="navlinks" aria-label="Main navigation">
-<a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login" data-guest-only>Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#welcome" data-page="welcome" data-auth-only hidden>My Aveli</a><a href="#profile" data-page="profile" data-auth-only hidden>My profile</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages</a><button class="btn outline" id="signOutBtn" data-signout type="button" data-auth-only hidden>Log out</button>
+<a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login" data-guest-only>Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#welcome" data-page="welcome" data-auth-only hidden>My Aveli</a><a href="#profile" data-page="profile" data-auth-only hidden>My profile</a><a href="#photos" data-page="photos" data-auth-only hidden>Photos</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages</a><button class="btn outline" id="signOutBtn" data-signout type="button" data-auth-only hidden>Log out</button>
 </nav><button class="hamb" id="hamb" aria-expanded="false" aria-controls="navlinks">Menu</button></div></header>
 <main>
 <div class="page active" id="home">
@@ -86,6 +99,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <div id="chatView" class="panel" hidden>
 <div class="chatHead"><button type="button" class="btn outline" id="chatBack" style="color:var(--purple)">&larr; Back</button><strong id="chatName"></strong><button type="button" class="btn outline small" id="chatEnd" style="color:#a02323">End chat</button></div>
 <div id="chatLog" class="chatLog" aria-live="polite"></div>
+<div id="replyBar" class="replyBar" hidden><span id="replyText"></span><button type="button" class="btn outline sm" id="replyCancel" style="color:var(--purple)">Cancel</button></div>
 <form id="chatForm" class="chatForm"><textarea id="chatInput" maxlength="1000" rows="2" aria-label="Your message" placeholder="Write a kind message…"></textarea><button class="btn" id="chatSend" type="submit">Send</button></form>
 <p id="chatStatus" class="small" role="status" aria-live="polite"></p>
 </div>
@@ -105,12 +119,28 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 </div>
 <div id="selfieStatus" class="small" role="status" aria-live="polite"></div>
 <p class="small">This confirms a live person is using the camera. It is not a government age check.</p></div>
-<div class="panel"><form id="profileForm">
+<div class="tabs" role="tablist"><button type="button" class="tab active" id="pfTabOv" role="tab" aria-selected="true">Overview</button><button type="button" class="tab" id="pfTabPh" role="tab" aria-selected="false">My photos</button><button type="button" class="tab" id="pfTabEd" role="tab" aria-selected="false">Edit profile</button></div>
+<div class="panel" id="pfOverview">
+<div class="ovTop"><div id="ovPic" class="ovPic"></div><div><h3 id="ovName"></h3><p class="muted" id="ovMeta"></p><p class="small" id="ovVis"></p></div></div>
+<dl class="ovList"><dt>Email</dt><dd id="ovEmail"></dd><dt>Looking for</dt><dd id="ovGoal"></dd><dt>Interested in</dt><dd id="ovSeek"></dd><dt>About me</dt><dd id="ovBio"></dd><dt>Disabilities</dt><dd id="ovDis"></dd><dt>Selfie check</dt><dd id="ovVer"></dd></dl>
+<p><button class="btn" id="ovEdit" type="button">Edit profile</button> <button class="btn outline" id="ovPhotos" type="button" style="color:var(--purple)">My photos</button></p>
+</div>
+<div class="panel" id="pfPhotos" hidden>
+<h3>My photos</h3><p class="muted">Add up to 12 pictures. When your profile is shown, approved members can like and comment on them. <strong id="gpCount"></strong></p>
+<div class="field"><label for="gpFiles">Choose pictures</label><input id="gpFiles" type="file" accept="image/*" multiple></div>
+<div class="field"><label for="gpCaption">Caption (optional)</label><input id="gpCaption" maxlength="200" placeholder="Say something about it"></div>
+<p><button class="btn" id="gpUpload" type="button">Upload</button></p>
+<p id="gpStatus" class="small" role="status" aria-live="polite"></p>
+<div id="myPhotoGrid" class="photoFeed"></div>
+</div>
+<div class="panel" id="pfEdit" hidden><form id="profileForm">
 <div class="formgrid">
 <div class="field"><label for="pfName">Display name</label><input id="pfName" maxlength="50" required></div>
 <div class="field"><label for="pfGoal">What are you looking for?</label><select id="pfGoal"><option>Friendship</option><option>Romantic relationship</option><option>Both friendship and relationships</option><option>Community and conversation</option></select></div>
 <div class="field"><label for="pfCountry">Country</label><input id="pfCountry" maxlength="60"></div>
 <div class="field"><label for="pfGender">Gender</label><select id="pfGender"><option value="">Choose one</option><option>Male</option><option>Female</option></select></div>
+<div class="field"><label for="pfSeek">I am interested in</label><select id="pfSeek"><option value="">Choose one</option><option>Men</option><option>Women</option><option>Everyone</option></select></div>
+<div class="field"><label for="pfAgeMin">Ages I am interested in</label><div class="ageRange"><select id="pfAgeMin" aria-label="From age"></select><span>to</span><select id="pfAgeMax" aria-label="To age"></select></div></div>
 </div>
 <div class="field" id="pfDobBox"><label for="pfDay">Date of birth</label><div class="dob"><select id="pfDay" aria-label="Day"></select><select id="pfMonth" aria-label="Month"></select><select id="pfYear" aria-label="Year"></select></div><p class="small">Required. You can only set this once, so choose carefully. Other members see only your age, never your birth date.</p></div>
 <p class="small" id="pfDobSaved" hidden>Your date of birth is saved. Other members see only your age.</p>
@@ -121,6 +151,16 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <p><button class="btn" type="submit">Save profile</button></p><div id="profileStatus" role="status" aria-live="polite"></div></form></div>
 </div></section></div>
 
+<div class="page" id="photos"><div class="pageTop"><div class="wrap"><div class="kicker">Photos</div><h2>See what members share.</h2><p>Browse pictures from approved members. Like them and leave kind comments.</p></div></div><section class="section"><div class="wrap" style="max-width:760px">
+<div id="photoGate" class="panel" hidden><h3>Photos open after approval</h3><p class="muted" id="photoGateText"></p><p><a class="btn" href="#profile" data-page="profile">Go to my profile</a></p></div>
+<div id="photoFeed" class="photoFeed"></div><p id="photoStatus" class="small" role="status" aria-live="polite"></p>
+</div></section></div>
+<div class="page" id="member"><div class="pageTop"><div class="wrap"><div class="kicker">Member</div><h2 id="mvTitle">Member profile</h2></div></div><section class="section"><div class="wrap" style="max-width:760px">
+<p><button class="btn outline" id="mvBack" type="button" style="color:var(--purple)">&larr; Back to Discover</button></p>
+<div id="mvBody" class="panel"></div>
+<h3 id="mvPhotosTitle" hidden style="margin-top:22px">Photos</h3><div id="mvPhotos" class="photoFeed"></div>
+<p id="mvStatus" class="small" role="status" aria-live="polite"></p>
+</div></section></div>
 <div class="page" id="safety"><div class="pageTop"><div class="wrap"><div class="kicker">Safety centre</div><h2>Kindness is a standard. Safety is a priority.</h2><p>These are the foundations planned for Aveli before real members are invited.</p></div></div><section class="section"><div class="wrap grid3"><article class="card"><div class="icon">18+</div><h3>Adults only</h3><p>Age assurance and clear processes to keep minors out of the service.</p></article><article class="card"><div class="icon">⊘</div><h3>Block and report</h3><p>Members must be able to block unwanted contact and report harmful behaviour.</p></article><article class="card"><div class="icon">⌑</div><h3>Privacy controls</h3><p>Control profile visibility and what personal details are shared.</p></article><article class="card"><div class="icon">✓</div><h3>Moderation</h3><p>Clear community rules, trained review processes and action on abuse.</p></article><article class="card"><div class="icon">♡</div><h3>Consent and boundaries</h3><p>No pressure, harassment, discrimination or unwanted sexual content.</p></article><article class="card"><div class="icon">♿</div><h3>Accessibility</h3><p>Keyboard support, screen-reader labels, contrast, captions and scalable text.</p></article></div><div class="wrap"><div class="notice">Before launch, Aveli needs a real moderation team/process, incident response, data protection plan, secure storage, age assurance and accessibility testing with disabled adults.</div></div></section></div>
 
 <div class="page" id="faq"><div class="pageTop"><div class="wrap"><div class="kicker">Help and answers</div><h2>Frequently asked questions</h2></div></div><section class="section"><div class="wrap" style="max-width:820px">
@@ -140,8 +180,8 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <footer><div class="wrap foot"><strong>AVELI</strong><span>LOVE • FRIENDSHIP • CONNECTIONS</span><span><a href="#contact" data-page="contact">Contact</a> · <a href="#legal" data-page="legal">Policies</a> · <a href="#safety" data-page="safety">Safety</a></span><a href="#home" data-page="home">Back to top ↑</a></div></footer>
 <script>
 const pages=[...document.querySelectorAll('.page')];
-const authPages=['messages','welcome','profile'];
-let signedIn=false,appReady=false,currentUser=null,myProfile=null,myStatus='none',cameraStream=null,selfieBlob=null,discoverList=[],myHasDob=false,connMap={},connList=[],openChat=null,chatTimer=null,chatSig='',pendingOpenId=null,pendingTab=null;
+const authPages=['messages','welcome','profile','photos','member'];
+let signedIn=false,appReady=false,currentUser=null,myProfile=null,myStatus='none',cameraStream=null,selfieBlob=null,discoverList=[],myHasDob=false,connMap={},connList=[],openChat=null,chatTimer=null,chatSig='',pendingOpenId=null,pendingTab=null,viewUserId=null,replyTo=null;
 function currentId(){const h=location.hash.slice(1);return h.split('&')[0].split('?')[0]}
 function showPage(id){
   let target=document.getElementById(id);
@@ -156,6 +196,8 @@ function showPage(id){
     if(id!=='profile')stopCamera();
     if(id!=='messages')stopChatPoll();
     if(id==='messages')loadMessages();
+    if(id==='photos')loadPhotos();
+    if(id==='member')loadMember();
     if(id==='profile')loadMyProfile();
     if(id==='discover')loadDiscover();
   }
@@ -418,13 +460,14 @@ async function showMyMedia(){
   const pUrl=await signedUrl('profile-photos',myProfile&&myProfile.photo_path);
   if(pUrl){img.src=pUrl;img.hidden=false}else{img.removeAttribute('src');img.hidden=true}
   byId('pfPhotoRemove').hidden=!(myProfile&&myProfile.photo_path);
+  return pUrl;
 }
 async function loadMyProfile(){
   const st=byId('profileStatus');
   if(!signedIn||!aveliSupabase||!currentUser)return;
   st.textContent='Loading your profile…';
   const {data,error}=await aveliSupabase.from('profiles')
-    .select('display_name,bio,connection_goal,country,photo_path,is_visible,verification_status,gender,has_birthdate')
+    .select('display_name,bio,connection_goal,country,photo_path,is_visible,verification_status,gender,has_birthdate,seeking_gender,seeking_age_min,seeking_age_max')
     .eq('user_id',currentUser.id).maybeSingle();
   if(error){st.textContent='We could not load your profile: '+error.message;return}
   myProfile=data||{};
@@ -439,6 +482,9 @@ async function loadMyProfile(){
   byId('pfPhoto').value='';
   myHasDob=!!myProfile.has_birthdate;
   byId('pfGender').value=myProfile.gender||'';
+  byId('pfSeek').value=myProfile.seeking_gender||'';
+  byId('pfAgeMin').value=myProfile.seeking_age_min?String(myProfile.seeking_age_min):'';
+  byId('pfAgeMax').value=myProfile.seeking_age_max?String(myProfile.seeking_age_max):'';
   byId('pfDobBox').hidden=myHasDob;byId('pfDobSaved').hidden=!myHasDob;
   const pi=await aveliSupabase.rpc('my_private_info');
   const info=(!pi.error&&pi.data&&pi.data[0])||{};
@@ -446,7 +492,8 @@ async function loadMyProfile(){
   byId('pfDisList').querySelectorAll('input').forEach(i=>{i.checked=dis.includes(i.value)});
   byId('pfShowDis').checked=!!info.show_disabilities;
   renderVerification();
-  await showMyMedia();
+  const picUrl=await showMyMedia();
+  renderOverview(info,picUrl);
   st.textContent='';
 }
 byId('pfPhoto').addEventListener('change',e=>{
@@ -477,6 +524,8 @@ byId('profileForm').addEventListener('submit',async e=>{
     const oldPhoto=photo_path;
     const photoFile=byId('pfPhoto').files[0];
     let dobIso=null;
+    const seekMin=byId('pfAgeMin').value?+byId('pfAgeMin').value:null,seekMax=byId('pfAgeMax').value?+byId('pfAgeMax').value:null;
+    if(seekMin&&seekMax&&seekMin>seekMax)throw new Error('The first age must not be higher than the second age.');
     if(!myHasDob){
       const d=readDob('pf');
       if(d.error)throw new Error(d.error);
@@ -498,6 +547,9 @@ byId('profileForm').addEventListener('submit',async e=>{
       country:byId('pfCountry').value.trim().slice(0,60)||null,
       photo_path,
       gender:byId('pfGender').value||null,
+      seeking_gender:byId('pfSeek').value||null,
+      seeking_age_min:seekMin,
+      seeking_age_max:seekMax,
       disabilities:chosenDisabilities().length?chosenDisabilities():null,
       show_disabilities:chosenDisabilities().length>0&&byId('pfShowDis').checked,
       is_visible:byId('pfVisible').checked,
@@ -582,6 +634,9 @@ function renderMembers(){
     const chips=document.createElement('div');chips.className='chips';
     [m.gender,m.connection_goal,m.country,...(m.disabilities||[])].filter(Boolean).forEach(t=>{const c=document.createElement('span');c.className='chip';c.textContent=t;chips.appendChild(c)});
     body.appendChild(chips);
+    const vbox2=document.createElement('div');vbox2.className='cbox';
+    const vb=document.createElement('button');vb.type='button';vb.className='btn outline';vb.style.color='var(--purple)';vb.textContent='View profile';
+    vb.addEventListener('click',()=>openMember(m.user_id));vbox2.appendChild(vb);body.appendChild(vbox2);
     if(myStatus==='approved'&&myHasDob)body.appendChild(connectBox(m));
     art.appendChild(body);grid.appendChild(art);
   });
@@ -592,6 +647,281 @@ function renderMembers(){
 byId('dsGoal').addEventListener('change',renderMembers);
 byId('dsGender').addEventListener('change',renderMembers);
 byId('dsSearch').addEventListener('input',renderMembers);
+
+// ---------- photos, member profiles, my overview ----------
+async function signedMap(bucket,paths){
+  const out={};const list=[...new Set((paths||[]).filter(Boolean))];
+  if(!list.length||!aveliSupabase)return out;
+  const s=await aveliSupabase.storage.from(bucket).createSignedUrls(list,3600);
+  if(!s.error&&s.data)s.data.forEach(x=>{if(x.signedUrl)out[x.path]=x.signedUrl});
+  return out;
+}
+function avatarEl(url,name,cls){
+  if(url){const i=document.createElement('img');i.className=cls;i.alt='';i.src=url;return i}
+  const d=document.createElement('div');d.className=cls;d.textContent=(name||'?').charAt(0).toUpperCase();return d;
+}
+async function refreshMyState(){
+  if(!signedIn||!aveliSupabase||!currentUser)return;
+  const me=await aveliSupabase.from('profiles').select('verification_status,has_birthdate').eq('user_id',currentUser.id).maybeSingle();
+  myStatus=(me.data&&me.data.verification_status)||'none';
+  myHasDob=!!(me.data&&me.data.has_birthdate);
+}
+async function withPhotoUrls(rows){
+  const ph=await signedMap('profile-photos',rows.map(r=>r.path));
+  const av=await signedMap('profile-photos',rows.map(r=>r.owner_photo));
+  return rows.map(r=>({...r,url:ph[r.path]||null,avatarUrl:av[r.owner_photo]||null}));
+}
+function photoCard(ph,opt){
+  opt=opt||{};
+  const art=document.createElement('article');art.className='pcard';
+  const head=document.createElement('div');head.className='pcHead';
+  head.appendChild(avatarEl(ph.avatarUrl,ph.owner_name,'mini'));
+  let who;
+  if(opt.mine){who=document.createElement('strong');who.textContent='You'}
+  else{who=document.createElement('button');who.type='button';who.className='linkBtn';who.textContent=ph.owner_name||'Member';who.addEventListener('click',()=>openMember(ph.owner_id))}
+  head.appendChild(who);
+  const when=document.createElement('span');when.className='small muted';when.textContent=fmtTime(ph.created_at);head.appendChild(when);
+  art.appendChild(head);
+  const img=document.createElement('img');img.className='pimg';img.loading='lazy';
+  img.alt=ph.caption||('Photo by '+(ph.owner_name||'a member'));
+  if(ph.url)img.src=ph.url;
+  art.appendChild(img);
+  if(ph.caption){const p=document.createElement('p');p.className='pcap';p.textContent=ph.caption;art.appendChild(p)}
+  const act=document.createElement('div');act.className='pcAct';
+  const like=document.createElement('button');like.type='button';like.className='btn outline sm';like.style.color='var(--purple)';
+  const cbtn=document.createElement('button');cbtn.type='button';cbtn.className='btn outline sm';cbtn.style.color='var(--purple)';
+  const msg=document.createElement('p');msg.className='small pmsg';msg.setAttribute('role','status');
+  const setLike=()=>{
+    like.textContent=(ph.liked_by_me?'♥ ':'♡ ')+ph.like_count;
+    like.setAttribute('aria-pressed',String(!!ph.liked_by_me));
+    like.setAttribute('aria-label',(ph.liked_by_me?'Unlike':'Like')+' this photo. '+ph.like_count+' likes');
+  };
+  const setC=()=>{cbtn.textContent='Comments ('+ph.comment_count+')'};
+  setLike();setC();
+  act.appendChild(like);act.appendChild(cbtn);
+  if(opt.mine){
+    const del=document.createElement('button');del.type='button';del.className='btn outline sm';del.style.color='#a02323';del.textContent='Delete';
+    del.addEventListener('click',async()=>{
+      if(!confirm('Delete this photo? Its likes and comments will be deleted too.'))return;
+      del.disabled=true;
+      const r=await aveliSupabase.rpc('delete_photo',{p_id:ph.id});
+      if(r.error){msg.textContent=r.error.message;del.disabled=false;return}
+      if(r.data)await aveliSupabase.storage.from('profile-photos').remove([r.data]);
+      if(opt.onDeleted)opt.onDeleted();
+    });
+    act.appendChild(del);
+  }
+  art.appendChild(act);
+  const panel=document.createElement('div');panel.className='pcPanel';panel.hidden=true;
+  const list=document.createElement('div');list.className='cmts';
+  const form=document.createElement('form');form.className='cform';
+  const inp=document.createElement('input');inp.maxLength=300;inp.placeholder='Write a kind comment…';inp.setAttribute('aria-label','Your comment');
+  const post=document.createElement('button');post.type='submit';post.className='btn sm';post.textContent='Post';
+  form.appendChild(inp);form.appendChild(post);
+  panel.appendChild(list);panel.appendChild(form);
+  art.appendChild(panel);art.appendChild(msg);
+  async function loadComments(){
+    const r=await aveliSupabase.rpc('photo_comments_list',{p_photo:ph.id});
+    if(r.error){msg.textContent=r.error.message;return}
+    const rows=r.data||[];
+    list.replaceChildren();
+    if(!rows.length){const e=document.createElement('p');e.className='small muted';e.textContent='No comments yet.';list.appendChild(e)}
+    rows.forEach(c=>{
+      const d=document.createElement('div');d.className='cmt';
+      const n=document.createElement('strong');n.textContent=(c.author_name||'Member')+' ';
+      const t=document.createElement('span');t.textContent=c.body;
+      const tm=document.createElement('time');tm.className='small muted';tm.textContent=' '+fmtTime(c.created_at);
+      d.appendChild(n);d.appendChild(t);d.appendChild(tm);
+      if(c.can_delete){
+        const x=document.createElement('button');x.type='button';x.className='linkBtn';x.textContent=' Delete';
+        x.addEventListener('click',async()=>{
+          const rr=await aveliSupabase.rpc('delete_photo_comment',{p_id:c.id});
+          if(rr.error){msg.textContent=rr.error.message;return}
+          ph.comment_count=Math.max(0,ph.comment_count-1);setC();loadComments();
+        });
+        d.appendChild(x);
+      }
+      list.appendChild(d);
+    });
+  }
+  like.addEventListener('click',async()=>{
+    like.disabled=true;msg.textContent='';
+    const r=await aveliSupabase.rpc('toggle_photo_like',{p_photo:ph.id});
+    like.disabled=false;
+    if(r.error){msg.textContent=r.error.message;return}
+    const row=(r.data&&r.data[0])||{};
+    ph.liked_by_me=!!row.liked;ph.like_count=row.like_count||0;setLike();
+  });
+  cbtn.addEventListener('click',()=>{panel.hidden=!panel.hidden;if(!panel.hidden)loadComments()});
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const body=inp.value.trim();
+    if(!body){msg.textContent='Please write a comment first.';return}
+    post.disabled=true;msg.textContent='';
+    const r=await aveliSupabase.rpc('add_photo_comment',{p_photo:ph.id,p_body:body});
+    post.disabled=false;
+    if(r.error){msg.textContent=r.error.message;return}
+    inp.value='';ph.comment_count+=1;setC();loadComments();
+  });
+  return art;
+}
+
+// ----- Photos page (what members share) -----
+async function loadPhotos(){
+  const st=byId('photoStatus'),gate=byId('photoGate'),feed=byId('photoFeed');
+  if(!signedIn||!aveliSupabase||!currentUser)return;
+  st.textContent='Loading photos…';feed.replaceChildren();
+  await refreshMyState();
+  if(myStatus!=='approved'||!myHasDob){
+    byId('photoGateText').textContent=myStatus!=='approved'
+      ?'Photos open once your selfie check is approved.'
+      :'Photos open once your date of birth is saved in My profile.';
+    gate.hidden=false;st.textContent='';return;
+  }
+  gate.hidden=true;
+  const r=await aveliSupabase.rpc('photo_feed',{p_owner:null,p_limit:30});
+  if(r.error){st.textContent='We could not load photos: '+r.error.message;return}
+  const rows=await withPhotoUrls(r.data||[]);
+  rows.forEach(ph=>feed.appendChild(photoCard(ph,{})));
+  st.textContent=rows.length?'':'No photos have been shared yet. Check back soon.';
+}
+
+// ----- My photos (inside My profile) -----
+async function loadMyPhotos(){
+  const grid=byId('myPhotoGrid'),st=byId('gpStatus');
+  if(!signedIn||!aveliSupabase||!currentUser)return;
+  const r=await aveliSupabase.rpc('photo_feed',{p_owner:currentUser.id,p_limit:60});
+  if(r.error){st.textContent='We could not load your photos: '+r.error.message;return}
+  const rows=await withPhotoUrls(r.data||[]);
+  grid.replaceChildren();
+  rows.forEach(ph=>grid.appendChild(photoCard(ph,{mine:true,onDeleted:()=>{st.textContent='Photo deleted.';loadMyPhotos()}})));
+  byId('gpCount').textContent=rows.length+' of 12 photos';
+  if(!rows.length&&!st.textContent)st.textContent='You have not added any photos yet.';
+}
+byId('gpUpload').addEventListener('click',async()=>{
+  const st=byId('gpStatus'),btn=byId('gpUpload');
+  if(!signedIn||!aveliSupabase||!currentUser){st.textContent='Please log in first.';return}
+  const files=[...byId('gpFiles').files];
+  if(!files.length){st.textContent='Please choose at least one picture.';return}
+  const caption=byId('gpCaption').value.trim().slice(0,200)||null;
+  btn.disabled=true;let done=0;
+  try{
+    for(const f of files){
+      st.textContent='Uploading '+(done+1)+' of '+files.length+'…';
+      const blob=await resizeImage(f,1200);
+      const path=currentUser.id+'/gallery-'+Date.now()+'-'+done+'.jpg';
+      const up=await aveliSupabase.storage.from('profile-photos').upload(path,blob,{contentType:'image/jpeg'});
+      if(up.error)throw up.error;
+      const r=await aveliSupabase.rpc('add_photo',{p_path:path,p_caption:caption});
+      if(r.error){await aveliSupabase.storage.from('profile-photos').remove([path]);throw r.error}
+      done++;
+    }
+    st.textContent=done+' photo'+(done===1?'':'s')+' added.';
+  }catch(err){
+    st.textContent=(done?done+' added. ':'')+(err.message||'We could not upload that picture.');
+  }finally{
+    btn.disabled=false;byId('gpFiles').value='';byId('gpCaption').value='';
+    await loadMyPhotos();
+  }
+});
+
+// ----- profile tabs and overview -----
+function showPfTab(which){
+  const map={ov:['pfTabOv','pfOverview'],ph:['pfTabPh','pfPhotos'],ed:['pfTabEd','pfEdit']};
+  Object.keys(map).forEach(k=>{
+    const on=k===which;
+    byId(map[k][0]).classList.toggle('active',on);byId(map[k][0]).setAttribute('aria-selected',String(on));
+    byId(map[k][1]).hidden=!on;
+  });
+  if(which==='ph')loadMyPhotos();
+}
+byId('pfTabOv').addEventListener('click',()=>showPfTab('ov'));
+byId('pfTabPh').addEventListener('click',()=>showPfTab('ph'));
+byId('pfTabEd').addEventListener('click',()=>showPfTab('ed'));
+byId('ovEdit').addEventListener('click',()=>showPfTab('ed'));
+byId('ovPhotos').addEventListener('click',()=>showPfTab('ph'));
+function seekText(p){
+  const parts=[];
+  if(p.seeking_gender)parts.push(p.seeking_gender==='Everyone'?'Everyone':p.seeking_gender);
+  const a=p.seeking_age_min,b=p.seeking_age_max;
+  if(a&&b)parts.push('ages '+a+' to '+b);else if(a)parts.push('aged '+a+' and over');else if(b)parts.push('up to age '+b);
+  return parts.length?parts.join(', '):'Not set yet';
+}
+function renderOverview(info,picUrl){
+  const p=myProfile||{};
+  byId('ovName').textContent=p.display_name||'Your name';
+  byId('ovMeta').textContent=[info.age?info.age+' years old':null,p.gender,p.country].filter(Boolean).join(' · ')||'Add your details in Edit profile';
+  byId('ovPic').replaceChildren(avatarEl(picUrl,p.display_name,'ovImg'));
+  byId('ovEmail').textContent=(currentUser&&currentUser.email)||'';
+  byId('ovGoal').textContent=p.connection_goal||'Not set yet';
+  byId('ovSeek').textContent=seekText(p);
+  byId('ovBio').textContent=p.bio||'Nothing written yet.';
+  const dis=info.disabilities||[];
+  byId('ovDis').textContent=dis.length?dis.join(', ')+(info.show_disabilities?'':' (private, only you can see this)'):'None chosen';
+  const ver={none:'Not done yet',pending:'Waiting for review',approved:'Approved',rejected:'Not approved. Please try again.'};
+  byId('ovVer').textContent=ver[p.verification_status||'none']||'Not done yet';
+  byId('ovVis').textContent=p.is_visible?'Your profile is shown to approved members.':'Your profile is hidden from other members.';
+}
+
+// ----- viewing another member -----
+function openMember(uid){
+  if(!uid)return;
+  viewUserId=uid;
+  history.pushState({id:'member'},'','#member');
+  showPage('member');
+}
+byId('mvBack').addEventListener('click',()=>{history.pushState({id:'discover'},'','#discover');showPage('discover')});
+async function loadMember(){
+  const st=byId('mvStatus'),body=byId('mvBody'),ph=byId('mvPhotos');
+  const uid=viewUserId;
+  if(!uid){history.replaceState({},'','#discover');showPage('discover');return}
+  if(!signedIn||!aveliSupabase||!currentUser)return;
+  st.textContent='Loading…';body.replaceChildren();ph.replaceChildren();byId('mvPhotosTitle').hidden=true;
+  await refreshMyState();
+  if(myStatus!=='approved'||!myHasDob){
+    st.textContent='Profiles open once your selfie check is approved and your date of birth is saved.';return;
+  }
+  await loadConnections();
+  const pr=await aveliSupabase.from('profiles')
+    .select('user_id,display_name,bio,connection_goal,country,photo_path,gender,seeking_gender,seeking_age_min,seeking_age_max')
+    .eq('user_id',uid).maybeSingle();
+  if(pr.error||!pr.data){st.textContent='This member is not available.';return}
+  const m=pr.data;
+  const dr=await aveliSupabase.rpc('member_details',{p_ids:[uid]});
+  const det=(!dr.error&&dr.data&&dr.data[0])||{};
+  const urls=await signedMap('profile-photos',[m.photo_path]);
+  byId('mvTitle').textContent=m.display_name||'Member profile';
+  const top=document.createElement('div');top.className='ovTop';
+  const pic=document.createElement('div');pic.className='ovPic';pic.appendChild(avatarEl(urls[m.photo_path]||null,m.display_name,'ovImg'));
+  const meta=document.createElement('div');
+  const h=document.createElement('h3');h.textContent=m.display_name+(det.age?', '+det.age:'');
+  const chips=document.createElement('div');chips.className='chips';
+  [m.gender,m.connection_goal,m.country,...(det.disabilities||[])].filter(Boolean).forEach(t=>{const c=document.createElement('span');c.className='chip';c.textContent=t;chips.appendChild(c)});
+  meta.appendChild(h);meta.appendChild(chips);top.appendChild(pic);top.appendChild(meta);body.appendChild(top);
+  const dl=document.createElement('dl');dl.className='ovList';
+  const add=(k,v)=>{const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;dl.appendChild(dt);dl.appendChild(dd)};
+  add('About',m.bio||'Nothing written yet.');
+  add('Interested in',seekText(m));
+  body.appendChild(dl);
+  if(uid!==currentUser.id){
+    body.appendChild(connectBox({user_id:uid},()=>loadMember()));
+  }
+  const r=await aveliSupabase.rpc('photo_feed',{p_owner:uid,p_limit:60});
+  if(!r.error){
+    const rows=await withPhotoUrls(r.data||[]);
+    byId('mvPhotosTitle').hidden=false;
+    byId('mvPhotosTitle').textContent=rows.length?'Photos':'No photos yet';
+    rows.forEach(x=>ph.appendChild(photoCard(x,{mine:uid===currentUser.id})));
+  }
+  st.textContent='';
+}
+
+(function(){
+  ['pfAgeMin','pfAgeMax'].forEach(id=>{
+    const s=byId(id);s.add(new Option('Any',''));
+    for(let i=18;i<=99;i++)s.add(new Option(String(i),String(i)));
+  });
+})();
 
 // ---------- connections and chat ----------
 function showTab(which){
@@ -614,7 +944,7 @@ async function loadConnections(){
   connList.forEach(c=>{connMap[c.other_id]=c});
   return null;
 }
-function connectBox(m){
+function connectBox(m,after){
   const box=document.createElement('div');box.className='cbox';
   const c=connMap[m.user_id];
   if(c&&c.status==='declined')return box;
@@ -626,7 +956,7 @@ function connectBox(m){
       btn.disabled=true;btn.textContent='Sending…';
       const {error}=await aveliSupabase.rpc('send_connection_request',{p_recipient:m.user_id});
       if(error){btn.disabled=false;btn.textContent='Connect';msg.textContent=error.message;return}
-      await loadConnections();renderMembers();
+      await loadConnections();(after||renderMembers)();
     });
   }else if(c.status==='pending'&&c.direction==='outgoing'){
     btn.textContent='Request sent';btn.disabled=true;
@@ -742,32 +1072,57 @@ function openChatWith(c){
   openChat=c;
   byId('chatName').textContent=c.other_name||'Member';
   byId('msgLists').hidden=true;byId('chatView').hidden=false;
-  byId('chatLog').replaceChildren();byId('chatStatus').textContent='';byId('chatInput').value='';
+  byId('chatLog').replaceChildren();byId('chatStatus').textContent='';byId('chatInput').value='';clearReply();
   refreshChat(true);
   chatTimer=setInterval(()=>{if(!document.hidden)refreshChat(false)},5000);
 }
-async function refreshChat(force){
+function setReply(r){
+  replyTo={id:r.id,body:r.body};
+  byId('replyText').textContent='Replying to: '+(r.body.length>60?r.body.slice(0,60)+'…':r.body);
+  byId('replyBar').hidden=false;byId('chatInput').focus();
+}
+function clearReply(){replyTo=null;byId('replyBar').hidden=true;byId('replyText').textContent=''}
+byId('replyCancel').addEventListener('click',clearReply);
+async function refreshChat(force,stay){
   const c=openChat;if(!c)return;
-  const {data,error}=await aveliSupabase.from('messages')
-    .select('id,sender_id,body,created_at').eq('connection_id',c.id)
-    .order('created_at',{ascending:true}).limit(300);
+  const {data,error}=await aveliSupabase.rpc('chat_messages',{p_connection:c.id});
   if(openChat!==c)return;
   if(error){byId('chatStatus').textContent='Could not load messages: '+error.message;return}
   const rows=data||[];
-  const sig=rows.length+':'+(rows.length?rows[rows.length-1].id:'');
+  const sig=rows.map(r=>r.id+':'+r.like_count+(r.liked_by_me?'y':'n')).join(',');
   if(sig===chatSig&&!force)return;
   chatSig=sig;
   const log=byId('chatLog');
-  const nearBottom=force||(log.scrollHeight-log.scrollTop-log.clientHeight<80);
+  const top=log.scrollTop;
+  const nearBottom=stay?false:(force||(log.scrollHeight-log.scrollTop-log.clientHeight<80));
   log.replaceChildren();
   if(!rows.length){const p=document.createElement('p');p.className='muted small';p.textContent='No messages yet. Say hello!';log.appendChild(p)}
   rows.forEach(r=>{
-    const d=document.createElement('div');d.className='bubble'+(r.sender_id===currentUser.id?' me':'');
+    const mine=r.sender_id===currentUser.id;
+    const d=document.createElement('div');d.className='bubble'+(mine?' me':'');
+    if(r.reply_to&&r.reply_body){
+      const q=document.createElement('div');q.className='quote';
+      const qn=document.createElement('strong');qn.textContent=r.reply_sender_id===currentUser.id?'You':(c.other_name||'Member');
+      const qt=document.createElement('span');qt.textContent=' '+(r.reply_body.length>80?r.reply_body.slice(0,80)+'…':r.reply_body);
+      q.appendChild(qn);q.appendChild(qt);d.appendChild(q);
+    }
     d.appendChild(document.createTextNode(r.body));
     const t=document.createElement('time');t.textContent=fmtTime(r.created_at);d.appendChild(t);
+    const acts=document.createElement('div');acts.className='bacts';
+    const lb=document.createElement('button');lb.type='button';lb.className='bbtn';
+    lb.textContent=(r.liked_by_me?'♥':'♡')+(r.like_count>0?' '+r.like_count:'');
+    lb.setAttribute('aria-pressed',String(!!r.liked_by_me));lb.setAttribute('aria-label',(r.liked_by_me?'Unlike':'Like')+' this message. '+r.like_count+' likes');
+    lb.addEventListener('click',async()=>{
+      const rr=await aveliSupabase.rpc('toggle_message_like',{p_message:r.id});
+      if(rr.error){byId('chatStatus').textContent=rr.error.message;return}
+      await refreshChat(true,true);
+    });
+    const rb=document.createElement('button');rb.type='button';rb.className='bbtn';rb.textContent='Reply';
+    rb.addEventListener('click',()=>setReply(r));
+    acts.appendChild(lb);acts.appendChild(rb);d.appendChild(acts);
     log.appendChild(d);
   });
-  if(nearBottom)log.scrollTop=log.scrollHeight;
+  if(nearBottom)log.scrollTop=log.scrollHeight;else log.scrollTop=top;
 }
 byId('chatForm').addEventListener('submit',async e=>{
   e.preventDefault();
@@ -776,10 +1131,10 @@ byId('chatForm').addEventListener('submit',async e=>{
   const body=input.value.trim();
   if(!body){st.textContent='Please write a message first.';return}
   btn.disabled=true;st.textContent='';
-  const {error}=await aveliSupabase.rpc('send_message',{p_connection:openChat.id,p_body:body});
+  const {error}=await aveliSupabase.rpc('send_message',{p_connection:openChat.id,p_body:body,p_reply_to:replyTo?replyTo.id:null});
   btn.disabled=false;
   if(error){st.textContent=error.message;return}
-  input.value='';
+  input.value='';clearReply();
   await refreshChat(true);
 });
 byId('chatBack').addEventListener('click',()=>loadMessages());
