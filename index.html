@@ -59,7 +59,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 .adminCounts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.stat{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;text-align:center}.stat strong{display:block;font-size:1.5rem}.stat span{color:var(--muted);font-size:.82rem}
 @media(max-width:520px){.adminCounts{grid-template-columns:repeat(2,1fr)}}
 .rcard{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff;margin-bottom:12px;overflow-wrap:anywhere}.rcard img{max-width:100%;max-height:360px;border-radius:12px;display:block;margin:8px 0}.rcard blockquote{margin:8px 0;padding:8px 12px;border-left:4px solid var(--line);background:var(--lav)}.rcard input{width:100%;padding:10px 12px;border:1px solid #d8cfe1;border-radius:11px}
-.postText{padding:4px 16px 8px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.02rem}#postBody{width:100%;padding:12px;border:1px solid #d8cfe1;border-radius:12px;font:inherit}.bubble{-webkit-touch-callout:none}.btns .btn{margin:2px 0}</style>
+.postText{padding:4px 16px 8px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.02rem}#postBody{width:100%;padding:12px;border:1px solid #d8cfe1;border-radius:12px;font:inherit}.bubble{-webkit-touch-callout:none}.btns .btn{margin:2px 0}.emojiRow{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}.emo{border:1px solid var(--line);background:#fff;border-radius:10px;font-size:1.2rem;padding:4px 8px;cursor:pointer}.seen{font-size:.72rem;opacity:.85;text-align:right;margin:-3px 4px 4px;align-self:flex-end}.chatWho{flex:1;min-width:0}.legalDoc{margin:20px 0}.legalDoc h4{margin:16px 0 4px}.legalDoc li{margin:4px 0}</style>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -81,7 +81,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 
 <div class="page" id="about"><div class="pageTop"><div class="wrap"><div class="kicker">Our purpose</div><h2>More than a profile. A place to belong.</h2><p>Aveli is being built to make inclusive social connection easier, safer and more accessible.</p></div></div><section class="section"><div class="wrap two"><div><h2>Inclusion with dignity.</h2><p class="muted">Aveli is intended for adults with disabilities and adults without disabilities who genuinely welcome and respect them. Disability does not define a person's personality, dreams, interests or worth.</p><p class="muted">We want disabled adults to help shape the platform, its features and its community standards from the beginning.</p></div><div class="card"><h3>Our values</h3><p>Respect and dignity</p><p>Choice and consent</p><p>Privacy and trust</p><p>Accessibility by design</p><p>Authentic human connection</p></div></div></section></div>
 
-<div class="page" id="signup"><div class="pageTop"><div class="wrap"><div class="kicker">Become a member</div><h2>Create your Aveli account</h2><p>Set up a profile and start building genuine connections.</p></div></div><section class="section"><div class="wrap" style="max-width:760px"><div class="panel"><div class="notice">Create your secure Aveli account. You may need to confirm your email before logging in.</div><form id="signupForm"><div class="formgrid"><div class="field"><label for="suName">Display name</label><input id="suName" required placeholder="How you want to be known"></div><div class="field"><label for="suEmail">Email</label><input id="suEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div><div class="field"><label for="suPass">Password</label><input id="suPass" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters"></div><div class="field"><label for="suDay">Date of birth</label><div class="dob"><select id="suDay" required aria-label="Day"></select><select id="suMonth" required aria-label="Month"></select><select id="suYear" required aria-label="Year"></select></div><p class="small">You must be 18 or older. Other members see only your age.</p></div><div class="field"><label for="suGender">Gender</label><select id="suGender" required><option value="">Choose one</option><option>Male</option><option>Female</option></select></div><div class="field"><label for="suGoal">What are you looking for?</label><select id="suGoal"><option>Friendship</option><option>Romantic relationship</option><option>Both friendship and relationships</option><option>Community and conversation</option></select></div><div class="field"><label for="suCountry">Country</label><input id="suCountry" placeholder="Your country (optional)"></div></div><label class="small"><input type="checkbox" required> I agree to follow respectful community guidelines and the Aveli terms.</label><p><button class="btn" type="submit">Create account</button></p><div id="signupStatus" role="status" aria-live="polite"></div></form><p class="small">Aveli is for adults aged 18 and over. Keep your password private.</p></div></div></section></div>
+<div class="page" id="signup"><div class="pageTop"><div class="wrap"><div class="kicker">Become a member</div><h2>Create your Aveli account</h2><p>Set up a profile and start building genuine connections.</p></div></div><section class="section"><div class="wrap" style="max-width:760px"><div class="panel"><div class="notice">Create your secure Aveli account. You may need to confirm your email before logging in.</div><form id="signupForm"><div class="formgrid"><div class="field"><label for="suName">Display name</label><input id="suName" required placeholder="How you want to be known"></div><div class="field"><label for="suEmail">Email</label><input id="suEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div><div class="field"><label for="suPass">Password</label><input id="suPass" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters"></div><div class="field"><label for="suDay">Date of birth</label><div class="dob"><select id="suDay" required aria-label="Day"></select><select id="suMonth" required aria-label="Month"></select><select id="suYear" required aria-label="Year"></select></div><p class="small">You must be 18 or older. Other members see only your age.</p></div><div class="field"><label for="suGender">Gender</label><select id="suGender" required><option value="">Choose one</option><option>Male</option><option>Female</option></select></div><div class="field"><label for="suGoal">What are you looking for?</label><select id="suGoal"><option>Friendship</option><option>Romantic relationship</option><option>Both friendship and relationships</option><option>Community and conversation</option></select></div><div class="field"><label for="suCountry">Country</label><input id="suCountry" placeholder="Your country (optional)"></div></div><label class="small"><input type="checkbox" id="suTerms" required> I am 18 or older. I accept the <a href="#legal" data-page="legal" data-scroll="legal-terms">Terms of Use</a> and <a href="#legal" data-page="legal" data-scroll="legal-privacy">Privacy Policy</a> and will follow the <a href="#legal" data-page="legal" data-scroll="legal-rules">Community Rules</a>.</label><p><button class="btn" type="submit">Create account</button></p><div id="signupStatus" role="status" aria-live="polite"></div></form><p class="small">Aveli is for adults aged 18 and over. Keep your password private.</p></div></div></section></div>
 
 <div class="page" id="login"><div class="pageTop"><div class="wrap"><div class="kicker">Welcome back</div><h2>Log in to Aveli</h2><p>Return to your conversations and connections.</p></div></div><section class="section"><div class="wrap" style="max-width:520px"><div class="panel"><div class="notice">Log in with the email address and password you used to register.</div><form id="loginForm"><div class="field"><label for="liEmail">Email address</label><input id="liEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div><div class="field"><label for="liPass">Password</label><input id="liPass" type="password" required placeholder="Your password" autocomplete="current-password"></div><button class="btn" type="submit">Log in</button><p><a href="#reset" data-page="reset">Forgot password?</a></p><div id="loginStatus" role="status" aria-live="polite"></div></form></div></div></section></div>
 
@@ -102,9 +102,10 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <div id="reqPane" hidden><h3>Received</h3><div id="reqIn" class="clist"></div><p id="reqInEmpty" class="muted" hidden>No requests waiting for you.</p><h3>Sent</h3><div id="reqOut" class="clist"></div><p id="reqOutEmpty" class="muted" hidden>You have no requests waiting for an answer.</p></div>
 </div>
 <div id="chatView" class="panel" hidden>
-<div class="chatHead"><button type="button" class="btn outline" id="chatBack" style="color:var(--purple)">&larr; Back</button><strong id="chatName"></strong><span class="chatBtns"><button type="button" class="btn outline small" id="chatEnd" style="color:#a02323">End chat</button><button type="button" class="btn outline small" id="chatBlock" style="color:#a02323">Block</button></span></div>
+<div class="chatHead"><button type="button" class="btn outline" id="chatBack" style="color:var(--purple)">&larr; Back</button><span class="chatWho"><strong id="chatName"></strong><small id="chatActive" class="small" style="display:block;color:#1f7a3d"></small></span><span class="chatBtns"><button type="button" class="btn outline small" id="chatEnd" style="color:#a02323">End chat</button><button type="button" class="btn outline small" id="chatBlock" style="color:#a02323">Block</button></span></div>
 <div id="chatLog" class="chatLog" aria-live="polite"></div>
 <div id="replyBar" class="replyBar" hidden><span id="replyText"></span><button type="button" class="btn outline sm" id="replyCancel" style="color:var(--purple)">Cancel</button></div>
+<div id="emojiRow" class="emojiRow" aria-label="Emoji"></div>
 <form id="chatForm" class="chatForm"><textarea id="chatInput" maxlength="1000" rows="2" aria-label="Your message" placeholder="Write a kind message…"></textarea><button class="btn" id="chatSend" type="submit">Send</button></form>
 <p id="chatStatus" class="small" role="status" aria-live="polite"></p>
 </div>
@@ -141,6 +142,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <div class="panel" id="pfSaved" hidden><h3>Saved members</h3><p class="muted">Members you saved with the star. Only you can see this list.</p><div id="savedList" class="clist"></div><p id="savedEmpty" class="muted" hidden>You have not saved anyone yet. Open a member's profile and tap Save.</p><p id="savedStatus" class="small" role="status" aria-live="polite"></p></div>
 <div class="panel" id="pfAccount" hidden>
 <h3>Change password</h3><div class="field"><label for="acPw1">New password (8+ characters)</label><input id="acPw1" type="password" autocomplete="new-password"></div><div class="field"><label for="acPw2">Type it again</label><input id="acPw2" type="password" autocomplete="new-password"></div><p><button type="button" class="btn" id="acPwSave">Change password</button></p><p id="acPwStatus" class="small" role="status" aria-live="polite"></p>
+<h3 style="margin-top:24px">Activity status</h3><label class="small"><input type="checkbox" id="acActivity" checked> Show when I am active and when I have seen messages</label><p class="small muted">If you turn this off, you also will not see these for other members.</p><p id="acActStatus" class="small" role="status" aria-live="polite"></p>
 <h3 style="margin-top:24px">Download my data</h3><p class="muted">Get a copy of the information Aveli holds about you (your profile, posts, comments and messages you sent). Your selfie is never included.</p><p><button type="button" class="btn outline" id="acExport" style="color:var(--purple)">Download my data</button></p><p id="acExStatus" class="small" role="status" aria-live="polite"></p>
 <h3 style="margin-top:24px;color:#a02323">Delete my account</h3><p class="muted">This permanently deletes your account, profile, photos, posts, comments and messages. It cannot be undone. To pause instead, untick "Show my profile" in Edit profile.</p><div class="field"><label for="acDelText">Type DELETE to confirm</label><input id="acDelText" autocomplete="off"></div><p><button type="button" class="btn outline" id="acDelete" disabled style="color:#a02323">Delete my account</button></p><p id="acDelStatus" class="small" role="status" aria-live="polite"></p>
 </div>
@@ -206,7 +208,72 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 
 <div class="page" id="reset"><div class="pageTop"><div class="wrap"><div class="kicker">Account help</div><h2>Reset your password</h2></div></div><section class="section"><div class="wrap" style="max-width:520px"><div class="panel"><div class="notice">Enter your account email and we will request a secure reset link.</div><div class="field"><label for="resetEmail">Email address</label><input id="resetEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><button class="btn" id="resetDemo" type="button">Send reset link</button><div id="newPasswordArea" hidden><div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password"></div><button class="btn" id="saveNewPassword" type="button">Save new password</button></div><p id="resetStatus" class="small" role="status" aria-live="polite"></p></div></div></section></div>
 
-<div class="page" id="legal"><div class="pageTop"><div class="wrap"><div class="kicker">Policies</div><h2>Policies and guidelines</h2><p>Draft headings for the legal documents required before public launch.</p></div></div><section class="section"><div class="wrap grid3"><article class="card"><h3>Privacy policy</h3><p>Must explain what data is collected, why, where it is stored, retention, sharing, user rights and how to contact the data controller.</p></article><article class="card"><h3>Terms of use</h3><p>Must set eligibility, account rules, acceptable use, user responsibilities, limitations and dispute processes.</p></article><article class="card"><h3>Community guidelines</h3><p>Must prohibit harassment, scams, discrimination, coercion, impersonation and sharing private information without consent.</p></article></div><div class="wrap"><div class="notice">These are not final legal documents. They must be written for the actual service and reviewed for applicable laws in the countries where Aveli operates.</div></div></section></div>
+<div class="page" id="legal"><div class="pageTop"><div class="wrap"><div class="kicker">Policies</div><h2>Privacy, Terms and Community Rules</h2><p>How Aveli handles your information and what we expect from every member.</p></div></div><section class="section"><div class="wrap" style="max-width:820px">
+<div class="notice"><strong>Draft for review.</strong> These documents are written in plain language to describe how Aveli works today. They must be reviewed by a qualified lawyer for the countries where Aveli operates before public launch.</div>
+<p class="small"><a href="#legal" data-page="legal" data-scroll="legal-privacy">Privacy Policy</a> · <a href="#legal" data-page="legal" data-scroll="legal-terms">Terms of Use</a> · <a href="#legal" data-page="legal" data-scroll="legal-rules">Community Rules</a></p>
+
+<article class="card legalDoc" id="legal-privacy"><h3>Privacy Policy</h3>
+<p class="small muted">Last updated: December 2026</p>
+<h4>1. What we collect</h4>
+<ul><li><strong>Account details:</strong> your email address, password (stored securely, never readable by us), display name.</li>
+<li><strong>Profile details:</strong> date of birth, gender, country, what you are looking for, bio, profile picture, and optionally disabilities you choose to list.</li>
+<li><strong>Selfie check:</strong> a live selfie you take so that a member of our team can confirm a real person is using the site. The selfie is stored privately, is never shown to other members, and is deleted after our team approves or rejects it.</li>
+<li><strong>Content you create:</strong> photos, posts, comments, messages, likes, saved members, blocks and reports.</li>
+<li><strong>Activity:</strong> when you were last active (only used for the optional "active" status and "seen" marks, which you can switch off in My profile → Account).</li></ul>
+<h4>2. Why we use it</h4>
+<p>To run your account, show your profile to other members as you choose, let members connect and message each other, keep the site safe (verification, reports, blocking, suspensions), and send the emails needed to sign in or reset your password. We do not sell your personal information and we do not show advertising.</p>
+<h4>3. Who can see what</h4>
+<ul><li>Your profile, photos and posts are visible only to logged-in members who have passed the selfie check, and only if you have chosen to show your profile.</li>
+<li>Other members see your age, never your date of birth or email address.</li>
+<li>Disabilities are private unless you choose to show them.</li>
+<li>Messages are visible only to you and the person you are chatting with. If a message is reported, our safety team can read the reported message.</li></ul>
+<h4>4. Where it is stored and who helps us</h4>
+<p>Your data is stored with our hosting and database provider (Supabase) and the site is served by GitHub Pages. Emails are sent through an email provider. These providers process data on our behalf and may store it in countries outside your own.</p>
+<h4>5. How long we keep it</h4>
+<p>We keep your information while your account is open. When you delete your account, your profile, photos, posts, comments and messages are permanently deleted. Reports about conduct may be kept for a limited time where needed to keep members safe.</p>
+<h4>6. Your rights</h4>
+<p>In My profile → Account you can change your password, download a copy of your data, hide your activity status, and delete your account. You can also contact us to ask questions or make a complaint.</p>
+<h4>7. Age</h4>
+<p>Aveli is only for people aged 18 and over. We remove accounts we believe belong to anyone younger.</p>
+<h4>8. Cookies and storage</h4>
+<p>We use your browser's storage only to keep you logged in. We do not use advertising or tracking cookies.</p>
+<h4>9. Contact</h4>
+<p>Questions about privacy: use the <a href="#contact" data-page="contact">Contact page</a>.</p>
+</article>
+
+<article class="card legalDoc" id="legal-terms"><h3>Terms of Use</h3>
+<p class="small muted">Last updated: December 2026</p>
+<h4>1. Who can join</h4>
+<p>You must be at least 18 years old, give true information, and keep only one account. You must not use Aveli if you have been removed from it before.</p>
+<h4>2. Your account</h4>
+<p>Keep your password private. You are responsible for what happens on your account. Tell us at once if you think someone else has used it.</p>
+<h4>3. What you post</h4>
+<p>You own your content, but you give Aveli permission to show it to other members as you choose and to store it so the service can work. Only post pictures and words you have the right to share. Do not post pictures of other people without their permission.</p>
+<h4>4. What you must not do</h4>
+<p>You must follow the Community Rules. You must not use Aveli to harass, threaten, deceive or exploit anyone, to ask for money, to advertise, to collect other members' information, or to break the law.</p>
+<h4>5. Safety and enforcement</h4>
+<p>We may remove content, hide profiles, suspend or delete accounts that break these rules or put others at risk, with or without warning. Aveli is a place to meet people. We cannot promise that every member is who they say they are, so take care when you meet or share information with someone.</p>
+<h4>6. Ending your account</h4>
+<p>You can delete your account at any time in My profile → Account.</p>
+<h4>7. Our responsibility</h4>
+<p>We work to keep Aveli running and safe but cannot promise it will always be available or error-free. To the extent the law allows, Aveli is not responsible for the conduct of members or for losses caused by relying on the site.</p>
+<h4>8. Changes</h4>
+<p>We may update these terms. If the changes are important we will tell members on the site.</p>
+</article>
+
+<article class="card legalDoc" id="legal-rules"><h3>Community Rules</h3>
+<p>Aveli welcomes adults with and without disabilities. Everyone deserves to be treated with respect.</p>
+<ul><li><strong>Be kind and honest.</strong> Use your real details and a real photo of yourself.</li>
+<li><strong>No harassment or hate.</strong> No insults, threats, or discrimination, including about disability, race, religion, gender or sexuality.</li>
+<li><strong>Respect "no".</strong> If someone declines or stops replying, do not keep contacting them. You can be blocked and reported.</li>
+<li><strong>No sexual pressure or explicit content.</strong> Do not send or post nude or sexual pictures, or pressure anyone to.</li>
+<li><strong>Never ask for or send money.</strong> Do not share bank details, passwords or codes. Romance scams are real: report anyone who asks for money.</li>
+<li><strong>Protect privacy.</strong> Do not share anyone's private information or pictures without their consent.</li>
+<li><strong>No fake or underage accounts.</strong> Members must be 18 or older.</li>
+<li><strong>No spam or advertising.</strong></li></ul>
+<p>See something wrong? Use <strong>Report</strong> or <strong>Block</strong> on any profile, post, photo, comment or message. Read more in the <a href="#safety" data-page="safety">Safety centre</a>.</p>
+</article>
+</div></section></div>
 </main>
 <div id="reportBox" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="rbTitle"><div class="overlayCard"><h3 id="rbTitle">Report</h3><p class="small" id="rbWhat"></p><div class="field"><label for="rbReason">Reason</label><select id="rbReason"></select></div><div class="field"><label for="rbDetails">Details (optional)</label><textarea id="rbDetails" maxlength="500" placeholder="Tell us what happened"></textarea></div><p><button type="button" class="btn" id="rbSend">Send report</button> <button type="button" class="btn outline" id="rbCancel" style="color:var(--purple)">Cancel</button></p><p id="rbStatus" class="small" role="status" aria-live="polite"></p></div></div>
 <footer><div class="wrap foot"><strong>AVELI</strong><span>LOVE • FRIENDSHIP • CONNECTIONS</span><span><a href="#contact" data-page="contact">Contact</a> · <a href="#legal" data-page="legal">Policies</a> · <a href="#safety" data-page="safety">Safety</a></span><a href="#home" data-page="home">Back to top ↑</a></div></footer>
@@ -236,7 +303,7 @@ function showPage(id){
     if(id==='discover')loadDiscover();
   }
 }
-document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.dataset.page;history.pushState({id},'',`#${id}`);showPage(id)}));
+document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.dataset.page;history.pushState({id},'',`#${id}`);showPage(id);if(a.dataset.scroll)setTimeout(()=>{const t=document.getElementById(a.dataset.scroll);if(t)t.scrollIntoView({behavior:'instant',block:'start'})},60)}));
 window.addEventListener('popstate',()=>showPage(currentId()||'home'));
 // Supabase recovery links arrive with tokens in the hash (e.g. #access_token=...&type=recovery).
 // Open the reset page for them and leave the tokens in place for Supabase to read.
@@ -268,6 +335,7 @@ document.getElementById('signupForm').addEventListener('submit', async e => {
         emailRedirectTo: window.location.origin,
         data: {
           display_name: document.getElementById('suName').value.trim(),
+          accepted_terms_at: new Date().toISOString(),
           age_confirmed_18_plus: true,
           date_of_birth: dob.iso,
           gender: document.getElementById('suGender').value,
@@ -885,6 +953,7 @@ function showPfTab(which){
   if(which==='ph')loadMyPhotos();
   if(which==='sf')loadBlocks();
   if(which==='fv')loadSaved();
+  if(which==='ac')loadActivitySetting();
 }
 byId('pfTabOv').addEventListener('click',()=>showPfTab('ov'));
 byId('pfTabPh').addEventListener('click',()=>showPfTab('ph'));
@@ -966,6 +1035,7 @@ async function loadMember(){
     bb.addEventListener('click',()=>blockMember(uid,m.display_name,byId('mvStatus'),()=>{history.pushState({id:'discover'},'','#discover');showPage('discover')}));
     sbox.appendChild(rb);sbox.appendChild(document.createTextNode(' '));sbox.appendChild(bb);body.appendChild(sbox);
     addSaveButton(sbox,uid);
+    showMemberActivity(body,uid);
   }
   const r=await aveliSupabase.rpc('photo_feed',{p_owner:uid,p_limit:60});
   if(!r.error){
@@ -1130,8 +1200,8 @@ function stopChatPoll(){
 }
 function openChatWith(c){
   stopChatPoll();
-  openChat=c;
-  byId('chatName').textContent=c.other_name||'Member';
+  openChat=c;lastMarked=null;
+  byId('chatName').textContent=c.other_name||'Member';byId('chatActive').textContent='';showChatActivity(c);
   byId('msgLists').hidden=true;byId('chatView').hidden=false;
   byId('chatLog').replaceChildren();byId('chatStatus').textContent='';byId('chatInput').value='';clearReply();
   refreshChat(true);
@@ -1151,11 +1221,15 @@ async function refreshChat(force,stay){
   if(error){byId('chatStatus').textContent='Could not load messages: '+error.message;return}
   const rows=data||[];
   const lastRow=rows[rows.length-1];
-  if(lastRow&&lastRow.sender_id!==currentUser.id&&lastMarked!==lastRow.id){
+  if(lastRow&&lastMarked!==lastRow.id){
     lastMarked=lastRow.id;
     aveliSupabase.rpc('mark_chat_read',{p_connection:c.id}).then(()=>refreshCounts());
   }
-  const sig=rows.map(r=>r.id+':'+r.like_count+(r.liked_by_me?'y':'n')).join(',');
+  const rd=await aveliSupabase.rpc('chat_other_read',{p_connection:c.id});
+  if(openChat!==c)return;
+  const otherRead=(!rd.error&&rd.data)?new Date(rd.data).getTime():0;
+  let lastMineId=null;rows.forEach(r=>{if(r.sender_id===currentUser.id)lastMineId=r.id});
+  const sig=rows.map(r=>r.id+':'+r.like_count+(r.liked_by_me?'y':'n')).join(',')+'|'+(otherRead>0?'s':'');
   if(sig===chatSig&&!force)return;
   chatSig=sig;
   const log=byId('chatLog');
@@ -1191,8 +1265,15 @@ async function refreshChat(force,stay){
     rb.addEventListener('click',()=>setReply(r));
     acts.appendChild(lb);acts.appendChild(rb);
     if(!mine){const xb=document.createElement('button');xb.type='button';xb.className='bbtn';xb.textContent='Report';xb.addEventListener('click',()=>openReport('message',r.id,'this message'));acts.appendChild(xb)}
+    else{const db=document.createElement('button');db.type='button';db.className='bbtn';db.textContent='Delete';db.addEventListener('click',async()=>{
+      if(!confirm('Delete this message for both of you?'))return;
+      const dr=await aveliSupabase.rpc('delete_message',{p_message:r.id});
+      if(dr.error){byId('chatStatus').textContent=dr.error.message;return}
+      await refreshChat(true,true);
+    });acts.appendChild(db)}
     d.appendChild(acts);
     log.appendChild(d);
+    if(mine&&r.id===lastMineId&&otherRead&&otherRead>=new Date(r.created_at).getTime()){const s=document.createElement('div');s.className='seen';s.textContent='✓ Seen';log.appendChild(s)}
   });
   if(nearBottom)log.scrollTop=log.scrollHeight;else log.scrollTop=top;
 }
@@ -1661,5 +1742,45 @@ byId('acDelete').addEventListener('click',async()=>{
   alert('Your account has been deleted.');
   history.pushState({},'','#home');showPage('home');
 });
+
+// ---------- Stage 7: messaging upgrade ----------
+const EMOJIS=['😊','😂','❤️','👍','🙏','😍','🎉','😢'];
+(function(){
+  const row=byId('emojiRow');
+  EMOJIS.forEach(e=>{
+    const b=document.createElement('button');b.type='button';b.className='emo';b.textContent=e;b.setAttribute('aria-label','Add '+e);
+    b.addEventListener('click',()=>{const i=byId('chatInput');i.value=(i.value+e).slice(0,1000);i.focus()});
+    row.appendChild(b);
+  });
+})();
+const ACT_TEXT={online:'Active now',today:'Active today',recent:'Active this week'};
+async function activityOf(uid){
+  if(!aveliSupabase)return null;
+  const r=await aveliSupabase.rpc('member_activity',{p_ids:[uid]});
+  const row=(!r.error&&Array.isArray(r.data)&&r.data[0])||null;
+  return row?ACT_TEXT[row.status]||null:null;
+}
+async function showChatActivity(c){
+  const el=byId('chatActive');el.textContent='';
+  const t=await activityOf(c.other_id);
+  if(openChat===c)el.textContent=t||'';
+}
+async function showMemberActivity(body,uid){
+  const t=await activityOf(uid);
+  if(!t)return;
+  const p=document.createElement('p');p.className='small';p.style.color='#1f7a3d';p.textContent='● '+t;
+  body.insertBefore(p,body.firstChild);
+}
+setInterval(()=>{if(signedIn&&aveliSupabase&&!document.hidden)aveliSupabase.rpc('touch_presence')},60000);
+byId('acActivity').addEventListener('change',async()=>{
+  const st=byId('acActStatus');
+  const r=await aveliSupabase.rpc('set_show_activity',{p_show:byId('acActivity').checked});
+  st.textContent=r.error?r.error.message:'Saved.';
+});
+async function loadActivitySetting(){
+  if(!signedIn||!aveliSupabase)return;
+  const r=await aveliSupabase.rpc('my_activity_setting');
+  byId('acActivity').checked=r.error?true:r.data!==false;
+}
 </script>
 </body></html>
