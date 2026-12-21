@@ -54,13 +54,18 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 .replyBar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 12px;border-left:4px solid var(--purple);background:var(--lav);border-radius:8px;font-size:.88rem}
 .bubble .quote{border-left:3px solid currentColor;opacity:.8;padding:2px 8px;margin-bottom:6px;font-size:.84rem}
 .bacts{display:flex;gap:6px;margin-top:4px}.bbtn{background:none;border:0;color:inherit;opacity:.85;cursor:pointer;font-size:.8rem;padding:2px 6px;border-radius:8px}.bbtn:hover{background:rgba(127,127,127,.18)}
+.tabs{flex-wrap:wrap}.chatBtns{display:flex;gap:6px}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(33,16,51,.55);display:flex;align-items:center;justify-content:center;padding:16px}.overlay[hidden]{display:none}.overlayCard{background:#fff;border-radius:20px;padding:22px;max-width:460px;width:100%;max-height:90vh;overflow:auto}
+.adminCounts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.stat{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;text-align:center}.stat strong{display:block;font-size:1.5rem}.stat span{color:var(--muted);font-size:.82rem}
+@media(max-width:520px){.adminCounts{grid-template-columns:repeat(2,1fr)}}
+.rcard{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff;margin-bottom:12px;overflow-wrap:anywhere}.rcard img{max-width:100%;max-height:360px;border-radius:12px;display:block;margin:8px 0}.rcard blockquote{margin:8px 0;padding:8px 12px;border-left:4px solid var(--line);background:var(--lav)}.rcard input{width:100%;padding:10px 12px;border:1px solid #d8cfe1;border-radius:11px}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#home" data-page="home"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 rx=%2240%22 fill=%22%23211033%22/%3E%3Cpath d=%22M100 154C80 137 43 111 43 77c0-34 43-47 57-14 14-33 57-20 57 14 0 34-37 60-57 77Z%22 fill=%22none%22 stroke=%22%23d3adff%22 stroke-width=%2210%22 stroke-linecap=%22round%22/%3E%3Ctext x=%22100%22 y=%22183%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2213%22 letter-spacing=%223%22 fill=%22white%22%3EAVELI%3C/text%3E%3C/svg%3E" alt="Aveli logo"><span>AVELI</span></a>
 <nav class="navlinks" id="navlinks" aria-label="Main navigation">
-<a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login" data-guest-only>Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#welcome" data-page="welcome" data-auth-only hidden>My Aveli</a><a href="#profile" data-page="profile" data-auth-only hidden>My profile</a><a href="#photos" data-page="photos" data-auth-only hidden>Photos</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages</a><button class="btn outline" id="signOutBtn" data-signout type="button" data-auth-only hidden>Log out</button>
+<a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login" data-guest-only>Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#welcome" data-page="welcome" data-auth-only hidden>My Aveli</a><a href="#profile" data-page="profile" data-auth-only hidden>My profile</a><a href="#photos" data-page="photos" data-auth-only hidden>Photos</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages</a><a href="#admin" data-page="admin" data-admin-only hidden>Admin</a><button class="btn outline" id="signOutBtn" data-signout type="button" data-auth-only hidden>Log out</button>
 </nav><button class="hamb" id="hamb" aria-expanded="false" aria-controls="navlinks">Menu</button></div></header>
 <main>
 <div class="page active" id="home">
@@ -97,7 +102,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <div id="reqPane" hidden><h3>Received</h3><div id="reqIn" class="clist"></div><p id="reqInEmpty" class="muted" hidden>No requests waiting for you.</p><h3>Sent</h3><div id="reqOut" class="clist"></div><p id="reqOutEmpty" class="muted" hidden>You have no requests waiting for an answer.</p></div>
 </div>
 <div id="chatView" class="panel" hidden>
-<div class="chatHead"><button type="button" class="btn outline" id="chatBack" style="color:var(--purple)">&larr; Back</button><strong id="chatName"></strong><button type="button" class="btn outline small" id="chatEnd" style="color:#a02323">End chat</button></div>
+<div class="chatHead"><button type="button" class="btn outline" id="chatBack" style="color:var(--purple)">&larr; Back</button><strong id="chatName"></strong><span class="chatBtns"><button type="button" class="btn outline small" id="chatEnd" style="color:#a02323">End chat</button><button type="button" class="btn outline small" id="chatBlock" style="color:#a02323">Block</button></span></div>
 <div id="chatLog" class="chatLog" aria-live="polite"></div>
 <div id="replyBar" class="replyBar" hidden><span id="replyText"></span><button type="button" class="btn outline sm" id="replyCancel" style="color:var(--purple)">Cancel</button></div>
 <form id="chatForm" class="chatForm"><textarea id="chatInput" maxlength="1000" rows="2" aria-label="Your message" placeholder="Write a kind message…"></textarea><button class="btn" id="chatSend" type="submit">Send</button></form>
@@ -119,7 +124,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 </div>
 <div id="selfieStatus" class="small" role="status" aria-live="polite"></div>
 <p class="small">This confirms a live person is using the camera. It is not a government age check.</p></div>
-<div class="tabs" role="tablist"><button type="button" class="tab active" id="pfTabOv" role="tab" aria-selected="true">Overview</button><button type="button" class="tab" id="pfTabPh" role="tab" aria-selected="false">My photos</button><button type="button" class="tab" id="pfTabEd" role="tab" aria-selected="false">Edit profile</button></div>
+<div class="tabs" role="tablist"><button type="button" class="tab active" id="pfTabOv" role="tab" aria-selected="true">Overview</button><button type="button" class="tab" id="pfTabPh" role="tab" aria-selected="false">My photos</button><button type="button" class="tab" id="pfTabEd" role="tab" aria-selected="false">Edit profile</button><button type="button" class="tab" id="pfTabSf" role="tab" aria-selected="false">Safety</button></div>
 <div class="panel" id="pfOverview">
 <div class="ovTop"><div id="ovPic" class="ovPic"></div><div><h3 id="ovName"></h3><p class="muted" id="ovMeta"></p><p class="small" id="ovVis"></p></div></div>
 <dl class="ovList"><dt>Email</dt><dd id="ovEmail"></dd><dt>Looking for</dt><dd id="ovGoal"></dd><dt>Interested in</dt><dd id="ovSeek"></dd><dt>About me</dt><dd id="ovBio"></dd><dt>Disabilities</dt><dd id="ovDis"></dd><dt>Selfie check</dt><dd id="ovVer"></dd></dl>
@@ -133,6 +138,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <p id="gpStatus" class="small" role="status" aria-live="polite"></p>
 <div id="myPhotoGrid" class="photoFeed"></div>
 </div>
+<div class="panel" id="pfSafety" hidden><h3>Blocked members</h3><p class="muted">Blocked members cannot see your profile or contact you, and you will not see theirs. Unblocking does not reopen an old chat.</p><div id="blockList" class="clist"></div><p id="blockEmpty" class="muted" hidden>You have not blocked anyone.</p><p id="blockStatus" class="small" role="status" aria-live="polite"></p><h3 style="margin-top:20px">Staying safe</h3><p class="muted">Use <strong>Report</strong> on any profile, photo, comment or message that worries you. Never send money or share passwords. Read the <a href="#safety" data-page="safety">Safety centre</a>.</p></div>
 <div class="panel" id="pfEdit" hidden><form id="profileForm">
 <div class="formgrid">
 <div class="field"><label for="pfName">Display name</label><input id="pfName" maxlength="50" required></div>
@@ -161,6 +167,16 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <h3 id="mvPhotosTitle" hidden style="margin-top:22px">Photos</h3><div id="mvPhotos" class="photoFeed"></div>
 <p id="mvStatus" class="small" role="status" aria-live="polite"></p>
 </div></section></div>
+<div class="page" id="admin"><div class="pageTop"><div class="wrap"><div class="kicker">Admin</div><h2>Review and keep Aveli safe.</h2><p>Only Aveli admins can open this page.</p></div></div><section class="section"><div class="wrap" style="max-width:860px">
+<div id="adminDenied" class="panel" hidden><h3>Not allowed</h3><p class="muted">This page is only for Aveli admins.</p></div>
+<div id="adminMain" hidden>
+<div id="adminCounts" class="adminCounts"></div>
+<div class="tabs" role="tablist"><button type="button" class="tab active" id="adTabRep" role="tab" aria-selected="true">Reports</button><button type="button" class="tab" id="adTabSelfie" role="tab" aria-selected="false">Selfies</button><button type="button" class="tab" id="adTabMem" role="tab" aria-selected="false">Members</button></div>
+<div id="adRep"><div class="field"><label for="adRepStatus">Show</label><select id="adRepStatus"><option value="open">Open reports</option><option value="all">All reports</option><option value="actioned">Actioned</option><option value="dismissed">Dismissed</option></select></div><div id="adRepList"></div></div>
+<div id="adSelfie" hidden><p class="muted">Look at the live selfie and the age the member entered. Approve only if it looks like a real adult. The selfie is deleted after your decision.</p><div id="adSelfieList"></div></div>
+<div id="adMem" hidden><div class="field"><label for="adMemSearch">Search members by name</label><input id="adMemSearch" placeholder="name"></div><div id="adMemList" class="clist"></div></div>
+<p id="adminStatus" class="small" role="status" aria-live="polite"></p>
+</div></div></section></div>
 <div class="page" id="safety"><div class="pageTop"><div class="wrap"><div class="kicker">Safety centre</div><h2>Kindness is a standard. Safety is a priority.</h2><p>These are the foundations planned for Aveli before real members are invited.</p></div></div><section class="section"><div class="wrap grid3"><article class="card"><div class="icon">18+</div><h3>Adults only</h3><p>Age assurance and clear processes to keep minors out of the service.</p></article><article class="card"><div class="icon">⊘</div><h3>Block and report</h3><p>Members must be able to block unwanted contact and report harmful behaviour.</p></article><article class="card"><div class="icon">⌑</div><h3>Privacy controls</h3><p>Control profile visibility and what personal details are shared.</p></article><article class="card"><div class="icon">✓</div><h3>Moderation</h3><p>Clear community rules, trained review processes and action on abuse.</p></article><article class="card"><div class="icon">♡</div><h3>Consent and boundaries</h3><p>No pressure, harassment, discrimination or unwanted sexual content.</p></article><article class="card"><div class="icon">♿</div><h3>Accessibility</h3><p>Keyboard support, screen-reader labels, contrast, captions and scalable text.</p></article></div><div class="wrap"><div class="notice">Before launch, Aveli needs a real moderation team/process, incident response, data protection plan, secure storage, age assurance and accessibility testing with disabled adults.</div></div></section></div>
 
 <div class="page" id="faq"><div class="pageTop"><div class="wrap"><div class="kicker">Help and answers</div><h2>Frequently asked questions</h2></div></div><section class="section"><div class="wrap" style="max-width:820px">
@@ -177,11 +193,12 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 
 <div class="page" id="legal"><div class="pageTop"><div class="wrap"><div class="kicker">Policies</div><h2>Policies and guidelines</h2><p>Draft headings for the legal documents required before public launch.</p></div></div><section class="section"><div class="wrap grid3"><article class="card"><h3>Privacy policy</h3><p>Must explain what data is collected, why, where it is stored, retention, sharing, user rights and how to contact the data controller.</p></article><article class="card"><h3>Terms of use</h3><p>Must set eligibility, account rules, acceptable use, user responsibilities, limitations and dispute processes.</p></article><article class="card"><h3>Community guidelines</h3><p>Must prohibit harassment, scams, discrimination, coercion, impersonation and sharing private information without consent.</p></article></div><div class="wrap"><div class="notice">These are not final legal documents. They must be written for the actual service and reviewed for applicable laws in the countries where Aveli operates.</div></div></section></div>
 </main>
+<div id="reportBox" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="rbTitle"><div class="overlayCard"><h3 id="rbTitle">Report</h3><p class="small" id="rbWhat"></p><div class="field"><label for="rbReason">Reason</label><select id="rbReason"></select></div><div class="field"><label for="rbDetails">Details (optional)</label><textarea id="rbDetails" maxlength="500" placeholder="Tell us what happened"></textarea></div><p><button type="button" class="btn" id="rbSend">Send report</button> <button type="button" class="btn outline" id="rbCancel" style="color:var(--purple)">Cancel</button></p><p id="rbStatus" class="small" role="status" aria-live="polite"></p></div></div>
 <footer><div class="wrap foot"><strong>AVELI</strong><span>LOVE • FRIENDSHIP • CONNECTIONS</span><span><a href="#contact" data-page="contact">Contact</a> · <a href="#legal" data-page="legal">Policies</a> · <a href="#safety" data-page="safety">Safety</a></span><a href="#home" data-page="home">Back to top ↑</a></div></footer>
 <script>
 const pages=[...document.querySelectorAll('.page')];
-const authPages=['messages','welcome','profile','photos','member'];
-let signedIn=false,appReady=false,currentUser=null,myProfile=null,myStatus='none',cameraStream=null,selfieBlob=null,discoverList=[],myHasDob=false,connMap={},connList=[],openChat=null,chatTimer=null,chatSig='',pendingOpenId=null,pendingTab=null,viewUserId=null,replyTo=null;
+const authPages=['messages','welcome','profile','photos','member','admin'];
+let signedIn=false,appReady=false,currentUser=null,myProfile=null,myStatus='none',cameraStream=null,selfieBlob=null,discoverList=[],myHasDob=false,connMap={},connList=[],openChat=null,chatTimer=null,chatSig='',pendingOpenId=null,pendingTab=null,viewUserId=null,replyTo=null,isAdmin=false;
 function currentId(){const h=location.hash.slice(1);return h.split('&')[0].split('?')[0]}
 function showPage(id){
   let target=document.getElementById(id);
@@ -197,6 +214,7 @@ function showPage(id){
     if(id!=='messages')stopChatPoll();
     if(id==='messages')loadMessages();
     if(id==='photos')loadPhotos();
+    if(id==='admin')loadAdmin();
     if(id==='member')loadMember();
     if(id==='profile')loadMyProfile();
     if(id==='discover')loadDiscover();
@@ -308,6 +326,7 @@ function applyAuthState(session){
     document.getElementById('welcomeName').textContent=meta.display_name||'member';
     document.getElementById('welcomeEmail').textContent=currentUser.email||'';
   }else{myProfile=null;myStatus='none';}
+  if(wasSignedIn!==signedIn)checkAdmin();
   let id=currentId()||'home';
   let changed=wasSignedIn!==signedIn;
   if(signedIn&&isConfirmLink&&!confirmShown){
@@ -401,10 +420,11 @@ function renderVerification(){
     none:'Take a live selfie so we can check that a real adult is behind this account. You need this to browse members and to appear on Aveli.',
     pending:'Your selfie has been sent and is waiting for review. You can browse approved members now. Your profile appears once you are approved.',
     approved:'Your selfie check is approved. Your profile can be shown to other members.',
-    rejected:'We could not approve your last selfie. Please take a new one.'
+    rejected:'We could not approve your last selfie. Please take a new one.',
+    suspended:'Your account is suspended. Please contact Aveli if you think this is a mistake.'
   };
   byId('verifyText').textContent=msgs[myStatus]||msgs.none;
-  byId('selfieForm').hidden=(myStatus==='pending'||myStatus==='approved');
+  byId('selfieForm').hidden=(myStatus==='pending'||myStatus==='approved'||myStatus==='suspended');
 }
 byId('selfieConsent').addEventListener('change',e=>{byId('selfieStart').disabled=!e.target.checked});
 byId('selfieStart').addEventListener('click',async()=>{
@@ -584,7 +604,11 @@ async function loadDiscover(){
   const me=await aveliSupabase.from('profiles').select('verification_status,has_birthdate').eq('user_id',currentUser.id).maybeSingle();
   myStatus=(me.data&&me.data.verification_status)||'none';
   myHasDob=!!(me.data&&me.data.has_birthdate);
-  if(myStatus==='none'||myStatus==='rejected'){
+  const g3=gate.querySelector('h3'),gp=gate.querySelector('p.muted'),gl=gate.querySelector('a');
+  if(!gate.dataset.t){gate.dataset.t=g3.textContent;gate.dataset.p=gp.textContent}
+  if(myStatus==='suspended'){g3.textContent='Your account is suspended';gp.textContent='Please contact Aveli if you think this is a mistake.';gl.parentElement.hidden=true}
+  else{g3.textContent=gate.dataset.t;gp.textContent=gate.dataset.p;gl.parentElement.hidden=false}
+  if(myStatus==='none'||myStatus==='rejected'||myStatus==='suspended'){
     gate.hidden=false;byId('discoverBrowse').hidden=true;st.textContent='';discoverList=[];return;
   }
   gate.hidden=true;byId('discoverBrowse').hidden=false;
@@ -711,6 +735,11 @@ function photoCard(ph,opt){
     });
     act.appendChild(del);
   }
+  if(!opt.mine){
+    const rp=document.createElement('button');rp.type='button';rp.className='btn outline sm';rp.style.color='#a02323';rp.textContent='Report';
+    rp.addEventListener('click',()=>openReport('photo',ph.id,'this photo'));
+    act.appendChild(rp);
+  }
   art.appendChild(act);
   const panel=document.createElement('div');panel.className='pcPanel';panel.hidden=true;
   const list=document.createElement('div');list.className='cmts';
@@ -732,6 +761,10 @@ function photoCard(ph,opt){
       const t=document.createElement('span');t.textContent=c.body;
       const tm=document.createElement('time');tm.className='small muted';tm.textContent=' '+fmtTime(c.created_at);
       d.appendChild(n);d.appendChild(t);d.appendChild(tm);
+      if(c.author_id!==currentUser.id){
+        const rc=document.createElement('button');rc.type='button';rc.className='linkBtn';rc.style.color='#a02323';rc.textContent=' Report';
+        rc.addEventListener('click',()=>openReport('comment',c.id,'this comment'));d.appendChild(rc);
+      }
       if(c.can_delete){
         const x=document.createElement('button');x.type='button';x.className='linkBtn';x.textContent=' Delete';
         x.addEventListener('click',async()=>{
@@ -773,7 +806,7 @@ async function loadPhotos(){
   st.textContent='Loading photos…';feed.replaceChildren();
   await refreshMyState();
   if(myStatus!=='approved'||!myHasDob){
-    byId('photoGateText').textContent=myStatus!=='approved'
+    byId('photoGateText').textContent=myStatus==='suspended'?'Your account is suspended.':myStatus!=='approved'
       ?'Photos open once your selfie check is approved.'
       :'Photos open once your date of birth is saved in My profile.';
     gate.hidden=false;st.textContent='';return;
@@ -827,17 +860,19 @@ byId('gpUpload').addEventListener('click',async()=>{
 
 // ----- profile tabs and overview -----
 function showPfTab(which){
-  const map={ov:['pfTabOv','pfOverview'],ph:['pfTabPh','pfPhotos'],ed:['pfTabEd','pfEdit']};
+  const map={ov:['pfTabOv','pfOverview'],ph:['pfTabPh','pfPhotos'],ed:['pfTabEd','pfEdit'],sf:['pfTabSf','pfSafety']};
   Object.keys(map).forEach(k=>{
     const on=k===which;
     byId(map[k][0]).classList.toggle('active',on);byId(map[k][0]).setAttribute('aria-selected',String(on));
     byId(map[k][1]).hidden=!on;
   });
   if(which==='ph')loadMyPhotos();
+  if(which==='sf')loadBlocks();
 }
 byId('pfTabOv').addEventListener('click',()=>showPfTab('ov'));
 byId('pfTabPh').addEventListener('click',()=>showPfTab('ph'));
 byId('pfTabEd').addEventListener('click',()=>showPfTab('ed'));
+byId('pfTabSf').addEventListener('click',()=>showPfTab('sf'));
 byId('ovEdit').addEventListener('click',()=>showPfTab('ed'));
 byId('ovPhotos').addEventListener('click',()=>showPfTab('ph'));
 function seekText(p){
@@ -858,7 +893,7 @@ function renderOverview(info,picUrl){
   byId('ovBio').textContent=p.bio||'Nothing written yet.';
   const dis=info.disabilities||[];
   byId('ovDis').textContent=dis.length?dis.join(', ')+(info.show_disabilities?'':' (private, only you can see this)'):'None chosen';
-  const ver={none:'Not done yet',pending:'Waiting for review',approved:'Approved',rejected:'Not approved. Please try again.'};
+  const ver={none:'Not done yet',pending:'Waiting for review',approved:'Approved',rejected:'Not approved. Please try again.',suspended:'Suspended'};
   byId('ovVer').textContent=ver[p.verification_status||'none']||'Not done yet';
   byId('ovVis').textContent=p.is_visible?'Your profile is shown to approved members.':'Your profile is hidden from other members.';
 }
@@ -905,6 +940,12 @@ async function loadMember(){
   body.appendChild(dl);
   if(uid!==currentUser.id){
     body.appendChild(connectBox({user_id:uid},()=>loadMember()));
+    const sbox=document.createElement('div');sbox.className='cbox';
+    const rb=document.createElement('button');rb.type='button';rb.className='btn outline sm';rb.style.color='#a02323';rb.textContent='Report';
+    rb.addEventListener('click',()=>openReport('member',uid,'this profile'));
+    const bb=document.createElement('button');bb.type='button';bb.className='btn outline sm';bb.style.color='#a02323';bb.textContent='Block';
+    bb.addEventListener('click',()=>blockMember(uid,m.display_name,byId('mvStatus'),()=>{history.pushState({id:'discover'},'','#discover');showPage('discover')}));
+    sbox.appendChild(rb);sbox.appendChild(document.createTextNode(' '));sbox.appendChild(bb);body.appendChild(sbox);
   }
   const r=await aveliSupabase.rpc('photo_feed',{p_owner:uid,p_limit:60});
   if(!r.error){
@@ -1044,12 +1085,12 @@ async function loadMessages(){
   myHasDob=!!(me.data&&me.data.has_birthdate);
   const gate=byId('msgGate'),main=byId('msgMain');
   if(myStatus!=='approved'||!myHasDob){
-    const pending=myStatus==='pending',needDob=myStatus==='approved'&&!myHasDob;
-    byId('msgGateTitle').textContent=needDob?'Add your date of birth first':(pending?'Your selfie check is being reviewed':'Take the selfie check first');
-    byId('msgGateText').textContent=needDob
+    const pending=myStatus==='pending',needDob=myStatus==='approved'&&!myHasDob,susp=myStatus==='suspended';
+    byId('msgGateTitle').textContent=susp?'Your account is suspended':(needDob?'Add your date of birth first':(pending?'Your selfie check is being reviewed':'Take the selfie check first'));
+    byId('msgGateText').textContent=susp?'Please contact Aveli if you think this is a mistake.':(needDob
       ?'Messaging opens once your date of birth is saved in My profile.'
-      :(pending?'Messaging opens as soon as your selfie check is approved.':'To keep Aveli safe, messaging opens after your selfie check is approved.');
-    byId('msgGateLink').hidden=pending&&!needDob;
+      :(pending?'Messaging opens as soon as your selfie check is approved.':'To keep Aveli safe, messaging opens after your selfie check is approved.'));
+    byId('msgGateLink').hidden=susp||(pending&&!needDob);
     gate.hidden=false;main.hidden=true;st.textContent='';return;
   }
   gate.hidden=true;main.hidden=false;
@@ -1119,7 +1160,9 @@ async function refreshChat(force,stay){
     });
     const rb=document.createElement('button');rb.type='button';rb.className='bbtn';rb.textContent='Reply';
     rb.addEventListener('click',()=>setReply(r));
-    acts.appendChild(lb);acts.appendChild(rb);d.appendChild(acts);
+    acts.appendChild(lb);acts.appendChild(rb);
+    if(!mine){const xb=document.createElement('button');xb.type='button';xb.className='bbtn';xb.textContent='Report';xb.addEventListener('click',()=>openReport('message',r.id,'this message'));acts.appendChild(xb)}
+    d.appendChild(acts);
     log.appendChild(d);
   });
   if(nearBottom)log.scrollTop=log.scrollHeight;else log.scrollTop=top;
@@ -1138,6 +1181,7 @@ byId('chatForm').addEventListener('submit',async e=>{
   await refreshChat(true);
 });
 byId('chatBack').addEventListener('click',()=>loadMessages());
+byId('chatBlock').addEventListener('click',()=>{if(!openChat)return;const c=openChat;blockMember(c.other_id,c.other_name,byId('chatStatus'),()=>loadMessages())});
 byId('chatEnd').addEventListener('click',async()=>{
   if(!openChat)return;
   if(!confirm('End this chat? You will not be able to message each other again.'))return;
@@ -1147,5 +1191,207 @@ byId('chatEnd').addEventListener('click',async()=>{
   await loadMessages();
 });
 
+
+// ---------- safety: report, block ----------
+const REPORT_REASONS=['Harassment or hate','Fake profile or scam','Inappropriate or sexual content','Appears to be under 18','Spam or advertising','Threats or safety concern','Other'];
+let reportCtx=null;
+(function(){
+  const s=byId('rbReason');s.add(new Option('Choose a reason',''));
+  REPORT_REASONS.forEach(r=>s.add(new Option(r,r)));
+})();
+function openReport(type,id,label){
+  reportCtx={type,id};
+  byId('rbWhat').textContent='You are reporting '+label+'. Our team reviews every report. The member is not told who reported them.';
+  byId('rbReason').value='';byId('rbDetails').value='';byId('rbStatus').textContent='';
+  byId('rbSend').disabled=false;byId('rbSend').hidden=false;byId('rbCancel').textContent='Cancel';
+  byId('reportBox').hidden=false;byId('rbReason').focus();
+}
+function closeReport(){byId('reportBox').hidden=true;reportCtx=null}
+byId('rbCancel').addEventListener('click',closeReport);
+byId('reportBox').addEventListener('click',e=>{if(e.target===byId('reportBox'))closeReport()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('reportBox').hidden)closeReport()});
+byId('rbSend').addEventListener('click',async()=>{
+  const st=byId('rbStatus');
+  if(!reportCtx)return;
+  const reason=byId('rbReason').value;
+  if(!reason){st.textContent='Please choose a reason.';return}
+  byId('rbSend').disabled=true;st.textContent='Sending…';
+  const r=await aveliSupabase.rpc('report_content',{p_type:reportCtx.type,p_target:reportCtx.id,p_reason:reason,p_details:byId('rbDetails').value.trim()||null});
+  if(r.error){st.textContent=r.error.message;byId('rbSend').disabled=false;return}
+  st.textContent='Thank you. Your report has been sent to the Aveli team.';
+  byId('rbSend').hidden=true;byId('rbCancel').textContent='Close';
+});
+async function blockMember(uid,name,statusEl,done){
+  if(!confirm('Block '+(name||'this member')+'? You will no longer see each other, and any chat with them will close.'))return;
+  const r=await aveliSupabase.rpc('block_member',{p_user:uid});
+  if(r.error){statusEl.textContent=r.error.message;return}
+  if(done)done();
+}
+async function loadBlocks(){
+  const list=byId('blockList'),st=byId('blockStatus');
+  if(!signedIn||!aveliSupabase)return;
+  const r=await aveliSupabase.rpc('my_blocks');
+  if(r.error){st.textContent='We could not load your blocked list: '+r.error.message;return}
+  const rows=r.data||[];
+  list.replaceChildren();
+  rows.forEach(b=>{
+    const row=document.createElement('div');row.className='crow';
+    row.appendChild(avatarEl(null,b.display_name,'mini'));
+    const info=document.createElement('div');info.className='cinfo';
+    const s=document.createElement('strong');s.textContent=b.display_name||'Member';info.appendChild(s);
+    row.appendChild(info);
+    const bs=document.createElement('div');bs.className='btns';
+    bs.appendChild(actBtn('Unblock','outline',async()=>{
+      const rr=await aveliSupabase.rpc('unblock_member',{p_user:b.user_id});
+      if(rr.error){st.textContent=rr.error.message;return}
+      st.textContent='Unblocked. An old chat does not reopen. You can send a new request.';loadBlocks();
+    }));
+    row.appendChild(bs);list.appendChild(row);
+  });
+  byId('blockEmpty').hidden=rows.length>0;
+}
+
+// ---------- admin ----------
+async function checkAdmin(){
+  if(!signedIn||!aveliSupabase){isAdmin=false}
+  else{
+    const r=await aveliSupabase.rpc('am_i_admin');
+    isAdmin=!r.error&&r.data===true;
+  }
+  document.querySelectorAll('[data-admin-only]').forEach(el=>el.hidden=!isAdmin);
+}
+function showAdTab(which){
+  const map={rep:['adTabRep','adRep'],selfie:['adTabSelfie','adSelfie'],mem:['adTabMem','adMem']};
+  Object.keys(map).forEach(k=>{
+    const on=k===which;
+    byId(map[k][0]).classList.toggle('active',on);byId(map[k][0]).setAttribute('aria-selected',String(on));
+    byId(map[k][1]).hidden=!on;
+  });
+  if(which==='rep')loadAdminReports();
+  if(which==='selfie')loadAdminSelfies();
+  if(which==='mem')loadAdminMembers();
+}
+byId('adTabRep').addEventListener('click',()=>showAdTab('rep'));
+byId('adTabSelfie').addEventListener('click',()=>showAdTab('selfie'));
+byId('adTabMem').addEventListener('click',()=>showAdTab('mem'));
+byId('adRepStatus').addEventListener('change',loadAdminReports);
+let memTimer=null;
+byId('adMemSearch').addEventListener('input',()=>{clearTimeout(memTimer);memTimer=setTimeout(loadAdminMembers,300)});
+async function loadAdmin(){
+  const denied=byId('adminDenied'),main=byId('adminMain');
+  if(!signedIn||!aveliSupabase)return;
+  await checkAdmin();
+  if(!isAdmin){denied.hidden=false;main.hidden=true;return}
+  denied.hidden=true;main.hidden=false;
+  await loadAdminCounts();
+  showAdTab('rep');
+}
+async function loadAdminCounts(){
+  const r=await aveliSupabase.rpc('admin_counts');
+  const box=byId('adminCounts');box.replaceChildren();
+  if(r.error){byId('adminStatus').textContent=r.error.message;return}
+  const c=(r.data&&r.data[0])||{};
+  [['Open reports',c.open_reports],['Selfies waiting',c.pending_selfies],['Members',c.members],['Suspended',c.suspended]].forEach(([k,v])=>{
+    const d=document.createElement('div');d.className='stat';
+    const n=document.createElement('strong');n.textContent=String(v==null?0:v);
+    const l=document.createElement('span');l.textContent=k;
+    d.appendChild(n);d.appendChild(l);box.appendChild(d);
+  });
+}
+async function loadAdminReports(){
+  const list=byId('adRepList'),st=byId('adminStatus');
+  const r=await aveliSupabase.rpc('admin_reports',{p_status:byId('adRepStatus').value});
+  if(r.error){st.textContent=r.error.message;return}
+  const rows=r.data||[];
+  const urls=await signedMap('profile-photos',rows.filter(x=>x.target_type==='photo').map(x=>x.snapshot));
+  list.replaceChildren();
+  if(!rows.length){const p=document.createElement('p');p.className='muted';p.textContent='No reports here.';list.appendChild(p)}
+  rows.forEach(x=>{
+    const card=document.createElement('div');card.className='rcard';
+    const h=document.createElement('p');
+    const b=document.createElement('strong');b.textContent=(x.reported_name||'Unknown member');h.appendChild(b);
+    h.appendChild(document.createTextNode(' reported by '+(x.reporter_name||'a member')+' · '+fmtTime(x.created_at)+' · '));
+    const stt=document.createElement('span');stt.className='chip';stt.textContent=x.status;h.appendChild(stt);
+    if(x.reported_status==='suspended'){const sp=document.createElement('span');sp.className='chip';sp.textContent='suspended';h.appendChild(document.createTextNode(' '));h.appendChild(sp)}
+    card.appendChild(h);
+    const why=document.createElement('p');why.textContent='Type: '+x.target_type+' · Reason: '+x.reason;card.appendChild(why);
+    if(x.details){const d=document.createElement('p');d.className='muted';d.textContent='Details: '+x.details;card.appendChild(d)}
+    if(x.target_type==='photo'){
+      if(urls[x.snapshot]){const im=document.createElement('img');im.src=urls[x.snapshot];im.alt='Reported photo';card.appendChild(im)}
+      else{const p=document.createElement('p');p.className='muted';p.textContent='(photo already removed)';card.appendChild(p)}
+    }else if(x.snapshot){
+      const q=document.createElement('blockquote');q.textContent=x.snapshot;card.appendChild(q);
+    }
+    if(x.admin_note){const n=document.createElement('p');n.className='small';n.textContent='Admin note: '+x.admin_note;card.appendChild(n)}
+    if(x.status==='open'){
+      const note=document.createElement('input');note.placeholder='Note (optional)';note.maxLength=300;note.setAttribute('aria-label','Admin note');card.appendChild(note);
+      const bs=document.createElement('div');bs.className='pcAct';
+      const resolve=async(status,action)=>{
+        const rr=await aveliSupabase.rpc('admin_resolve_report',{p_id:x.id,p_status:status,p_note:note.value.trim()||null,p_action:action});
+        if(rr.error){st.textContent=rr.error.message;return}
+        if(rr.data)await aveliSupabase.storage.from('profile-photos').remove([rr.data]);
+        st.textContent='Report updated.';
+        await loadAdminCounts();loadAdminReports();
+      };
+      bs.appendChild(actBtn('Dismiss','outline',()=>resolve('dismissed','none')));
+      bs.appendChild(actBtn('Mark reviewed','outline',()=>resolve('reviewed','none')));
+      if(x.target_type==='photo'||x.target_type==='comment')bs.appendChild(actBtn('Remove '+x.target_type,'',async()=>{if(confirm('Remove this '+x.target_type+'?'))await resolve('actioned','remove_content')}));
+      if(x.reported_status!=='suspended'&&x.reported_id)bs.appendChild(actBtn('Suspend member','',async()=>{if(confirm('Suspend '+(x.reported_name||'this member')+'? They will lose access and be hidden.'))await resolve('actioned','suspend')}));
+      card.appendChild(bs);
+    }
+    list.appendChild(card);
+  });
+}
+async function loadAdminSelfies(){
+  const list=byId('adSelfieList'),st=byId('adminStatus');
+  const r=await aveliSupabase.rpc('admin_selfie_queue');
+  if(r.error){st.textContent=r.error.message;return}
+  const rows=r.data||[];
+  list.replaceChildren();
+  if(!rows.length){const p=document.createElement('p');p.className='muted';p.textContent='No selfies are waiting for review.';list.appendChild(p)}
+  for(const x of rows){
+    const card=document.createElement('div');card.className='rcard';
+    const h=document.createElement('p');const b=document.createElement('strong');b.textContent=x.display_name||'Member';h.appendChild(b);
+    h.appendChild(document.createTextNode(' · age entered: '+(x.age==null?'not given':x.age)+' · sent '+fmtTime(x.submitted_at)));
+    card.appendChild(h);
+    const s=await aveliSupabase.storage.from('verification-selfies').createSignedUrl(x.selfie_path,600);
+    if(s.data&&s.data.signedUrl){const im=document.createElement('img');im.src=s.data.signedUrl;im.alt='Selfie of '+(x.display_name||'member');card.appendChild(im)}
+    else{const p=document.createElement('p');p.className='muted';p.textContent='Could not load the selfie.';card.appendChild(p)}
+    const bs=document.createElement('div');bs.className='pcAct';
+    const decide=async approve=>{
+      const rr=await aveliSupabase.rpc('admin_review_selfie',{p_user:x.user_id,p_approve:approve});
+      if(rr.error){st.textContent=rr.error.message;return}
+      if(rr.data)await aveliSupabase.storage.from('verification-selfies').remove([rr.data]);
+      st.textContent=approve?'Approved. The selfie was deleted.':'Rejected. The selfie was deleted.';
+      await loadAdminCounts();loadAdminSelfies();
+    };
+    bs.appendChild(actBtn('Approve','',()=>decide(true)));
+    bs.appendChild(actBtn('Reject','outline',()=>decide(false)));
+    card.appendChild(bs);list.appendChild(card);
+  }
+}
+async function loadAdminMembers(){
+  const list=byId('adMemList'),st=byId('adminStatus');
+  const r=await aveliSupabase.rpc('admin_members',{p_search:byId('adMemSearch').value.trim()||null});
+  if(r.error){st.textContent=r.error.message;return}
+  const rows=r.data||[];
+  list.replaceChildren();
+  if(!rows.length){const p=document.createElement('p');p.className='muted';p.textContent='No members found.';list.appendChild(p)}
+  rows.forEach(m=>{
+    const row=document.createElement('div');row.className='crow';
+    row.appendChild(avatarEl(null,m.display_name,'mini'));
+    row.appendChild(rowInfo({other_name:m.display_name},[m.verification_status,m.age!=null?m.age+' years':null,m.is_visible?'shown':'hidden'].filter(Boolean).join(' · ')));
+    const bs=document.createElement('div');bs.className='btns';
+    const susp=m.verification_status==='suspended';
+    bs.appendChild(actBtn(susp?'Unsuspend':'Suspend',susp?'outline':'',async()=>{
+      if(!susp&&!confirm('Suspend '+(m.display_name||'this member')+'?'))return;
+      const rr=await aveliSupabase.rpc('admin_suspend',{p_user:m.user_id,p_suspend:!susp});
+      if(rr.error){st.textContent=rr.error.message;return}
+      st.textContent=susp?'Member unsuspended.':'Member suspended.';
+      await loadAdminCounts();loadAdminMembers();
+    }));
+    row.appendChild(bs);list.appendChild(row);
+  });
+}
 </script>
 </body></html>
