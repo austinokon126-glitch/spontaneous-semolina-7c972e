@@ -59,13 +59,13 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 .adminCounts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.stat{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;text-align:center}.stat strong{display:block;font-size:1.5rem}.stat span{color:var(--muted);font-size:.82rem}
 @media(max-width:520px){.adminCounts{grid-template-columns:repeat(2,1fr)}}
 .rcard{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff;margin-bottom:12px;overflow-wrap:anywhere}.rcard img{max-width:100%;max-height:360px;border-radius:12px;display:block;margin:8px 0}.rcard blockquote{margin:8px 0;padding:8px 12px;border-left:4px solid var(--line);background:var(--lav)}.rcard input{width:100%;padding:10px 12px;border:1px solid #d8cfe1;border-radius:11px}
-</style>
+.postText{padding:4px 16px 8px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.02rem}#postBody{width:100%;padding:12px;border:1px solid #d8cfe1;border-radius:12px;font:inherit}.bubble{-webkit-touch-callout:none}</style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#home" data-page="home"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 rx=%2240%22 fill=%22%23211033%22/%3E%3Cpath d=%22M100 154C80 137 43 111 43 77c0-34 43-47 57-14 14-33 57-20 57 14 0 34-37 60-57 77Z%22 fill=%22none%22 stroke=%22%23d3adff%22 stroke-width=%2210%22 stroke-linecap=%22round%22/%3E%3Ctext x=%22100%22 y=%22183%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2213%22 letter-spacing=%223%22 fill=%22white%22%3EAVELI%3C/text%3E%3C/svg%3E" alt="Aveli logo"><span>AVELI</span></a>
 <nav class="navlinks" id="navlinks" aria-label="Main navigation">
-<a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login" data-guest-only>Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#welcome" data-page="welcome" data-auth-only hidden>My Aveli</a><a href="#profile" data-page="profile" data-auth-only hidden>My profile</a><a href="#photos" data-page="photos" data-auth-only hidden>Photos</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages</a><a href="#admin" data-page="admin" data-admin-only hidden>Admin</a><button class="btn outline" id="signOutBtn" data-signout type="button" data-auth-only hidden>Log out</button>
+<a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login" data-guest-only>Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#welcome" data-page="welcome" data-auth-only hidden>My Aveli</a><a href="#profile" data-page="profile" data-auth-only hidden>My profile</a><a href="#feed" data-page="feed" data-auth-only hidden>Feed</a><a href="#photos" data-page="photos" data-auth-only hidden>Photos</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages</a><a href="#admin" data-page="admin" data-admin-only hidden>Admin</a><button class="btn outline" id="signOutBtn" data-signout type="button" data-auth-only hidden>Log out</button>
 </nav><button class="hamb" id="hamb" aria-expanded="false" aria-controls="navlinks">Menu</button></div></header>
 <main>
 <div class="page active" id="home">
@@ -157,6 +157,15 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <p><button class="btn" type="submit">Save profile</button></p><div id="profileStatus" role="status" aria-live="polite"></div></form></div>
 </div></section></div>
 
+<div class="page" id="feed"><div class="pageTop"><div class="wrap"><div class="kicker">Feed</div><h2>What's happening on Aveli.</h2><p>Share what you did today. Like and comment on what other members post. Please be kind.</p></div></div><section class="section"><div class="wrap" style="max-width:760px">
+<div id="feedGate" class="panel" hidden><h3>The feed opens after approval</h3><p class="muted" id="feedGateText"></p><p><a class="btn" href="#profile" data-page="profile">Go to my profile</a></p></div>
+<div id="feedCompose" class="panel" hidden><div class="field"><label for="postBody">What did you do today?</label><textarea id="postBody" maxlength="500" rows="3" placeholder="Share something about your day…"></textarea></div>
+<p class="small muted" id="postCount">0 / 500</p>
+<div class="field"><label for="postPhoto">Add a picture (optional)</label><input id="postPhoto" type="file" accept="image/*"></div>
+<p class="small" id="postPhotoName"></p><p><button type="button" class="btn outline small" id="postPhotoClear" hidden>Remove picture</button></p>
+<p><button type="button" class="btn" id="postSend">Post</button></p><p id="postStatus" class="small" role="status" aria-live="polite"></p></div>
+<div id="feedList" class="photoFeed"></div><p id="feedStatus" class="small" role="status" aria-live="polite"></p>
+</div></section></div>
 <div class="page" id="photos"><div class="pageTop"><div class="wrap"><div class="kicker">Photos</div><h2>See what members share.</h2><p>Browse pictures from approved members. Like them and leave kind comments.</p></div></div><section class="section"><div class="wrap" style="max-width:760px">
 <div id="photoGate" class="panel" hidden><h3>Photos open after approval</h3><p class="muted" id="photoGateText"></p><p><a class="btn" href="#profile" data-page="profile">Go to my profile</a></p></div>
 <div id="photoFeed" class="photoFeed"></div><p id="photoStatus" class="small" role="status" aria-live="polite"></p>
@@ -197,7 +206,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <footer><div class="wrap foot"><strong>AVELI</strong><span>LOVE • FRIENDSHIP • CONNECTIONS</span><span><a href="#contact" data-page="contact">Contact</a> · <a href="#legal" data-page="legal">Policies</a> · <a href="#safety" data-page="safety">Safety</a></span><a href="#home" data-page="home">Back to top ↑</a></div></footer>
 <script>
 const pages=[...document.querySelectorAll('.page')];
-const authPages=['messages','welcome','profile','photos','member','admin'];
+const authPages=['messages','welcome','profile','photos','member','admin','feed'];
 let signedIn=false,appReady=false,currentUser=null,myProfile=null,myStatus='none',cameraStream=null,selfieBlob=null,discoverList=[],myHasDob=false,connMap={},connList=[],openChat=null,chatTimer=null,chatSig='',pendingOpenId=null,pendingTab=null,viewUserId=null,replyTo=null,isAdmin=false;
 function currentId(){const h=location.hash.slice(1);return h.split('&')[0].split('?')[0]}
 function showPage(id){
@@ -214,6 +223,7 @@ function showPage(id){
     if(id!=='messages')stopChatPoll();
     if(id==='messages')loadMessages();
     if(id==='photos')loadPhotos();
+    if(id==='feed')loadFeed();
     if(id==='admin')loadAdmin();
     if(id==='member')loadMember();
     if(id==='profile')loadMyProfile();
@@ -1148,6 +1158,10 @@ async function refreshChat(force,stay){
       q.appendChild(qn);q.appendChild(qt);d.appendChild(q);
     }
     d.appendChild(document.createTextNode(r.body));
+    (function(){let t=null;const cancel=()=>{if(t){clearTimeout(t);t=null}};
+      d.addEventListener('touchstart',()=>{cancel();t=setTimeout(()=>{t=null;setReply(r);if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}},550)},{passive:true});
+      ['touchend','touchmove','touchcancel'].forEach(ev=>d.addEventListener(ev,cancel,{passive:true}));
+      d.addEventListener('contextmenu',e=>e.preventDefault());})();
     const t=document.createElement('time');t.textContent=fmtTime(r.created_at);d.appendChild(t);
     const acts=document.createElement('div');acts.className='bacts';
     const lb=document.createElement('button');lb.type='button';lb.className='bbtn';
@@ -1335,7 +1349,7 @@ async function loadAdminReports(){
       };
       bs.appendChild(actBtn('Dismiss','outline',()=>resolve('dismissed','none')));
       bs.appendChild(actBtn('Mark reviewed','outline',()=>resolve('reviewed','none')));
-      if(x.target_type==='photo'||x.target_type==='comment')bs.appendChild(actBtn('Remove '+x.target_type,'',async()=>{if(confirm('Remove this '+x.target_type+'?'))await resolve('actioned','remove_content')}));
+      if(['photo','comment','post','postcomment'].includes(x.target_type))bs.appendChild(actBtn('Remove '+(x.target_type==='postcomment'?'comment':x.target_type),'',async()=>{if(confirm('Remove this '+(x.target_type==='postcomment'?'comment':x.target_type)+'?'))await resolve('actioned','remove_content')}));
       if(x.reported_status!=='suspended'&&x.reported_id)bs.appendChild(actBtn('Suspend member','',async()=>{if(confirm('Suspend '+(x.reported_name||'this member')+'? They will lose access and be hidden.'))await resolve('actioned','suspend')}));
       card.appendChild(bs);
     }
@@ -1393,5 +1407,147 @@ async function loadAdminMembers(){
     row.appendChild(bs);list.appendChild(row);
   });
 }
+
+// ---------- News feed ----------
+let postPhoto=null;
+function postCard(p){
+  const mine=p.author_id===currentUser.id;
+  const art=document.createElement('article');art.className='pcard';
+  const head=document.createElement('div');head.className='pcHead';
+  head.appendChild(avatarEl(p.avatarUrl,p.author_name,'mini'));
+  let who;
+  if(mine){who=document.createElement('strong');who.textContent='You'}
+  else{who=document.createElement('button');who.type='button';who.className='linkBtn';who.textContent=p.author_name||'Member';who.addEventListener('click',()=>openMember(p.author_id))}
+  head.appendChild(who);
+  const when=document.createElement('span');when.className='small muted';when.textContent=fmtTime(p.created_at);head.appendChild(when);
+  art.appendChild(head);
+  if(p.body){const t=document.createElement('p');t.className='postText';t.textContent=p.body;art.appendChild(t)}
+  if(p.url){const img=document.createElement('img');img.className='pimg';img.loading='lazy';img.alt='Picture in post by '+(p.author_name||'a member');img.src=p.url;art.appendChild(img)}
+  const act=document.createElement('div');act.className='pcAct';
+  const like=document.createElement('button');like.type='button';like.className='btn outline sm';like.style.color='var(--purple)';
+  const cbtn=document.createElement('button');cbtn.type='button';cbtn.className='btn outline sm';cbtn.style.color='var(--purple)';
+  const msg=document.createElement('p');msg.className='small pmsg';msg.setAttribute('role','status');
+  const setLike=()=>{like.textContent=(p.liked_by_me?'♥ ':'♡ ')+p.like_count;like.setAttribute('aria-pressed',String(!!p.liked_by_me));like.setAttribute('aria-label',(p.liked_by_me?'Unlike':'Like')+' this post. '+p.like_count+' likes')};
+  const setC=()=>{cbtn.textContent='Comments ('+p.comment_count+')'};
+  setLike();setC();act.appendChild(like);act.appendChild(cbtn);
+  if(mine){
+    const del=document.createElement('button');del.type='button';del.className='btn outline sm';del.style.color='#a02323';del.textContent='Delete';
+    del.addEventListener('click',async()=>{
+      if(!confirm('Delete this post? Its likes and comments will be deleted too.'))return;
+      del.disabled=true;
+      const r=await aveliSupabase.rpc('delete_post',{p_id:p.id});
+      if(r.error){msg.textContent=r.error.message;del.disabled=false;return}
+      if(r.data)await aveliSupabase.storage.from('profile-photos').remove([r.data]);
+      loadFeed();
+    });
+    act.appendChild(del);
+  }else{
+    const rp=document.createElement('button');rp.type='button';rp.className='btn outline sm';rp.style.color='#a02323';rp.textContent='Report';
+    rp.addEventListener('click',()=>openReport('post',p.id,'this post'));act.appendChild(rp);
+  }
+  art.appendChild(act);
+  const panel=document.createElement('div');panel.className='pcPanel';panel.hidden=true;
+  const list=document.createElement('div');list.className='cmts';
+  const form=document.createElement('form');form.className='cform';
+  const inp=document.createElement('input');inp.maxLength=300;inp.placeholder='Write a kind comment…';inp.setAttribute('aria-label','Your comment');
+  const post=document.createElement('button');post.type='submit';post.className='btn sm';post.textContent='Post';
+  form.appendChild(inp);form.appendChild(post);panel.appendChild(list);panel.appendChild(form);
+  art.appendChild(panel);art.appendChild(msg);
+  async function loadComments(){
+    const r=await aveliSupabase.rpc('post_comments_list',{p_post:p.id});
+    if(r.error){msg.textContent=r.error.message;return}
+    const rows=r.data||[];list.replaceChildren();
+    if(!rows.length){const e=document.createElement('p');e.className='small muted';e.textContent='No comments yet.';list.appendChild(e)}
+    rows.forEach(c=>{
+      const d=document.createElement('div');d.className='cmt';
+      const n=document.createElement('strong');n.textContent=(c.author_name||'Member')+' ';
+      const t=document.createElement('span');t.textContent=c.body;
+      const tm=document.createElement('time');tm.className='small muted';tm.textContent=' '+fmtTime(c.created_at);
+      d.appendChild(n);d.appendChild(t);d.appendChild(tm);
+      if(c.author_id!==currentUser.id){
+        const rc=document.createElement('button');rc.type='button';rc.className='linkBtn';rc.style.color='#a02323';rc.textContent=' Report';
+        rc.addEventListener('click',()=>openReport('postcomment',c.id,'this comment'));d.appendChild(rc);
+      }
+      if(c.can_delete){
+        const x=document.createElement('button');x.type='button';x.className='linkBtn';x.textContent=' Delete';
+        x.addEventListener('click',async()=>{
+          const rr=await aveliSupabase.rpc('delete_post_comment',{p_id:c.id});
+          if(rr.error){msg.textContent=rr.error.message;return}
+          p.comment_count=Math.max(0,p.comment_count-1);setC();loadComments();
+        });
+        d.appendChild(x);
+      }
+      list.appendChild(d);
+    });
+  }
+  like.addEventListener('click',async()=>{
+    like.disabled=true;msg.textContent='';
+    const r=await aveliSupabase.rpc('toggle_post_like',{p_post:p.id});
+    like.disabled=false;
+    if(r.error){msg.textContent=r.error.message;return}
+    const row=(r.data&&r.data[0])||{};p.liked_by_me=!!row.liked;p.like_count=row.like_count||0;setLike();
+  });
+  cbtn.addEventListener('click',()=>{panel.hidden=!panel.hidden;if(!panel.hidden)loadComments()});
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const body=inp.value.trim();
+    if(!body){msg.textContent='Please write a comment first.';return}
+    post.disabled=true;msg.textContent='';
+    const r=await aveliSupabase.rpc('add_post_comment',{p_post:p.id,p_body:body});
+    post.disabled=false;
+    if(r.error){msg.textContent=r.error.message;return}
+    inp.value='';p.comment_count+=1;setC();loadComments();
+  });
+  return art;
+}
+async function loadFeed(){
+  const st=byId('feedStatus'),gate=byId('feedGate'),list=byId('feedList');
+  if(!signedIn||!aveliSupabase||!currentUser)return;
+  st.textContent='Loading…';list.replaceChildren();
+  await refreshMyState();
+  if(myStatus!=='approved'||!myHasDob){
+    byId('feedGateText').textContent=myStatus==='suspended'?'Your account is suspended.':myStatus!=='approved'
+      ?'The feed opens once your selfie check is approved.'
+      :'The feed opens once your date of birth is saved in My profile.';
+    gate.hidden=false;byId('feedCompose').hidden=true;st.textContent='';return;
+  }
+  gate.hidden=true;byId('feedCompose').hidden=false;
+  const r=await aveliSupabase.rpc('post_feed',{p_author:null,p_limit:40});
+  if(r.error){st.textContent='We could not load the feed: '+r.error.message;return}
+  const rows=r.data||[];
+  const ph=await signedMap('profile-photos',rows.map(x=>x.photo_path));
+  const av=await signedMap('profile-photos',rows.map(x=>x.author_photo));
+  rows.forEach(x=>list.appendChild(postCard({...x,url:ph[x.photo_path]||null,avatarUrl:av[x.author_photo]||null})));
+  st.textContent=rows.length?'':'Nothing here yet. Be the first to share what you did today!';
+}
+function updatePostCount(){byId('postCount').textContent=byId('postBody').value.length+' / 500'}
+byId('postBody').addEventListener('input',updatePostCount);
+byId('postPhoto').addEventListener('change',()=>{
+  postPhoto=byId('postPhoto').files[0]||null;
+  byId('postPhotoName').textContent=postPhoto?('Picture added: '+postPhoto.name):'';
+  byId('postPhotoClear').hidden=!postPhoto;
+});
+byId('postPhotoClear').addEventListener('click',()=>{postPhoto=null;byId('postPhoto').value='';byId('postPhotoName').textContent='';byId('postPhotoClear').hidden=true});
+byId('postSend').addEventListener('click',async()=>{
+  const st=byId('postStatus'),btn=byId('postSend');
+  const body=byId('postBody').value.trim();
+  if(!body&&!postPhoto){st.textContent='Write something or add a picture first.';return}
+  btn.disabled=true;st.textContent='Posting…';
+  let path=null;
+  try{
+    if(postPhoto){
+      const blob=await resizeImage(postPhoto,1200);
+      path=currentUser.id+'/post-'+Date.now()+'.jpg';
+      const up=await aveliSupabase.storage.from('profile-photos').upload(path,blob,{contentType:'image/jpeg'});
+      if(up.error)throw up.error;
+    }
+    const r=await aveliSupabase.rpc('create_post',{p_body:body||null,p_photo_path:path});
+    if(r.error){if(path)await aveliSupabase.storage.from('profile-photos').remove([path]);throw r.error}
+    byId('postBody').value='';updatePostCount();postPhoto=null;byId('postPhoto').value='';byId('postPhotoName').textContent='';byId('postPhotoClear').hidden=true;
+    st.textContent='Posted!';
+    await loadFeed();
+  }catch(err){st.textContent=err.message||'We could not post that.'}
+  finally{btn.disabled=false}
+});
 </script>
 </body></html>
