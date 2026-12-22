@@ -67,7 +67,7 @@ html.rd body{letter-spacing:.04em;word-spacing:.14em;line-height:1.85;font-famil
 html.bt .btn,html.bt button,html.bt select,html.bt input:not([type=checkbox]),html.bt textarea{min-height:52px}html.bt input[type=checkbox]{width:26px;height:26px}
 html.rm *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .notice.tip{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin:0 0 10px}.promptCard{background:var(--lav);border-radius:12px;padding:8px 12px;margin:6px 0;font-size:.9rem}.promptCard strong{display:block;font-size:.8rem;color:var(--purple)}
-</style>
+.toast{position:fixed;left:12px;right:12px;top:80px;z-index:60;background:#211033;color:#fff;border-radius:14px;padding:12px 40px 12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:520px;margin:0 auto}.toast[hidden]{display:none}.toast .btn{margin-left:6px}.toastX{position:absolute;right:8px;top:6px;background:transparent;border:0;color:#fff;font-size:1.4rem;cursor:pointer}.picksRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.pick{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff;display:flex;flex-direction:column;gap:6px}</style>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -97,7 +97,7 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 <div id="discoverGuest" class="panel"><h3>Log in to meet members</h3><p class="muted">Profiles and photos are visible only to logged-in members.</p><p><a class="btn" href="#login" data-page="login">Log in</a> <a class="btn outline" style="color:var(--purple)" href="#signup" data-page="signup">Create an account</a></p></div>
 <div id="discoverMember" hidden>
 <div id="discoverGate" class="panel" hidden><h3>Take the selfie check first</h3><p class="muted">To keep Aveli safe, every member sends a live selfie before browsing. It is stored privately and never shown to other members.</p><p><a class="btn" href="#profile" data-page="profile">Take my selfie</a></p></div>
-<div id="discoverBrowse"><div class="panel" style="margin-bottom:18px"><div class="formgrid"><div class="field"><label for="dsGoal">Connection type</label><select id="dsGoal"><option value="all">All interests</option><option>Friendship</option><option>Romantic relationship</option><option>Both friendship and relationships</option><option>Community and conversation</option></select></div><div class="field"><label for="dsGender">Show</label><select id="dsGender"><option value="all">Everyone</option><option value="Female">Women</option><option value="Male">Men</option></select></div><div class="field"><label for="dsSearch">Search</label><input id="dsSearch" placeholder="name, country or interest"></div><div class="field"><label for="dsAgeMin">Age from</label><select id="dsAgeMin"></select></div><div class="field"><label for="dsAgeMax">Age to</label><select id="dsAgeMax"></select></div><div class="field"><label for="dsInterest">Interest</label><select id="dsInterest"></select></div><div class="field"><label for="dsSort">Sort by</label><select id="dsSort"><option value="new">Newest</option><option value="match">Best match</option></select></div></div><label class="small"><input type="checkbox" id="dsActive"> Only members active recently</label></div><div class="memberGrid" id="memberGrid"></div></div>
+<div id="discoverBrowse"><div class="panel" style="margin-bottom:18px"><div class="formgrid"><div class="field"><label for="dsGoal">Connection type</label><select id="dsGoal"><option value="all">All interests</option><option>Friendship</option><option>Romantic relationship</option><option>Both friendship and relationships</option><option>Community and conversation</option></select></div><div class="field"><label for="dsGender">Show</label><select id="dsGender"><option value="all">Everyone</option><option value="Female">Women</option><option value="Male">Men</option></select></div><div class="field"><label for="dsSearch">Search</label><input id="dsSearch" placeholder="name, country or interest"></div><div class="field"><label for="dsAgeMin">Age from</label><select id="dsAgeMin"></select></div><div class="field"><label for="dsAgeMax">Age to</label><select id="dsAgeMax"></select></div><div class="field"><label for="dsInterest">Interest</label><select id="dsInterest"></select></div><div class="field"><label for="dsSort">Sort by</label><select id="dsSort"><option value="new">Newest</option><option value="match">Best match</option></select></div></div><label class="small"><input type="checkbox" id="dsActive"> Only members active recently</label></div><div id="topPicks" class="panel" hidden style="margin-bottom:18px"></div><div class="memberGrid" id="memberGrid"></div></div>
 <p id="discoverStatus" class="small" role="status" aria-live="polite"></p>
 </div></div></section></div>
 
@@ -134,7 +134,7 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 </div>
 <div id="selfieStatus" class="small" role="status" aria-live="polite"></div>
 <p class="small">This confirms a live person is using the camera. It is not a government age check.</p></div>
-<div class="tabs" role="tablist"><button type="button" class="tab active" id="pfTabOv" role="tab" aria-selected="true">Overview</button><button type="button" class="tab" id="pfTabPh" role="tab" aria-selected="false">My photos</button><button type="button" class="tab" id="pfTabEd" role="tab" aria-selected="false">Edit profile</button><button type="button" class="tab" id="pfTabFv" role="tab" aria-selected="false">Saved</button><button type="button" class="tab" id="pfTabVs" role="tab" aria-selected="false">Visitors</button><button type="button" class="tab" id="pfTabSf" role="tab" aria-selected="false">Safety</button><button type="button" class="tab" id="pfTabAc" role="tab" aria-selected="false">Account</button></div>
+<div class="tabs" role="tablist"><button type="button" class="tab active" id="pfTabOv" role="tab" aria-selected="true">Overview</button><button type="button" class="tab" id="pfTabPh" role="tab" aria-selected="false">My photos</button><button type="button" class="tab" id="pfTabEd" role="tab" aria-selected="false">Edit profile</button><button type="button" class="tab" id="pfTabFv" role="tab" aria-selected="false">Saved</button><button type="button" class="tab" id="pfTabLk" role="tab" aria-selected="false">Likes</button><button type="button" class="tab" id="pfTabVs" role="tab" aria-selected="false">Visitors</button><button type="button" class="tab" id="pfTabSf" role="tab" aria-selected="false">Safety</button><button type="button" class="tab" id="pfTabAc" role="tab" aria-selected="false">Account</button></div>
 <div class="panel" id="pfOverview">
 <div class="ovTop"><div id="ovPic" class="ovPic"></div><div><h3 id="ovName"></h3><p class="muted" id="ovMeta"></p><p class="small" id="ovVis"></p></div></div>
 <dl class="ovList"><dt>Email</dt><dd id="ovEmail"></dd><dt>Looking for</dt><dd id="ovGoal"></dd><dt>Interests</dt><dd id="ovInt"></dd><dt>Interested in</dt><dd id="ovSeek"></dd><dt>About me</dt><dd id="ovBio"></dd><dt>Disabilities</dt><dd id="ovDis"></dd><dt>Selfie check</dt><dd id="ovVer"></dd></dl>
@@ -148,6 +148,7 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 <p id="gpStatus" class="small" role="status" aria-live="polite"></p>
 <div id="myPhotoGrid" class="photoFeed"></div>
 </div>
+<div class="panel" id="pfLikes" hidden><h3>Your matches</h3><p class="muted">When you both like each other, it is a match and you can chat.</p><div id="lkMatches" class="clist"></div><p id="lkMatchesEmpty" class="muted" hidden>No matches yet. Like profiles in Discover.</p><h3 style="margin-top:20px">Liked you</h3><div id="lkLikedMe" class="clist"></div><p id="lkLikedMeEmpty" class="muted" hidden>Nobody new yet.</p><p id="lkStatus" class="small" role="status" aria-live="polite"></p></div>
 <div class="panel" id="pfVisitors" hidden><h3>Who viewed your profile</h3><p class="muted">Members who looked at your profile recently. Only members who keep their activity status switched on appear here, and the same goes for you.</p><div id="visList" class="clist"></div><p id="visEmpty" class="muted" hidden>No visitors yet. Add a photo and interests to get noticed.</p><p id="visStatus" class="small" role="status" aria-live="polite"></p></div>
 <div class="panel" id="pfSaved" hidden><h3>Saved members</h3><p class="muted">Members you saved with the star. Only you can see this list.</p><div id="savedList" class="clist"></div><p id="savedEmpty" class="muted" hidden>You have not saved anyone yet. Open a member's profile and tap Save.</p><p id="savedStatus" class="small" role="status" aria-live="polite"></p></div>
 <div class="panel" id="pfAccount" hidden>
@@ -288,6 +289,7 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 </article>
 </div></section></div>
 </main>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <button type="button" id="a11yOpen" class="a11yBtn" aria-label="Accessibility settings" title="Accessibility settings">Aa</button>
 <div id="a11yBox" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="a11yTitle"><div class="overlayCard"><h3 id="a11yTitle">Accessibility</h3><p class="small muted">Make Aveli easier for you to read and use. Your choices are saved on this device.</p>
 <div class="field"><label for="a11ySize">Text size</label><select id="a11ySize"><option value="normal">Normal</option><option value="large">Large</option><option value="xl">Extra large</option></select></div>
@@ -739,6 +741,7 @@ async function loadDiscover(){
     if(!dr.error&&dr.data)dr.data.forEach(x=>{det[x.user_id]=x});
   }
   await loadMyBasis();
+  await loadLiked();
   const act={};
   if(rows.length){const ar=await aveliSupabase.rpc('member_activity',{p_ids:rows.map(x=>x.user_id)});if(!ar.error&&Array.isArray(ar.data))ar.data.forEach(x=>{act[x.user_id]=x.status})}
   discoverList=rows.map(r=>({...r,activity:act[r.user_id]||null,photoUrl:urls[r.photo_path]||null,age:det[r.user_id]?det[r.user_id].age:null,disabilities:det[r.user_id]?det[r.user_id].disabilities:null}));
@@ -760,6 +763,8 @@ function renderMembers(){
     if(!term)return true;
     return [m.display_name,m.bio,m.country,m.connection_goal,(m.interests||[]).join(' '),(m.disabilities||[]).join(' ')].some(v=>v&&v.toLowerCase().includes(term));
   });
+  discoverList.forEach(m=>{m.score=matchScore(m)});
+  renderTopPicks();
   list.forEach(m=>{m.score=matchScore(m)});
   if(byId('dsSort').value==='match')list.sort((x,y)=>y.score-x.score);
   list.forEach(m=>{
@@ -781,7 +786,7 @@ function renderMembers(){
     body.appendChild(chips);
     const vbox2=document.createElement('div');vbox2.className='cbox';
     const vb=document.createElement('button');vb.type='button';vb.className='btn outline';vb.style.color='var(--purple)';vb.textContent='View profile';
-    vb.addEventListener('click',()=>openMember(m.user_id));vbox2.appendChild(vb);body.appendChild(vbox2);
+    vb.addEventListener('click',()=>openMember(m.user_id));vbox2.appendChild(vb);vbox2.appendChild(document.createTextNode(' '));vbox2.appendChild(makeLikeButton(m.user_id,m.display_name,'btn outline'));body.appendChild(vbox2);
     if(myStatus==='approved'&&myHasDob)body.appendChild(connectBox(m));
     art.appendChild(body);grid.appendChild(art);
   });
@@ -981,7 +986,7 @@ byId('gpUpload').addEventListener('click',async()=>{
 
 // ----- profile tabs and overview -----
 function showPfTab(which){
-  const map={ov:['pfTabOv','pfOverview'],ph:['pfTabPh','pfPhotos'],ed:['pfTabEd','pfEdit'],sf:['pfTabSf','pfSafety'],fv:['pfTabFv','pfSaved'],vs:['pfTabVs','pfVisitors'],ac:['pfTabAc','pfAccount']};
+  const map={ov:['pfTabOv','pfOverview'],ph:['pfTabPh','pfPhotos'],ed:['pfTabEd','pfEdit'],sf:['pfTabSf','pfSafety'],fv:['pfTabFv','pfSaved'],vs:['pfTabVs','pfVisitors'],lk:['pfTabLk','pfLikes'],ac:['pfTabAc','pfAccount']};
   Object.keys(map).forEach(k=>{
     const on=k===which;
     byId(map[k][0]).classList.toggle('active',on);byId(map[k][0]).setAttribute('aria-selected',String(on));
@@ -991,6 +996,7 @@ function showPfTab(which){
   if(which==='sf')loadBlocks();
   if(which==='fv')loadSaved();
   if(which==='vs')loadVisitors();
+  if(which==='lk')loadLikes();
   if(which==='ac')loadActivitySetting();
 }
 byId('pfTabOv').addEventListener('click',()=>showPfTab('ov'));
@@ -999,6 +1005,7 @@ byId('pfTabEd').addEventListener('click',()=>showPfTab('ed'));
 byId('pfTabSf').addEventListener('click',()=>showPfTab('sf'));
 byId('pfTabFv').addEventListener('click',()=>showPfTab('fv'));
 byId('pfTabVs').addEventListener('click',()=>showPfTab('vs'));
+byId('pfTabLk').addEventListener('click',()=>showPfTab('lk'));
 byId('pfTabAc').addEventListener('click',()=>showPfTab('ac'));
 byId('ovEdit').addEventListener('click',()=>showPfTab('ed'));
 byId('ovPhotos').addEventListener('click',()=>showPfTab('ph'));
@@ -1083,6 +1090,8 @@ async function loadMember(){
     bb.addEventListener('click',()=>blockMember(uid,m.display_name,byId('mvStatus'),()=>{history.pushState({id:'discover'},'','#discover');showPage('discover')}));
     sbox.appendChild(rb);sbox.appendChild(document.createTextNode(' '));sbox.appendChild(bb);body.appendChild(sbox);
     addSaveButton(sbox,uid);
+    await loadLiked();
+    sbox.insertBefore(makeLikeButton(uid,m.display_name,'btn outline sm'),sbox.firstChild);
     showMemberActivity(body,uid);
   }
   const r=await aveliSupabase.rpc('photo_feed',{p_owner:uid,p_limit:60});
@@ -1997,5 +2006,88 @@ function promptLines(list){
   byId('chatTip').hidden=hidden;
   byId('chatTipClose').addEventListener('click',()=>{byId('chatTip').hidden=true;try{localStorage.setItem('aveliChatTip','1')}catch(e){}});
 })();
+
+// ---------- Stage 11: likes and matches, top picks ----------
+let likedSet=new Set();
+async function loadLiked(){
+  const r=await aveliSupabase.rpc('my_liked_ids');
+  likedSet=new Set((!r.error&&Array.isArray(r.data))?r.data:[]);
+}
+function showToast(msg,linkText,fn){
+  const t=byId('toast');t.replaceChildren();
+  t.appendChild(document.createTextNode(msg+' '));
+  if(linkText){const b=document.createElement('button');b.type='button';b.className='btn small';b.textContent=linkText;b.addEventListener('click',()=>{t.hidden=true;fn()});t.appendChild(b)}
+  const x=document.createElement('button');x.type='button';x.className='toastX';x.setAttribute('aria-label','Close');x.textContent='×';x.addEventListener('click',()=>{t.hidden=true});t.appendChild(x);
+  t.hidden=false;clearTimeout(showToast._t);showToast._t=setTimeout(()=>{t.hidden=true},9000);
+}
+async function openChatWithMember(uid){
+  await loadConnections();
+  const c=connMap[uid];
+  if(c&&c.status==='accepted'){pendingOpenId=c.id;history.pushState({id:'messages'},'','#messages');showPage('messages')}
+  else showToast('The chat is not available yet.');
+}
+async function toggleLike(uid,name,btn,after){
+  btn.disabled=true;
+  const r=await aveliSupabase.rpc('toggle_member_like',{p_member:uid});
+  btn.disabled=false;
+  if(r.error){showToast(r.error.message);return}
+  const row=(r.data&&r.data[0])||{};
+  if(row.liked)likedSet.add(uid);else likedSet.delete(uid);
+  if(row.matched)showToast("It's a match with "+(name||'this member')+'!','Say hello',()=>openChatWithMember(uid));
+  if(after)after(!!row.liked,!!row.matched);
+}
+function likeBtnText(on){return on?'♥ Liked':'♡ Like'}
+function makeLikeButton(uid,name,cls){
+  const b=document.createElement('button');b.type='button';b.className=cls||'btn outline sm';if(b.className.includes('outline'))b.style.color='var(--purple)';
+  const set=()=>{const on=likedSet.has(uid);b.textContent=likeBtnText(on);b.setAttribute('aria-pressed',String(on))};
+  set();
+  b.addEventListener('click',()=>toggleLike(uid,name,b,set));
+  return b;
+}
+function renderTopPicks(){
+  const box=byId('topPicks');box.replaceChildren();
+  const picks=[...discoverList].filter(m=>(m.score||0)>=40).sort((a,b)=>b.score-a.score).slice(0,3);
+  box.hidden=picks.length===0;
+  if(!picks.length)return;
+  const h=document.createElement('h3');h.textContent='Top picks for you';box.appendChild(h);
+  const row=document.createElement('div');row.className='picksRow';
+  picks.forEach(m=>{
+    const c=document.createElement('div');c.className='pick';
+    c.appendChild(avatarEl(m.photoUrl,m.display_name,'mini'));
+    const t=document.createElement('strong');t.textContent=m.display_name+(m.age?', '+m.age:'');c.appendChild(t);
+    const s=document.createElement('span');s.className='chip';s.textContent=m.score+'% match';c.appendChild(s);
+    const bs=document.createElement('div');bs.className='btns';
+    bs.appendChild(actBtn('View','outline',()=>openMember(m.user_id)));
+    bs.appendChild(makeLikeButton(m.user_id,m.display_name,'btn sm'));
+    c.appendChild(bs);row.appendChild(c);
+  });
+  box.appendChild(row);
+}
+// likes tab
+async function loadLikes(){
+  const st=byId('lkStatus');
+  if(!signedIn||!aveliSupabase)return;
+  await loadLiked();
+  const [m,w]=await Promise.all([aveliSupabase.rpc('my_matches'),aveliSupabase.rpc('who_liked_me')]);
+  if(m.error||w.error){st.textContent='We could not load your likes: '+((m.error||w.error).message);return}
+  const mrows=m.data||[],wrows=w.data||[];
+  const av=await signedMap('profile-photos',[...mrows,...wrows].map(x=>x.photo_path));
+  const fill=(listId,emptyId,rows,kind)=>{
+    const list=byId(listId);list.replaceChildren();byId(emptyId).hidden=rows.length>0;
+    rows.forEach(x=>{
+      const row=document.createElement('div');row.className='crow';
+      row.appendChild(avatarEl(av[x.photo_path]||null,x.display_name,'mini'));
+      row.appendChild(rowInfo({other_name:x.display_name},[x.age!=null?x.age+' years':null,x.country].filter(Boolean).join(' · ')));
+      const bs=document.createElement('div');bs.className='btns';
+      if(kind==='match')bs.appendChild(actBtn('Message','',()=>openChatWithMember(x.user_id)));
+      else bs.appendChild(makeLikeButton(x.user_id,x.display_name,'btn sm'));
+      bs.appendChild(actBtn('View profile','outline',()=>openMember(x.user_id)));
+      row.appendChild(bs);list.appendChild(row);
+    });
+  };
+  fill('lkMatches','lkMatchesEmpty',mrows,'match');
+  fill('lkLikedMe','lkLikedMeEmpty',wrows,'liked');
+  st.textContent='';
+}
 </script>
 </body></html>
