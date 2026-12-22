@@ -59,7 +59,15 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 .adminCounts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.stat{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;text-align:center}.stat strong{display:block;font-size:1.5rem}.stat span{color:var(--muted);font-size:.82rem}
 @media(max-width:520px){.adminCounts{grid-template-columns:repeat(2,1fr)}}
 .rcard{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff;margin-bottom:12px;overflow-wrap:anywhere}.rcard img{max-width:100%;max-height:360px;border-radius:12px;display:block;margin:8px 0}.rcard blockquote{margin:8px 0;padding:8px 12px;border-left:4px solid var(--line);background:var(--lav)}.rcard input{width:100%;padding:10px 12px;border:1px solid #d8cfe1;border-radius:11px}
-.postText{padding:4px 16px 8px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.02rem}#postBody{width:100%;padding:12px;border:1px solid #d8cfe1;border-radius:12px;font:inherit}.bubble{-webkit-touch-callout:none}.btns .btn{margin:2px 0}.emojiRow{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}.emo{border:1px solid var(--line);background:#fff;border-radius:10px;font-size:1.2rem;padding:4px 8px;cursor:pointer}.seen{font-size:.72rem;opacity:.85;text-align:right;margin:-3px 4px 4px;align-self:flex-end}.chatWho{flex:1;min-width:0}.legalDoc{margin:20px 0}.legalDoc h4{margin:16px 0 4px}.legalDoc li{margin:4px 0}</style>
+.postText{padding:4px 16px 8px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.02rem}#postBody{width:100%;padding:12px;border:1px solid #d8cfe1;border-radius:12px;font:inherit}.bubble{-webkit-touch-callout:none}.btns .btn{margin:2px 0}.emojiRow{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}.emo{border:1px solid var(--line);background:#fff;border-radius:10px;font-size:1.2rem;padding:4px 8px;cursor:pointer}.seen{font-size:.72rem;opacity:.85;text-align:right;margin:-3px 4px 4px;align-self:flex-end}.chatWho{flex:1;min-width:0}.legalDoc{margin:20px 0}.legalDoc h4{margin:16px 0 4px}.legalDoc li{margin:4px 0}.a11yBtn{position:fixed;left:12px;bottom:12px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid var(--purple);background:#fff;color:var(--purple);font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 4px 14px rgba(33,16,51,.25)}
+.a11yRow{display:block;margin:10px 0}
+html.tx-lg{font-size:118%}html.tx-xl{font-size:135%}
+html.hc{--ink:#000;--muted:#1a1a1a;--line:#444;--lav:#f2f2f2;--purple:#4a0e9e}html.hc body{background:#fff;color:#000}html.hc a{text-decoration:underline}html.hc .btn.outline,html.hc input,html.hc select,html.hc textarea{border:2px solid #000!important}html.hc .chip{border:1px solid #000}
+html.rd body{letter-spacing:.04em;word-spacing:.14em;line-height:1.85;font-family:Verdana,Arial,sans-serif}
+html.bt .btn,html.bt button,html.bt select,html.bt input:not([type=checkbox]),html.bt textarea{min-height:52px}html.bt input[type=checkbox]{width:26px;height:26px}
+html.rm *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.notice.tip{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin:0 0 10px}.promptCard{background:var(--lav);border-radius:12px;padding:8px 12px;margin:6px 0;font-size:.9rem}.promptCard strong{display:block;font-size:.8rem;color:var(--purple)}
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -105,6 +113,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <div class="chatHead"><button type="button" class="btn outline" id="chatBack" style="color:var(--purple)">&larr; Back</button><span class="chatWho"><strong id="chatName"></strong><small id="chatActive" class="small" style="display:block;color:#1f7a3d"></small></span><span class="chatBtns"><button type="button" class="btn outline small" id="chatEnd" style="color:#a02323">End chat</button><button type="button" class="btn outline small" id="chatBlock" style="color:#a02323">Block</button></span></div>
 <div id="chatLog" class="chatLog" aria-live="polite"></div>
 <div id="replyBar" class="replyBar" hidden><span id="replyText"></span><button type="button" class="btn outline sm" id="replyCancel" style="color:var(--purple)">Cancel</button></div>
+<div id="chatTip" class="notice tip" hidden><span><strong>Stay safe:</strong> never send money or share passwords. Meet in a public place and tell a friend where you are going.</span><button type="button" class="btn outline small" id="chatTipClose" style="color:var(--purple)">Got it</button></div>
 <div id="emojiRow" class="emojiRow" aria-label="Emoji"></div>
 <form id="chatForm" class="chatForm"><textarea id="chatInput" maxlength="1000" rows="2" aria-label="Your message" placeholder="Write a kind message…"></textarea><button class="btn" id="chatSend" type="submit">Send</button></form>
 <p id="chatStatus" class="small" role="status" aria-live="polite"></p>
@@ -160,6 +169,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <div class="field" id="pfDobBox"><label for="pfDay">Date of birth</label><div class="dob"><select id="pfDay" aria-label="Day"></select><select id="pfMonth" aria-label="Month"></select><select id="pfYear" aria-label="Year"></select></div><p class="small">Required. You can only set this once, so choose carefully. Other members see only your age, never your birth date.</p></div>
 <p class="small" id="pfDobSaved" hidden>Your date of birth is saved. Other members see only your age.</p>
 <div class="field"><label for="pfBio">About you (up to 300 characters)</label><textarea id="pfBio" maxlength="300"></textarea></div>
+<fieldset class="field disBox"><legend>Conversation starters (optional, up to 3)</legend><p class="small">Short answers that give people something to talk to you about.</p><div id="pfPromptList"></div></fieldset>
 <fieldset class="field disBox"><legend>Your interests (up to 10)</legend><p class="small">They help us show you people you may click with.</p><div id="pfIntList" class="checks"></div><p id="pfIntMsg" class="small" role="status" aria-live="polite"></p></fieldset>
 <fieldset class="field disBox"><legend>Do you have a disability? (optional)</legend><p class="small">Tick any that apply. This is personal health information. We keep it private unless you tick the box below to show it on your profile. You can change it at any time.</p><div id="pfDisList" class="checks"></div><label class="small"><input type="checkbox" id="pfShowDis"> Show my choices on my profile to other logged-in members</label></fieldset>
 <div class="field"><label for="pfPhoto">Profile photo</label><div class="mediaBox"><img id="pfPhotoPreview" alt="Your profile photo" hidden><input id="pfPhoto" type="file" accept="image/*"><p><button class="btn outline" id="pfPhotoRemove" type="button" style="color:var(--purple)" hidden>Remove photo</button></p></div><p class="small">We shrink large photos automatically.</p></div>
@@ -278,6 +288,14 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 </article>
 </div></section></div>
 </main>
+<button type="button" id="a11yOpen" class="a11yBtn" aria-label="Accessibility settings" title="Accessibility settings">Aa</button>
+<div id="a11yBox" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="a11yTitle"><div class="overlayCard"><h3 id="a11yTitle">Accessibility</h3><p class="small muted">Make Aveli easier for you to read and use. Your choices are saved on this device.</p>
+<div class="field"><label for="a11ySize">Text size</label><select id="a11ySize"><option value="normal">Normal</option><option value="large">Large</option><option value="xl">Extra large</option></select></div>
+<label class="small a11yRow"><input type="checkbox" id="a11yHc"> High contrast</label>
+<label class="small a11yRow"><input type="checkbox" id="a11yRd"> Easier reading (wider spacing, simple font)</label>
+<label class="small a11yRow"><input type="checkbox" id="a11yBt"> Bigger buttons and fields</label>
+<label class="small a11yRow"><input type="checkbox" id="a11yRm"> Reduce movement</label>
+<p><button type="button" class="btn" id="a11yClose">Done</button> <button type="button" class="btn outline" id="a11yReset" style="color:var(--purple)">Reset</button></p></div></div>
 <div id="reportBox" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="rbTitle"><div class="overlayCard"><h3 id="rbTitle">Report</h3><p class="small" id="rbWhat"></p><div class="field"><label for="rbReason">Reason</label><select id="rbReason"></select></div><div class="field"><label for="rbDetails">Details (optional)</label><textarea id="rbDetails" maxlength="500" placeholder="Tell us what happened"></textarea></div><p><button type="button" class="btn" id="rbSend">Send report</button> <button type="button" class="btn outline" id="rbCancel" style="color:var(--purple)">Cancel</button></p><p id="rbStatus" class="small" role="status" aria-live="polite"></p></div></div>
 <footer><div class="wrap foot"><strong>AVELI</strong><span>LOVE • FRIENDSHIP • CONNECTIONS</span><span><a href="#contact" data-page="contact">Contact</a> · <a href="#legal" data-page="legal">Policies</a> · <a href="#safety" data-page="safety">Safety</a></span><a href="#home" data-page="home">Back to top ↑</a></div></footer>
 <script>
@@ -574,7 +592,7 @@ async function loadMyProfile(){
   if(!signedIn||!aveliSupabase||!currentUser)return;
   st.textContent='Loading your profile…';
   const {data,error}=await aveliSupabase.from('profiles')
-    .select('display_name,bio,connection_goal,country,photo_path,is_visible,verification_status,gender,has_birthdate,seeking_gender,seeking_age_min,seeking_age_max,interests')
+    .select('display_name,bio,connection_goal,country,photo_path,is_visible,verification_status,gender,has_birthdate,seeking_gender,seeking_age_min,seeking_age_max,interests,prompts')
     .eq('user_id',currentUser.id).maybeSingle();
   if(error){st.textContent='We could not load your profile: '+error.message;return}
   myProfile=data||{};
@@ -590,6 +608,7 @@ async function loadMyProfile(){
   myHasDob=!!myProfile.has_birthdate;
   byId('pfGender').value=myProfile.gender||'';
   byId('pfSeek').value=myProfile.seeking_gender||'';
+  fillPrompts(myProfile.prompts);
   byId('pfIntList').querySelectorAll('input').forEach(i=>{i.checked=(myProfile.interests||[]).includes(i.value)});
   byId('pfAgeMin').value=myProfile.seeking_age_min?String(myProfile.seeking_age_min):'';
   byId('pfAgeMax').value=myProfile.seeking_age_max?String(myProfile.seeking_age_max):'';
@@ -659,6 +678,7 @@ byId('profileForm').addEventListener('submit',async e=>{
       seeking_age_min:seekMin,
       seeking_age_max:seekMax,
       interests:chosenInterests(),
+      prompts:chosenPrompts(),
       disabilities:chosenDisabilities().length?chosenDisabilities():null,
       show_disabilities:chosenDisabilities().length>0&&byId('pfShowDis').checked,
       is_visible:byId('pfVisible').checked,
@@ -702,7 +722,7 @@ async function loadDiscover(){
   }
   gate.hidden=true;byId('discoverBrowse').hidden=false;
   const {data,error}=await aveliSupabase.from('profiles')
-    .select('user_id,display_name,bio,connection_goal,country,photo_path,gender,interests,seeking_gender,seeking_age_min,seeking_age_max')
+    .select('user_id,display_name,bio,connection_goal,country,photo_path,gender,interests,prompts,seeking_gender,seeking_age_min,seeking_age_max')
     .eq('is_visible',true).neq('user_id',currentUser.id).not('display_name','is',null)
     .order('updated_at',{ascending:false}).limit(60);
   if(error){st.textContent='We could not load members: '+error.message;return}
@@ -754,6 +774,8 @@ function renderMembers(){
     const body=document.createElement('div');body.className='memberBody';
     const h=document.createElement('h3');h.textContent=m.display_name+(m.age?', '+m.age:'');body.appendChild(h);
     if(m.bio){const p=document.createElement('p');p.textContent=m.bio;body.appendChild(p)}
+    const pl=promptLines(m.prompts)[0];
+    if(pl){const pc=document.createElement('div');pc.className='promptCard';const ps=document.createElement('strong');ps.textContent=pl.q;pc.appendChild(ps);pc.appendChild(document.createTextNode(pl.a));body.appendChild(pc)}
     const chips=document.createElement('div');chips.className='chips';
     [m.score?m.score+'% match':null,m.activity==='online'?'Active now':null,m.gender,m.connection_goal,m.country,...(m.interests||[]).slice(0,4),...(m.disabilities||[])].filter(Boolean).forEach(t=>{const c=document.createElement('span');c.className='chip';c.textContent=t;chips.appendChild(c)});
     body.appendChild(chips);
@@ -1024,7 +1046,7 @@ async function loadMember(){
   }
   await loadConnections();
   const pr=await aveliSupabase.from('profiles')
-    .select('user_id,display_name,bio,connection_goal,country,photo_path,gender,seeking_gender,seeking_age_min,seeking_age_max,interests')
+    .select('user_id,display_name,bio,connection_goal,country,photo_path,gender,seeking_gender,seeking_age_min,seeking_age_max,interests,prompts')
     .eq('user_id',uid).maybeSingle();
   if(pr.error||!pr.data){st.textContent='This member is not available.';return}
   const m=pr.data;
@@ -1045,6 +1067,7 @@ async function loadMember(){
   add('Interested in',seekText(m));
   if((m.interests||[]).length)add('Interests',m.interests.join(', '));
   body.appendChild(dl);
+  promptLines(m.prompts).forEach(pl=>{const pc=document.createElement('div');pc.className='promptCard';const ps=document.createElement('strong');ps.textContent=pl.q;pc.appendChild(ps);pc.appendChild(document.createTextNode(pl.a));body.appendChild(pc)});
   if(uid!==currentUser.id){
     await loadMyBasis();
     const sc=matchScore({...m,age:det.age});
@@ -1909,5 +1932,70 @@ async function loadAdminSupport(){
     card.appendChild(bs);list.appendChild(card);
   });
 }
+
+// ---------- Stage 10: accessibility, conversation starters, chat tip ----------
+const A11Y_KEY='aveliA11y';
+const A11Y_DEFAULT={size:'normal',hc:false,rm:false,rd:false,bt:false};
+let a11y={...A11Y_DEFAULT};
+function a11yLoad(){try{const s=localStorage.getItem(A11Y_KEY);if(s)a11y={...A11Y_DEFAULT,...JSON.parse(s)}}catch(e){}}
+function a11ySave(){try{localStorage.setItem(A11Y_KEY,JSON.stringify(a11y))}catch(e){}}
+function a11yApply(){
+  const c=document.documentElement.classList;
+  c.toggle('tx-lg',a11y.size==='large');c.toggle('tx-xl',a11y.size==='xl');
+  c.toggle('hc',!!a11y.hc);c.toggle('rm',!!a11y.rm);c.toggle('rd',!!a11y.rd);c.toggle('bt',!!a11y.bt);
+}
+function a11yFillForm(){
+  byId('a11ySize').value=a11y.size;
+  byId('a11yHc').checked=!!a11y.hc;byId('a11yRm').checked=!!a11y.rm;byId('a11yRd').checked=!!a11y.rd;byId('a11yBt').checked=!!a11y.bt;
+}
+a11yLoad();a11yApply();a11yFillForm();
+byId('a11yOpen').addEventListener('click',()=>{a11yFillForm();byId('a11yBox').hidden=false;byId('a11yClose').focus()});
+function a11yHide(){byId('a11yBox').hidden=true;byId('a11yOpen').focus()}
+byId('a11yClose').addEventListener('click',a11yHide);
+byId('a11yBox').addEventListener('click',e=>{if(e.target===byId('a11yBox'))a11yHide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('a11yBox').hidden)a11yHide()});
+function a11yChange(){
+  a11y={size:byId('a11ySize').value,hc:byId('a11yHc').checked,rm:byId('a11yRm').checked,rd:byId('a11yRd').checked,bt:byId('a11yBt').checked};
+  a11yApply();a11ySave();
+}
+['a11ySize','a11yHc','a11yRm','a11yRd','a11yBt'].forEach(id=>byId(id).addEventListener('change',a11yChange));
+byId('a11yReset').addEventListener('click',()=>{a11y={...A11Y_DEFAULT};a11yApply();a11ySave();a11yFillForm()});
+
+// conversation starters
+const PROMPT_QS=['The best part of my week is','I feel most myself when','A perfect day for me is','Ask me about','I am looking for someone who','Something that makes me laugh is','My favourite food is','A place I would love to visit is'];
+(function(){
+  const box=byId('pfPromptList');
+  for(let n=1;n<=3;n++){
+    const row=document.createElement('div');row.className='field';
+    const lab=document.createElement('label');lab.setAttribute('for','pfQ'+n);lab.textContent='Starter '+n;
+    const sel=document.createElement('select');sel.id='pfQ'+n;sel.add(new Option('None',''));PROMPT_QS.forEach(q=>sel.add(new Option(q,q)));
+    const inp=document.createElement('input');inp.id='pfA'+n;inp.maxLength=150;inp.placeholder='Your answer (up to 150 characters)';inp.setAttribute('aria-label','Answer for starter '+n);
+    row.appendChild(lab);row.appendChild(sel);row.appendChild(inp);box.appendChild(row);
+  }
+})();
+function chosenPrompts(){
+  const out=[];
+  for(let n=1;n<=3;n++){
+    const q=byId('pfQ'+n).value,a=byId('pfA'+n).value.trim().slice(0,150);
+    if(q&&a)out.push({q,a});
+  }
+  return out;
+}
+function fillPrompts(list){
+  for(let n=1;n<=3;n++){
+    const p=(list||[])[n-1]||{};
+    byId('pfQ'+n).value=p.q||'';byId('pfA'+n).value=p.a||'';
+  }
+}
+function promptLines(list){
+  return (list||[]).filter(p=>p&&p.q&&p.a);
+}
+
+// chat safety tip
+(function(){
+  let hidden=false;try{hidden=localStorage.getItem('aveliChatTip')==='1'}catch(e){}
+  byId('chatTip').hidden=hidden;
+  byId('chatTipClose').addEventListener('click',()=>{byId('chatTip').hidden=true;try{localStorage.setItem('aveliChatTip','1')}catch(e){}});
+})();
 </script>
 </body></html>
