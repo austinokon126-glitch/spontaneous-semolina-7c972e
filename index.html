@@ -62,6 +62,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 .postText{padding:4px 16px 8px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.02rem}#postBody{width:100%;padding:12px;border:1px solid #d8cfe1;border-radius:12px;font:inherit}.bubble{-webkit-touch-callout:none}.btns .btn{margin:2px 0}.emojiRow{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}.emo{border:1px solid var(--line);background:#fff;border-radius:10px;font-size:1.2rem;padding:4px 8px;cursor:pointer}.seen{font-size:.72rem;opacity:.85;text-align:right;margin:-3px 4px 4px;align-self:flex-end}.chatWho{flex:1;min-width:0}.legalDoc{margin:20px 0}.legalDoc h4{margin:16px 0 4px}.legalDoc li{margin:4px 0}.a11yBtn{position:fixed;left:12px;bottom:12px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid var(--purple);background:#fff;color:var(--purple);font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 4px 14px rgba(33,16,51,.25)}
 .a11yRow{display:block;margin:10px 0}
 html.tx-lg{font-size:118%}html.tx-xl{font-size:135%}
+/*s13*/.vbadge{display:inline-block;background:#e3f6ea;color:#14663a;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:800;margin:0 6px 6px 0}.vbadge.new{background:#f1e8ff;color:#5b1fa8}.vbadge.warn{background:#fde8e8;color:#a02323}
 html.hc{--ink:#000;--muted:#1a1a1a;--line:#444;--lav:#f2f2f2;--purple:#4a0e9e}html.hc body{background:#fff;color:#000}html.hc a{text-decoration:underline}html.hc .btn.outline,html.hc input,html.hc select,html.hc textarea{border:2px solid #000!important}html.hc .chip{border:1px solid #000}
 html.rd body{letter-spacing:.04em;word-spacing:.14em;line-height:1.85;font-family:Verdana,Arial,sans-serif}
 html.bt .btn,html.bt button,html.bt select,html.bt input:not([type=checkbox]),html.bt textarea{min-height:52px}html.bt input[type=checkbox]{width:26px;height:26px}
@@ -749,11 +750,13 @@ async function loadDiscover(){
     const dr=await aveliSupabase.rpc('member_details',{p_ids:rows.map(x=>x.user_id)});
     if(!dr.error&&dr.data)dr.data.forEach(x=>{det[x.user_id]=x});
   }
+  const trust={};
+  if(rows.length){const tr=await aveliSupabase.rpc('member_trust',{p_ids:rows.map(x=>x.user_id)});if(!tr.error&&Array.isArray(tr.data))tr.data.forEach(x=>{trust[x.user_id]=x.joined_days})}
   await loadMyBasis();
   await loadLiked();
   const act={};
   if(rows.length){const ar=await aveliSupabase.rpc('member_activity',{p_ids:rows.map(x=>x.user_id)});if(!ar.error&&Array.isArray(ar.data))ar.data.forEach(x=>{act[x.user_id]=x.status})}
-  discoverList=rows.map(r=>({...r,activity:act[r.user_id]||null,photoUrl:urls[r.photo_path]||null,age:det[r.user_id]?det[r.user_id].age:null,disabilities:det[r.user_id]?det[r.user_id].disabilities:null}));
+  discoverList=rows.map(r=>({...r,joined_days:trust[r.user_id],activity:act[r.user_id]||null,photoUrl:urls[r.photo_path]||null,age:det[r.user_id]?det[r.user_id].age:null,disabilities:det[r.user_id]?det[r.user_id].disabilities:null}));
   await loadConnections();
   renderMembers();
 }
@@ -787,6 +790,7 @@ function renderMembers(){
     }
     const body=document.createElement('div');body.className='memberBody';
     const h=document.createElement('h3');h.textContent=m.display_name+(m.age?', '+m.age:'');body.appendChild(h);
+    body.appendChild(trustBadges(m.joined_days));
     if(m.bio){const p=document.createElement('p');p.textContent=m.bio;body.appendChild(p)}
     const pl=promptLines(m.prompts)[0];
     if(pl){const pc=document.createElement('div');pc.className='promptCard';const ps=document.createElement('strong');ps.textContent=pl.q;pc.appendChild(ps);pc.appendChild(document.createTextNode(pl.a));body.appendChild(pc)}
@@ -1076,7 +1080,8 @@ async function loadMember(){
   const h=document.createElement('h3');h.textContent=m.display_name+(det.age?', '+det.age:'');
   const chips=document.createElement('div');chips.className='chips';
   [m.gender,m.connection_goal,m.country,...(det.disabilities||[])].filter(Boolean).forEach(t=>{const c=document.createElement('span');c.className='chip';c.textContent=t;chips.appendChild(c)});
-  meta.appendChild(h);meta.appendChild(chips);top.appendChild(pic);top.appendChild(meta);body.appendChild(top);
+  let jd=null;try{const tr=await aveliSupabase.rpc('member_trust',{p_ids:[uid]});if(!tr.error&&tr.data&&tr.data[0])jd=tr.data[0].joined_days}catch(e){}
+  meta.appendChild(h);meta.appendChild(trustBadges(jd));meta.appendChild(chips);top.appendChild(pic);top.appendChild(meta);body.appendChild(top);
   const dl=document.createElement('dl');dl.className='ovList';
   const add=(k,v)=>{const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;dl.appendChild(dt);dl.appendChild(dd)};
   add('About',m.bio||'Nothing written yet.');
@@ -1557,7 +1562,7 @@ async function loadAdminMembers(){
   rows.forEach(m=>{
     const row=document.createElement('div');row.className='crow';
     row.appendChild(avatarEl(null,m.display_name,'mini'));
-    row.appendChild(rowInfo({other_name:m.display_name},[m.verification_status,m.age!=null?m.age+' years':null,m.is_visible?'shown':'hidden'].filter(Boolean).join(' · ')));
+    row.appendChild(rowInfo({other_name:m.display_name},[m.verification_status,m.age!=null?m.age+' years':null,m.is_visible?'shown':'hidden',m.fake_reports>0?'⚠ '+m.fake_reports+' fake-profile report'+(m.fake_reports>1?'s':''):null].filter(Boolean).join(' · ')));
     const bs=document.createElement('div');bs.className='btns';
     const susp=m.verification_status==='suspended';
     bs.appendChild(actBtn(susp?'Unsuspend':'Suspend',susp?'outline':'',async()=>{
@@ -2210,5 +2215,12 @@ async function loadGroupPosts(){
   });
   byId('grpBack').addEventListener('click',()=>loadGroups());
 })();
+
+function trustBadges(days){
+  const d=document.createElement('div');
+  const v=document.createElement('span');v.className='vbadge';v.textContent='✓ Verified';v.title='This member passed Aveli\'s selfie check';d.appendChild(v);
+  if(typeof days==='number'&&days<=14){const n=document.createElement('span');n.className='vbadge new';n.textContent='New member';d.appendChild(n)}
+  return d;
+}
 </script>
 </body></html>
