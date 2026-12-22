@@ -89,7 +89,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <div id="discoverGuest" class="panel"><h3>Log in to meet members</h3><p class="muted">Profiles and photos are visible only to logged-in members.</p><p><a class="btn" href="#login" data-page="login">Log in</a> <a class="btn outline" style="color:var(--purple)" href="#signup" data-page="signup">Create an account</a></p></div>
 <div id="discoverMember" hidden>
 <div id="discoverGate" class="panel" hidden><h3>Take the selfie check first</h3><p class="muted">To keep Aveli safe, every member sends a live selfie before browsing. It is stored privately and never shown to other members.</p><p><a class="btn" href="#profile" data-page="profile">Take my selfie</a></p></div>
-<div id="discoverBrowse"><div class="panel" style="margin-bottom:18px"><div class="formgrid"><div class="field"><label for="dsGoal">Connection type</label><select id="dsGoal"><option value="all">All interests</option><option>Friendship</option><option>Romantic relationship</option><option>Both friendship and relationships</option><option>Community and conversation</option></select></div><div class="field"><label for="dsGender">Show</label><select id="dsGender"><option value="all">Everyone</option><option value="Female">Women</option><option value="Male">Men</option></select></div><div class="field"><label for="dsSearch">Search</label><input id="dsSearch" placeholder="name, country or interest"></div></div></div><div class="memberGrid" id="memberGrid"></div></div>
+<div id="discoverBrowse"><div class="panel" style="margin-bottom:18px"><div class="formgrid"><div class="field"><label for="dsGoal">Connection type</label><select id="dsGoal"><option value="all">All interests</option><option>Friendship</option><option>Romantic relationship</option><option>Both friendship and relationships</option><option>Community and conversation</option></select></div><div class="field"><label for="dsGender">Show</label><select id="dsGender"><option value="all">Everyone</option><option value="Female">Women</option><option value="Male">Men</option></select></div><div class="field"><label for="dsSearch">Search</label><input id="dsSearch" placeholder="name, country or interest"></div><div class="field"><label for="dsAgeMin">Age from</label><select id="dsAgeMin"></select></div><div class="field"><label for="dsAgeMax">Age to</label><select id="dsAgeMax"></select></div><div class="field"><label for="dsInterest">Interest</label><select id="dsInterest"></select></div><div class="field"><label for="dsSort">Sort by</label><select id="dsSort"><option value="new">Newest</option><option value="match">Best match</option></select></div></div><label class="small"><input type="checkbox" id="dsActive"> Only members active recently</label></div><div class="memberGrid" id="memberGrid"></div></div>
 <p id="discoverStatus" class="small" role="status" aria-live="polite"></p>
 </div></div></section></div>
 
@@ -125,10 +125,10 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 </div>
 <div id="selfieStatus" class="small" role="status" aria-live="polite"></div>
 <p class="small">This confirms a live person is using the camera. It is not a government age check.</p></div>
-<div class="tabs" role="tablist"><button type="button" class="tab active" id="pfTabOv" role="tab" aria-selected="true">Overview</button><button type="button" class="tab" id="pfTabPh" role="tab" aria-selected="false">My photos</button><button type="button" class="tab" id="pfTabEd" role="tab" aria-selected="false">Edit profile</button><button type="button" class="tab" id="pfTabFv" role="tab" aria-selected="false">Saved</button><button type="button" class="tab" id="pfTabSf" role="tab" aria-selected="false">Safety</button><button type="button" class="tab" id="pfTabAc" role="tab" aria-selected="false">Account</button></div>
+<div class="tabs" role="tablist"><button type="button" class="tab active" id="pfTabOv" role="tab" aria-selected="true">Overview</button><button type="button" class="tab" id="pfTabPh" role="tab" aria-selected="false">My photos</button><button type="button" class="tab" id="pfTabEd" role="tab" aria-selected="false">Edit profile</button><button type="button" class="tab" id="pfTabFv" role="tab" aria-selected="false">Saved</button><button type="button" class="tab" id="pfTabVs" role="tab" aria-selected="false">Visitors</button><button type="button" class="tab" id="pfTabSf" role="tab" aria-selected="false">Safety</button><button type="button" class="tab" id="pfTabAc" role="tab" aria-selected="false">Account</button></div>
 <div class="panel" id="pfOverview">
 <div class="ovTop"><div id="ovPic" class="ovPic"></div><div><h3 id="ovName"></h3><p class="muted" id="ovMeta"></p><p class="small" id="ovVis"></p></div></div>
-<dl class="ovList"><dt>Email</dt><dd id="ovEmail"></dd><dt>Looking for</dt><dd id="ovGoal"></dd><dt>Interested in</dt><dd id="ovSeek"></dd><dt>About me</dt><dd id="ovBio"></dd><dt>Disabilities</dt><dd id="ovDis"></dd><dt>Selfie check</dt><dd id="ovVer"></dd></dl>
+<dl class="ovList"><dt>Email</dt><dd id="ovEmail"></dd><dt>Looking for</dt><dd id="ovGoal"></dd><dt>Interests</dt><dd id="ovInt"></dd><dt>Interested in</dt><dd id="ovSeek"></dd><dt>About me</dt><dd id="ovBio"></dd><dt>Disabilities</dt><dd id="ovDis"></dd><dt>Selfie check</dt><dd id="ovVer"></dd></dl>
 <p><button class="btn" id="ovEdit" type="button">Edit profile</button> <button class="btn outline" id="ovPhotos" type="button" style="color:var(--purple)">My photos</button></p>
 </div>
 <div class="panel" id="pfPhotos" hidden>
@@ -139,6 +139,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <p id="gpStatus" class="small" role="status" aria-live="polite"></p>
 <div id="myPhotoGrid" class="photoFeed"></div>
 </div>
+<div class="panel" id="pfVisitors" hidden><h3>Who viewed your profile</h3><p class="muted">Members who looked at your profile recently. Only members who keep their activity status switched on appear here, and the same goes for you.</p><div id="visList" class="clist"></div><p id="visEmpty" class="muted" hidden>No visitors yet. Add a photo and interests to get noticed.</p><p id="visStatus" class="small" role="status" aria-live="polite"></p></div>
 <div class="panel" id="pfSaved" hidden><h3>Saved members</h3><p class="muted">Members you saved with the star. Only you can see this list.</p><div id="savedList" class="clist"></div><p id="savedEmpty" class="muted" hidden>You have not saved anyone yet. Open a member's profile and tap Save.</p><p id="savedStatus" class="small" role="status" aria-live="polite"></p></div>
 <div class="panel" id="pfAccount" hidden>
 <h3>Change password</h3><div class="field"><label for="acPw1">New password (8+ characters)</label><input id="acPw1" type="password" autocomplete="new-password"></div><div class="field"><label for="acPw2">Type it again</label><input id="acPw2" type="password" autocomplete="new-password"></div><p><button type="button" class="btn" id="acPwSave">Change password</button></p><p id="acPwStatus" class="small" role="status" aria-live="polite"></p>
@@ -159,6 +160,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <div class="field" id="pfDobBox"><label for="pfDay">Date of birth</label><div class="dob"><select id="pfDay" aria-label="Day"></select><select id="pfMonth" aria-label="Month"></select><select id="pfYear" aria-label="Year"></select></div><p class="small">Required. You can only set this once, so choose carefully. Other members see only your age, never your birth date.</p></div>
 <p class="small" id="pfDobSaved" hidden>Your date of birth is saved. Other members see only your age.</p>
 <div class="field"><label for="pfBio">About you (up to 300 characters)</label><textarea id="pfBio" maxlength="300"></textarea></div>
+<fieldset class="field disBox"><legend>Your interests (up to 10)</legend><p class="small">They help us show you people you may click with.</p><div id="pfIntList" class="checks"></div><p id="pfIntMsg" class="small" role="status" aria-live="polite"></p></fieldset>
 <fieldset class="field disBox"><legend>Do you have a disability? (optional)</legend><p class="small">Tick any that apply. This is personal health information. We keep it private unless you tick the box below to show it on your profile. You can change it at any time.</p><div id="pfDisList" class="checks"></div><label class="small"><input type="checkbox" id="pfShowDis"> Show my choices on my profile to other logged-in members</label></fieldset>
 <div class="field"><label for="pfPhoto">Profile photo</label><div class="mediaBox"><img id="pfPhotoPreview" alt="Your profile photo" hidden><input id="pfPhoto" type="file" accept="image/*"><p><button class="btn outline" id="pfPhotoRemove" type="button" style="color:var(--purple)" hidden>Remove photo</button></p></div><p class="small">We shrink large photos automatically.</p></div>
 <label class="small"><input type="checkbox" id="pfVisible"> Show my profile to other logged-in members (after my selfie check is approved)</label>
@@ -188,9 +190,10 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <div id="adminDenied" class="panel" hidden><h3>Not allowed</h3><p class="muted">This page is only for Aveli admins.</p></div>
 <div id="adminMain" hidden>
 <div id="adminCounts" class="adminCounts"></div>
-<div class="tabs" role="tablist"><button type="button" class="tab active" id="adTabRep" role="tab" aria-selected="true">Reports</button><button type="button" class="tab" id="adTabSelfie" role="tab" aria-selected="false">Selfies</button><button type="button" class="tab" id="adTabMem" role="tab" aria-selected="false">Members</button></div>
+<div class="tabs" role="tablist"><button type="button" class="tab active" id="adTabRep" role="tab" aria-selected="true">Reports</button><button type="button" class="tab" id="adTabSelfie" role="tab" aria-selected="false">Selfies</button><button type="button" class="tab" id="adTabMem" role="tab" aria-selected="false">Members</button><button type="button" class="tab" id="adTabSup" role="tab" aria-selected="false">Support</button></div>
 <div id="adRep"><div class="field"><label for="adRepStatus">Show</label><select id="adRepStatus"><option value="open">Open reports</option><option value="all">All reports</option><option value="actioned">Actioned</option><option value="dismissed">Dismissed</option></select></div><div id="adRepList"></div></div>
 <div id="adSelfie" hidden><p class="muted">Look at the live selfie and the age the member entered. Approve only if it looks like a real adult. The selfie is deleted after your decision.</p><div id="adSelfieList"></div></div>
+<div id="adSup" hidden><div class="field"><label for="adSupStatus">Show</label><select id="adSupStatus"><option value="open">Open</option><option value="closed">Done</option><option value="all">All</option></select></div><div id="adSupList"></div></div>
 <div id="adMem" hidden><div class="field"><label for="adMemSearch">Search members by name</label><input id="adMemSearch" placeholder="name"></div><div id="adMemList" class="clist"></div></div>
 <p id="adminStatus" class="small" role="status" aria-live="polite"></p>
 </div></div></section></div>
@@ -204,7 +207,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <details class="card"><summary><strong>Do I have to disclose a disability or diagnosis?</strong></summary><p class="muted">The intended design should not require members to disclose medical or diagnostic details. Members should control what they choose to share.</p></details>
 </div></section></div>
 
-<div class="page" id="contact"><div class="pageTop"><div class="wrap"><div class="kicker">Get in touch</div><h2>Contact Aveli</h2><p>Share feedback or ask about helping shape the project.</p></div></div><section class="section"><div class="wrap" style="max-width:650px"><div class="panel"><div class="notice">This demo contact form does not send messages. A real contact email and secure form will be added before launch.</div><div class="field"><label for="contactName">Name</label><input id="contactName"></div><div class="field"><label for="contactEmail">Email</label><input id="contactEmail" type="email"></div><div class="field"><label for="contactMsg">Message</label><textarea id="contactMsg"></textarea></div><button class="btn" id="contactDemo">Preview message</button><p id="contactStatus" class="small" role="status"></p></div></div></section></div>
+<div class="page" id="contact"><div class="pageTop"><div class="wrap"><div class="kicker">Get in touch</div><h2>Contact Aveli</h2><p>Share feedback or ask about helping shape the project.</p></div></div><section class="section"><div class="wrap" style="max-width:650px"><div class="panel"><div class="notice">Send us a message. We read every one and reply by email.</div><div class="field"><label for="contactName">Name</label><input id="contactName"></div><div class="field"><label for="contactEmail">Email</label><input id="contactEmail" type="email"></div><div class="field"><label for="contactMsg">Message</label><textarea id="contactMsg"></textarea></div><button class="btn" id="contactSend" type="button">Send message</button><p id="contactStatus" class="small" role="status"></p></div></div></section></div>
 
 <div class="page" id="reset"><div class="pageTop"><div class="wrap"><div class="kicker">Account help</div><h2>Reset your password</h2></div></div><section class="section"><div class="wrap" style="max-width:520px"><div class="panel"><div class="notice">Enter your account email and we will request a secure reset link.</div><div class="field"><label for="resetEmail">Email address</label><input id="resetEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><button class="btn" id="resetDemo" type="button">Send reset link</button><div id="newPasswordArea" hidden><div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password"></div><button class="btn" id="saveNewPassword" type="button">Save new password</button></div><p id="resetStatus" class="small" role="status" aria-live="polite"></p></div></div></section></div>
 
@@ -219,7 +222,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 <li><strong>Profile details:</strong> date of birth, gender, country, what you are looking for, bio, profile picture, and optionally disabilities you choose to list.</li>
 <li><strong>Selfie check:</strong> a live selfie you take so that a member of our team can confirm a real person is using the site. The selfie is stored privately, is never shown to other members, and is deleted after our team approves or rejects it.</li>
 <li><strong>Content you create:</strong> photos, posts, comments, messages, likes, saved members, blocks and reports.</li>
-<li><strong>Activity:</strong> when you were last active (only used for the optional "active" status and "seen" marks, which you can switch off in My profile → Account).</li></ul>
+<li><strong>Activity:</strong> when you were last active, and which members viewed your profile. These are only used for the optional "active" status, "seen" marks and the Visitors list, which you can switch off in My profile → Account.</li><li><strong>Interests and messages to us:</strong> the interests you pick, and anything you send through the Contact form.</li></ul>
 <h4>2. Why we use it</h4>
 <p>To run your account, show your profile to other members as you choose, let members connect and message each other, keep the site safe (verification, reports, blocking, suspensions), and send the emails needed to sign in or reset your password. We do not sell your personal information and we do not show advertising.</p>
 <h4>3. Who can see what</h4>
@@ -571,7 +574,7 @@ async function loadMyProfile(){
   if(!signedIn||!aveliSupabase||!currentUser)return;
   st.textContent='Loading your profile…';
   const {data,error}=await aveliSupabase.from('profiles')
-    .select('display_name,bio,connection_goal,country,photo_path,is_visible,verification_status,gender,has_birthdate,seeking_gender,seeking_age_min,seeking_age_max')
+    .select('display_name,bio,connection_goal,country,photo_path,is_visible,verification_status,gender,has_birthdate,seeking_gender,seeking_age_min,seeking_age_max,interests')
     .eq('user_id',currentUser.id).maybeSingle();
   if(error){st.textContent='We could not load your profile: '+error.message;return}
   myProfile=data||{};
@@ -587,6 +590,7 @@ async function loadMyProfile(){
   myHasDob=!!myProfile.has_birthdate;
   byId('pfGender').value=myProfile.gender||'';
   byId('pfSeek').value=myProfile.seeking_gender||'';
+  byId('pfIntList').querySelectorAll('input').forEach(i=>{i.checked=(myProfile.interests||[]).includes(i.value)});
   byId('pfAgeMin').value=myProfile.seeking_age_min?String(myProfile.seeking_age_min):'';
   byId('pfAgeMax').value=myProfile.seeking_age_max?String(myProfile.seeking_age_max):'';
   byId('pfDobBox').hidden=myHasDob;byId('pfDobSaved').hidden=!myHasDob;
@@ -654,6 +658,7 @@ byId('profileForm').addEventListener('submit',async e=>{
       seeking_gender:byId('pfSeek').value||null,
       seeking_age_min:seekMin,
       seeking_age_max:seekMax,
+      interests:chosenInterests(),
       disabilities:chosenDisabilities().length?chosenDisabilities():null,
       show_disabilities:chosenDisabilities().length>0&&byId('pfShowDis').checked,
       is_visible:byId('pfVisible').checked,
@@ -697,7 +702,7 @@ async function loadDiscover(){
   }
   gate.hidden=true;byId('discoverBrowse').hidden=false;
   const {data,error}=await aveliSupabase.from('profiles')
-    .select('user_id,display_name,bio,connection_goal,country,photo_path,gender')
+    .select('user_id,display_name,bio,connection_goal,country,photo_path,gender,interests,seeking_gender,seeking_age_min,seeking_age_max')
     .eq('is_visible',true).neq('user_id',currentUser.id).not('display_name','is',null)
     .order('updated_at',{ascending:false}).limit(60);
   if(error){st.textContent='We could not load members: '+error.message;return}
@@ -713,7 +718,10 @@ async function loadDiscover(){
     const dr=await aveliSupabase.rpc('member_details',{p_ids:rows.map(x=>x.user_id)});
     if(!dr.error&&dr.data)dr.data.forEach(x=>{det[x.user_id]=x});
   }
-  discoverList=rows.map(r=>({...r,photoUrl:urls[r.photo_path]||null,age:det[r.user_id]?det[r.user_id].age:null,disabilities:det[r.user_id]?det[r.user_id].disabilities:null}));
+  await loadMyBasis();
+  const act={};
+  if(rows.length){const ar=await aveliSupabase.rpc('member_activity',{p_ids:rows.map(x=>x.user_id)});if(!ar.error&&Array.isArray(ar.data))ar.data.forEach(x=>{act[x.user_id]=x.status})}
+  discoverList=rows.map(r=>({...r,activity:act[r.user_id]||null,photoUrl:urls[r.photo_path]||null,age:det[r.user_id]?det[r.user_id].age:null,disabilities:det[r.user_id]?det[r.user_id].disabilities:null}));
   await loadConnections();
   renderMembers();
 }
@@ -724,9 +732,16 @@ function renderMembers(){
   const list=discoverList.filter(m=>{
     if(goal!=='all'&&m.connection_goal!==goal)return false;
     if(gender!=='all'&&m.gender!==gender)return false;
+    const a1=byId('dsAgeMin').value,a2=byId('dsAgeMax').value,it=byId('dsInterest').value;
+    if(a1&&(!m.age||m.age<+a1))return false;
+    if(a2&&(!m.age||m.age>+a2))return false;
+    if(it&&!(m.interests||[]).includes(it))return false;
+    if(byId('dsActive').checked&&!(m.activity==='online'||m.activity==='today'))return false;
     if(!term)return true;
-    return [m.display_name,m.bio,m.country,m.connection_goal,(m.disabilities||[]).join(' ')].some(v=>v&&v.toLowerCase().includes(term));
+    return [m.display_name,m.bio,m.country,m.connection_goal,(m.interests||[]).join(' '),(m.disabilities||[]).join(' ')].some(v=>v&&v.toLowerCase().includes(term));
   });
+  list.forEach(m=>{m.score=matchScore(m)});
+  if(byId('dsSort').value==='match')list.sort((x,y)=>y.score-x.score);
   list.forEach(m=>{
     const art=document.createElement('article');art.className='member';
     if(m.photoUrl){
@@ -740,7 +755,7 @@ function renderMembers(){
     const h=document.createElement('h3');h.textContent=m.display_name+(m.age?', '+m.age:'');body.appendChild(h);
     if(m.bio){const p=document.createElement('p');p.textContent=m.bio;body.appendChild(p)}
     const chips=document.createElement('div');chips.className='chips';
-    [m.gender,m.connection_goal,m.country,...(m.disabilities||[])].filter(Boolean).forEach(t=>{const c=document.createElement('span');c.className='chip';c.textContent=t;chips.appendChild(c)});
+    [m.score?m.score+'% match':null,m.activity==='online'?'Active now':null,m.gender,m.connection_goal,m.country,...(m.interests||[]).slice(0,4),...(m.disabilities||[])].filter(Boolean).forEach(t=>{const c=document.createElement('span');c.className='chip';c.textContent=t;chips.appendChild(c)});
     body.appendChild(chips);
     const vbox2=document.createElement('div');vbox2.className='cbox';
     const vb=document.createElement('button');vb.type='button';vb.className='btn outline';vb.style.color='var(--purple)';vb.textContent='View profile';
@@ -944,7 +959,7 @@ byId('gpUpload').addEventListener('click',async()=>{
 
 // ----- profile tabs and overview -----
 function showPfTab(which){
-  const map={ov:['pfTabOv','pfOverview'],ph:['pfTabPh','pfPhotos'],ed:['pfTabEd','pfEdit'],sf:['pfTabSf','pfSafety'],fv:['pfTabFv','pfSaved'],ac:['pfTabAc','pfAccount']};
+  const map={ov:['pfTabOv','pfOverview'],ph:['pfTabPh','pfPhotos'],ed:['pfTabEd','pfEdit'],sf:['pfTabSf','pfSafety'],fv:['pfTabFv','pfSaved'],vs:['pfTabVs','pfVisitors'],ac:['pfTabAc','pfAccount']};
   Object.keys(map).forEach(k=>{
     const on=k===which;
     byId(map[k][0]).classList.toggle('active',on);byId(map[k][0]).setAttribute('aria-selected',String(on));
@@ -953,6 +968,7 @@ function showPfTab(which){
   if(which==='ph')loadMyPhotos();
   if(which==='sf')loadBlocks();
   if(which==='fv')loadSaved();
+  if(which==='vs')loadVisitors();
   if(which==='ac')loadActivitySetting();
 }
 byId('pfTabOv').addEventListener('click',()=>showPfTab('ov'));
@@ -960,6 +976,7 @@ byId('pfTabPh').addEventListener('click',()=>showPfTab('ph'));
 byId('pfTabEd').addEventListener('click',()=>showPfTab('ed'));
 byId('pfTabSf').addEventListener('click',()=>showPfTab('sf'));
 byId('pfTabFv').addEventListener('click',()=>showPfTab('fv'));
+byId('pfTabVs').addEventListener('click',()=>showPfTab('vs'));
 byId('pfTabAc').addEventListener('click',()=>showPfTab('ac'));
 byId('ovEdit').addEventListener('click',()=>showPfTab('ed'));
 byId('ovPhotos').addEventListener('click',()=>showPfTab('ph'));
@@ -979,6 +996,7 @@ function renderOverview(info,picUrl){
   byId('ovGoal').textContent=p.connection_goal||'Not set yet';
   byId('ovSeek').textContent=seekText(p);
   byId('ovBio').textContent=p.bio||'Nothing written yet.';
+  byId('ovInt').textContent=(p.interests&&p.interests.length)?p.interests.join(', '):'None chosen yet';
   const dis=info.disabilities||[];
   byId('ovDis').textContent=dis.length?dis.join(', ')+(info.show_disabilities?'':' (private, only you can see this)'):'None chosen';
   const ver={none:'Not done yet',pending:'Waiting for review',approved:'Approved',rejected:'Not approved. Please try again.',suspended:'Suspended'};
@@ -1006,7 +1024,7 @@ async function loadMember(){
   }
   await loadConnections();
   const pr=await aveliSupabase.from('profiles')
-    .select('user_id,display_name,bio,connection_goal,country,photo_path,gender,seeking_gender,seeking_age_min,seeking_age_max')
+    .select('user_id,display_name,bio,connection_goal,country,photo_path,gender,seeking_gender,seeking_age_min,seeking_age_max,interests')
     .eq('user_id',uid).maybeSingle();
   if(pr.error||!pr.data){st.textContent='This member is not available.';return}
   const m=pr.data;
@@ -1025,7 +1043,14 @@ async function loadMember(){
   const add=(k,v)=>{const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;dl.appendChild(dt);dl.appendChild(dd)};
   add('About',m.bio||'Nothing written yet.');
   add('Interested in',seekText(m));
+  if((m.interests||[]).length)add('Interests',m.interests.join(', '));
   body.appendChild(dl);
+  if(uid!==currentUser.id){
+    await loadMyBasis();
+    const sc=matchScore({...m,age:det.age});
+    if(sc){const c=document.createElement('span');c.className='chip';c.textContent=sc+'% match';chips.insertBefore(c,chips.firstChild)}
+    aveliSupabase.rpc('record_view',{p_member:uid});
+  }
   if(uid!==currentUser.id){
     body.appendChild(connectBox({user_id:uid},()=>loadMember()));
     const sbox=document.createElement('div');sbox.className='cbox';
@@ -1371,7 +1396,7 @@ async function checkAdmin(){
   document.querySelectorAll('[data-admin-only]').forEach(el=>el.hidden=!isAdmin);
 }
 function showAdTab(which){
-  const map={rep:['adTabRep','adRep'],selfie:['adTabSelfie','adSelfie'],mem:['adTabMem','adMem']};
+  const map={rep:['adTabRep','adRep'],selfie:['adTabSelfie','adSelfie'],mem:['adTabMem','adMem'],sup:['adTabSup','adSup']};
   Object.keys(map).forEach(k=>{
     const on=k===which;
     byId(map[k][0]).classList.toggle('active',on);byId(map[k][0]).setAttribute('aria-selected',String(on));
@@ -1380,6 +1405,7 @@ function showAdTab(which){
   if(which==='rep')loadAdminReports();
   if(which==='selfie')loadAdminSelfies();
   if(which==='mem')loadAdminMembers();
+  if(which==='sup')loadAdminSupport();
 }
 byId('adTabRep').addEventListener('click',()=>showAdTab('rep'));
 byId('adTabSelfie').addEventListener('click',()=>showAdTab('selfie'));
@@ -1781,6 +1807,107 @@ async function loadActivitySetting(){
   if(!signedIn||!aveliSupabase)return;
   const r=await aveliSupabase.rpc('my_activity_setting');
   byId('acActivity').checked=r.error?true:r.data!==false;
+}
+
+// ---------- Stage 9: interests, matching, visitors, contact ----------
+const INTERESTS=['Music','Movies','Reading','Travel','Cooking','Fitness','Football','Dancing','Faith','Gaming','Art','Photography','Nature','Fashion','Technology','Volunteering','Business','Comedy','Pets','Food','Writing','Languages','Board games','Cycling'];
+let myBasis=null;
+(function(){
+  const box=byId('pfIntList');
+  INTERESTS.forEach(t=>{
+    const l=document.createElement('label'),i=document.createElement('input');
+    i.type='checkbox';i.value=t;l.appendChild(i);l.appendChild(document.createTextNode(' '+t));box.appendChild(l);
+  });
+  box.addEventListener('change',e=>{
+    if(chosenInterests().length>10){e.target.checked=false;byId('pfIntMsg').textContent='You can choose up to 10 interests.';return}
+    byId('pfIntMsg').textContent='';
+  });
+  // discover filters
+  ['dsAgeMin','dsAgeMax'].forEach(id=>{
+    const s=byId(id);s.add(new Option(id==='dsAgeMin'?'Any':'Any','')); 
+    for(let a=18;a<=99;a++)s.add(new Option(String(a),String(a)));
+  });
+  const di=byId('dsInterest');di.add(new Option('Any interest',''));
+  INTERESTS.forEach(t=>di.add(new Option(t,t)));
+})();
+function chosenInterests(){return [...byId('pfIntList').querySelectorAll('input:checked')].map(i=>i.value)}
+async function loadMyBasis(){
+  if(!signedIn||!aveliSupabase||!currentUser)return null;
+  const pr=await aveliSupabase.from('profiles').select('interests,connection_goal,seeking_gender,seeking_age_min,seeking_age_max').eq('user_id',currentUser.id).maybeSingle();
+  const pi=await aveliSupabase.rpc('my_private_info');
+  const info=(!pi.error&&pi.data&&pi.data[0])||{};
+  const d=pr.data||{};
+  myBasis={interests:d.interests||[],goal:d.connection_goal||null,sg:d.seeking_gender||null,amin:d.seeking_age_min||null,amax:d.seeking_age_max||null,age:info.age||null};
+  return myBasis;
+}
+function matchScore(m){
+  const b=myBasis;if(!b)return 0;
+  let s=0;
+  const shared=(m.interests||[]).filter(i=>b.interests.includes(i)).length;
+  s+=Math.min(shared,5)*10;
+  if(m.connection_goal&&b.goal&&m.connection_goal===b.goal)s+=20;
+  if(!b.sg||b.sg==='Everyone'||(b.sg==='Women'&&m.gender==='Female')||(b.sg==='Men'&&m.gender==='Male'))s+=10;
+  if(m.age&&(!b.amin||m.age>=b.amin)&&(!b.amax||m.age<=b.amax))s+=10;
+  if(b.age&&(!m.seeking_age_min||b.age>=m.seeking_age_min)&&(!m.seeking_age_max||b.age<=m.seeking_age_max))s+=10;
+  return Math.min(100,s);
+}
+['dsAgeMin','dsAgeMax','dsInterest','dsSort','dsActive'].forEach(id=>byId(id).addEventListener('change',renderMembers));
+
+// visitors
+async function loadVisitors(){
+  const list=byId('visList'),st=byId('visStatus');
+  if(!signedIn||!aveliSupabase)return;
+  const r=await aveliSupabase.rpc('my_visitors');
+  if(r.error){st.textContent='We could not load visitors: '+r.error.message;return}
+  const rows=r.data||[];
+  const av=await signedMap('profile-photos',rows.map(x=>x.photo_path));
+  list.replaceChildren();
+  byId('visEmpty').hidden=rows.length>0;
+  rows.forEach(m=>{
+    const row=document.createElement('div');row.className='crow';
+    row.appendChild(avatarEl(av[m.photo_path]||null,m.display_name,'mini'));
+    row.appendChild(rowInfo({other_name:m.display_name},[m.age!=null?m.age+' years':null,m.country,'viewed '+fmtTime(m.last_viewed)].filter(Boolean).join(' · ')));
+    const bs=document.createElement('div');bs.className='btns';
+    bs.appendChild(actBtn('View profile','',()=>openMember(m.user_id)));
+    row.appendChild(bs);list.appendChild(row);
+  });
+}
+
+// contact form
+byId('contactSend').addEventListener('click',async()=>{
+  const st=byId('contactStatus'),btn=byId('contactSend');
+  if(!aveliSupabase){st.textContent='Please try again in a moment.';return}
+  btn.disabled=true;st.textContent='Sending…';
+  const r=await aveliSupabase.rpc('send_support_message',{p_name:byId('contactName').value.trim(),p_email:byId('contactEmail').value.trim(),p_message:byId('contactMsg').value.trim()});
+  btn.disabled=false;
+  if(r.error){st.textContent=r.error.message;return}
+  byId('contactMsg').value='';st.textContent='Thank you. Your message has been sent. We will reply by email.';
+});
+// admin support tab
+byId('adTabSup').addEventListener('click',()=>showAdTab('sup'));
+byId('adSupStatus').addEventListener('change',loadAdminSupport);
+async function loadAdminSupport(){
+  const list=byId('adSupList'),st=byId('adminStatus');
+  const r=await aveliSupabase.rpc('admin_support',{p_status:byId('adSupStatus').value});
+  if(r.error){st.textContent=r.error.message;return}
+  const rows=r.data||[];
+  list.replaceChildren();
+  if(!rows.length){const p=document.createElement('p');p.className='muted';p.textContent='No messages here.';list.appendChild(p)}
+  rows.forEach(x=>{
+    const card=document.createElement('div');card.className='rcard';
+    const h=document.createElement('p');const b=document.createElement('strong');b.textContent=x.name;h.appendChild(b);
+    h.appendChild(document.createTextNode(' · '+x.email+' · '+fmtTime(x.created_at)+(x.is_member?' · member':' · visitor')));
+    card.appendChild(h);
+    const q=document.createElement('blockquote');q.textContent=x.message;card.appendChild(q);
+    const bs=document.createElement('div');bs.className='pcAct';
+    const mail=document.createElement('a');mail.className='btn outline sm';mail.style.color='var(--purple)';mail.textContent='Reply by email';mail.href='mailto:'+encodeURIComponent(x.email).replace('%40','@')+'?subject='+encodeURIComponent('Aveli support');bs.appendChild(mail);
+    bs.appendChild(actBtn(x.status==='open'?'Mark done':'Reopen','outline',async()=>{
+      const rr=await aveliSupabase.rpc('admin_support_close',{p_id:x.id,p_open:x.status!=='open'});
+      if(rr.error){st.textContent=rr.error.message;return}
+      loadAdminSupport();
+    }));
+    card.appendChild(bs);list.appendChild(card);
+  });
 }
 </script>
 </body></html>
