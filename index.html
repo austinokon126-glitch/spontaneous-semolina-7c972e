@@ -73,7 +73,7 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 <header><div class="wrap nav">
 <a class="brand" href="#home" data-page="home"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 rx=%2240%22 fill=%22%23211033%22/%3E%3Cpath d=%22M100 154C80 137 43 111 43 77c0-34 43-47 57-14 14-33 57-20 57 14 0 34-37 60-57 77Z%22 fill=%22none%22 stroke=%22%23d3adff%22 stroke-width=%2210%22 stroke-linecap=%22round%22/%3E%3Ctext x=%22100%22 y=%22183%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2213%22 letter-spacing=%223%22 fill=%22white%22%3EAVELI%3C/text%3E%3C/svg%3E" alt="Aveli logo"><span>AVELI</span></a>
 <nav class="navlinks" id="navlinks" aria-label="Main navigation">
-<a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login" data-guest-only>Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#welcome" data-page="welcome" data-auth-only hidden>My Aveli</a><a href="#profile" data-page="profile" data-auth-only hidden>My profile</a><a href="#feed" data-page="feed" data-auth-only hidden>Feed</a><a href="#photos" data-page="photos" data-auth-only hidden>Photos</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages<span class="badge" id="navBadge" hidden></span></a><a href="#admin" data-page="admin" data-admin-only hidden>Admin</a><button class="btn outline" id="signOutBtn" data-signout type="button" data-auth-only hidden>Log out</button>
+<a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login" data-guest-only>Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#welcome" data-page="welcome" data-auth-only hidden>My Aveli</a><a href="#profile" data-page="profile" data-auth-only hidden>My profile</a><a href="#feed" data-page="feed" data-auth-only hidden>Feed</a><a href="#groups" data-page="groups" data-auth-only hidden>Groups</a><a href="#photos" data-page="photos" data-auth-only hidden>Photos</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages<span class="badge" id="navBadge" hidden></span></a><a href="#admin" data-page="admin" data-admin-only hidden>Admin</a><button class="btn outline" id="signOutBtn" data-signout type="button" data-auth-only hidden>Log out</button>
 </nav><button class="hamb" id="hamb" aria-expanded="false" aria-controls="navlinks">Menu</button></div></header>
 <main>
 <div class="page active" id="home">
@@ -178,6 +178,14 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 <p><button class="btn" type="submit">Save profile</button></p><div id="profileStatus" role="status" aria-live="polite"></div></form></div>
 </div></section></div>
 
+<div class="page" id="groups"><div class="pageTop"><div class="wrap"><div class="kicker">Groups</div><h2>Find your people.</h2><p>Join groups about the things you care about. Chat, share and support each other. Please be kind.</p></div></div><section class="section"><div class="wrap" style="max-width:760px">
+<div id="grpGate" class="panel" hidden><h3>Groups open after approval</h3><p class="muted" id="grpGateText"></p><p><a class="btn" href="#profile" data-page="profile">Go to my profile</a></p></div>
+<div id="grpList"></div>
+<div id="grpView" hidden><p><button type="button" class="btn outline small" id="grpBack">&larr; All groups</button></p><h3 id="grpTitle"></h3><p class="muted" id="grpDesc"></p>
+<form id="grpForm" class="panel"><div class="field"><label for="grpBody">Write a post</label><textarea id="grpBody" maxlength="500" rows="3" placeholder="Say hello or share something…"></textarea></div><p><button class="btn" type="submit">Post</button></p></form>
+<p class="small" id="grpMsg" role="status" aria-live="polite"></p><div id="grpPosts"></div></div>
+<p id="grpStatus" class="small" role="status" aria-live="polite"></p>
+</div></section></div>
 <div class="page" id="feed"><div class="pageTop"><div class="wrap"><div class="kicker">Feed</div><h2>What's happening on Aveli.</h2><p>Share what you did today. Like and comment on what other members post. Please be kind.</p></div></div><section class="section"><div class="wrap" style="max-width:760px">
 <div id="feedGate" class="panel" hidden><h3>The feed opens after approval</h3><p class="muted" id="feedGateText"></p><p><a class="btn" href="#profile" data-page="profile">Go to my profile</a></p></div>
 <div id="feedCompose" class="panel" hidden><div class="field"><label for="postBody">What did you do today?</label><textarea id="postBody" maxlength="500" rows="3" placeholder="Share something about your day…"></textarea></div>
@@ -302,7 +310,7 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 <footer><div class="wrap foot"><strong>AVELI</strong><span>LOVE • FRIENDSHIP • CONNECTIONS</span><span><a href="#contact" data-page="contact">Contact</a> · <a href="#legal" data-page="legal">Policies</a> · <a href="#safety" data-page="safety">Safety</a></span><a href="#home" data-page="home">Back to top ↑</a></div></footer>
 <script>
 const pages=[...document.querySelectorAll('.page')];
-const authPages=['messages','welcome','profile','photos','member','admin','feed'];
+const authPages=['messages','welcome','profile','photos','member','admin','feed','groups'];
 let signedIn=false,appReady=false,currentUser=null,myProfile=null,myStatus='none',cameraStream=null,selfieBlob=null,discoverList=[],myHasDob=false,connMap={},connList=[],openChat=null,chatTimer=null,chatSig='',pendingOpenId=null,pendingTab=null,viewUserId=null,replyTo=null,isAdmin=false;
 function currentId(){const h=location.hash.slice(1);return h.split('&')[0].split('?')[0]}
 function showPage(id){
@@ -320,6 +328,7 @@ function showPage(id){
     if(id==='messages')loadMessages();
     if(id==='photos')loadPhotos();
     if(id==='feed')loadFeed();
+    if(id==='groups')loadGroups();
     if(id==='admin')loadAdmin();
     if(id==='member')loadMember();
     if(id==='profile')loadMyProfile();
@@ -1503,7 +1512,7 @@ async function loadAdminReports(){
       };
       bs.appendChild(actBtn('Dismiss','outline',()=>resolve('dismissed','none')));
       bs.appendChild(actBtn('Mark reviewed','outline',()=>resolve('reviewed','none')));
-      if(['photo','comment','post','postcomment'].includes(x.target_type))bs.appendChild(actBtn('Remove '+(x.target_type==='postcomment'?'comment':x.target_type),'',async()=>{if(confirm('Remove this '+(x.target_type==='postcomment'?'comment':x.target_type)+'?'))await resolve('actioned','remove_content')}));
+      if(['photo','comment','post','postcomment','grouppost'].includes(x.target_type))bs.appendChild(actBtn('Remove '+(x.target_type==='postcomment'?'comment':x.target_type),'',async()=>{if(confirm('Remove this '+(x.target_type==='postcomment'?'comment':x.target_type)+'?'))await resolve('actioned','remove_content')}));
       if(x.reported_status!=='suspended'&&x.reported_id)bs.appendChild(actBtn('Suspend member','',async()=>{if(confirm('Suspend '+(x.reported_name||'this member')+'? They will lose access and be hidden.'))await resolve('actioned','suspend')}));
       card.appendChild(bs);
     }
@@ -2089,5 +2098,117 @@ async function loadLikes(){
   fill('lkLikedMe','lkLikedMeEmpty',wrows,'liked');
   st.textContent='';
 }
+
+/* ===== Stage 12: Community Groups ===== */
+let curGroup=null;
+async function loadGroups(){
+  const st=byId('grpStatus'),gate=byId('grpGate'),list=byId('grpList');
+  if(!signedIn||!aveliSupabase||!currentUser)return;
+  byId('grpView').hidden=true;list.hidden=false;
+  st.textContent='Loading…';list.replaceChildren();
+  await refreshMyState();
+  if(myStatus!=='approved'||!myHasDob){
+    byId('grpGateText').textContent=myStatus==='suspended'?'Your account is suspended.':myStatus!=='approved'
+      ?'Groups open once your selfie check is approved.'
+      :'Groups open once your date of birth is saved in My profile.';
+    gate.hidden=false;st.textContent='';return;
+  }
+  gate.hidden=true;
+  const r=await aveliSupabase.rpc('list_groups');
+  if(r.error){st.textContent='We could not load groups: '+r.error.message;return}
+  const rows=r.data||[];st.textContent=rows.length?'':'No groups yet.';
+  rows.forEach(g=>{
+    const c=document.createElement('div');c.className='card';c.style.marginBottom='14px';
+    const h=document.createElement('h3');h.textContent=g.name;h.style.marginTop='0';
+    const p=document.createElement('p');p.textContent=g.description||'';
+    const m=document.createElement('p');m.className='small muted';m.textContent=g.member_count+(g.member_count===1?' member':' members');
+    const b=document.createElement('div');b.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:12px';
+    const open=document.createElement('button');open.type='button';open.className='btn small';open.textContent=g.joined?'Open':'Join';
+    open.addEventListener('click',async()=>{
+      if(!g.joined){
+        const j=await aveliSupabase.rpc('join_group',{p_group:g.id});
+        if(j.error){st.textContent=j.error.message;return}
+        g.joined=true;
+      }
+      openGroup(g);
+    });
+    b.appendChild(open);
+    if(g.joined){
+      const lv=document.createElement('button');lv.type='button';lv.className='btn outline small';lv.textContent='Leave';
+      lv.addEventListener('click',async()=>{
+        if(!confirm('Leave '+g.name+'?'))return;
+        const l=await aveliSupabase.rpc('leave_group',{p_group:g.id});
+        if(l.error){st.textContent=l.error.message;return}
+        loadGroups();
+      });
+      b.appendChild(lv);
+    }
+    c.appendChild(h);c.appendChild(p);c.appendChild(m);c.appendChild(b);list.appendChild(c);
+  });
+}
+async function openGroup(g){
+  curGroup=g;
+  byId('grpList').hidden=true;byId('grpView').hidden=false;
+  byId('grpTitle').textContent=g.name;byId('grpDesc').textContent=g.description||'';
+  byId('grpBody').value='';byId('grpMsg').textContent='';
+  await loadGroupPosts();
+}
+async function loadGroupPosts(){
+  const g=curGroup,box=byId('grpPosts'),msg=byId('grpMsg');
+  box.replaceChildren();
+  const r=await aveliSupabase.rpc('group_posts_list',{p_group:g.id,p_limit:100});
+  if(r.error){msg.textContent=r.error.message;return}
+  const rows=r.data||[];
+  if(!rows.length){const e=document.createElement('p');e.className='muted';e.textContent='No posts yet. Be the first to say hello!';box.appendChild(e);return}
+  const tops=rows.filter(x=>!x.parent_id).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  const reps=rows.filter(x=>x.parent_id).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  function line(x,isReply){
+    const d=document.createElement('div');d.className='card';d.style.cssText='padding:14px;margin-bottom:8px'+(isReply?';margin-left:22px;background:#faf7fd':'');
+    const n=document.createElement('strong');n.textContent=x.author_name||'Member';
+    const tm=document.createElement('span');tm.className='small muted';tm.textContent=' · '+fmtTime(x.created_at);
+    const t=document.createElement('p');t.style.cssText='margin:6px 0;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere';t.textContent=x.body;
+    d.appendChild(n);d.appendChild(tm);d.appendChild(t);
+    const a=document.createElement('div');a.style.cssText='display:flex;gap:14px;flex-wrap:wrap';
+    function lb(txt,fn,red){const b=document.createElement('button');b.type='button';b.className='linkBtn';if(red)b.style.color='#a02323';b.textContent=txt;b.addEventListener('click',fn);a.appendChild(b);return b}
+    if(!isReply)lb('Reply',()=>{
+      const ex=d.querySelector('form');if(ex){ex.remove();return}
+      const f=document.createElement('form');f.style.cssText='display:flex;gap:6px;margin-top:8px';
+      const i=document.createElement('input');i.maxLength=500;i.placeholder='Write a kind reply…';i.setAttribute('aria-label','Your reply');i.style.flex='1';
+      const s=document.createElement('button');s.type='submit';s.className='btn small';s.textContent='Send';
+      f.appendChild(i);f.appendChild(s);
+      f.addEventListener('submit',async e=>{
+        e.preventDefault();if(!i.value.trim())return;
+        const q=await aveliSupabase.rpc('create_group_post',{p_group:g.id,p_body:i.value,p_parent:x.id});
+        if(q.error){msg.textContent=q.error.message;return}
+        loadGroupPosts();
+      });
+      d.appendChild(f);i.focus();
+    });
+    if(x.mine)lb('Delete',async()=>{
+      if(!confirm('Delete this post?'))return;
+      const q=await aveliSupabase.rpc('delete_group_post',{p_id:x.id});
+      if(q.error){msg.textContent=q.error.message;return}
+      loadGroupPosts();
+    });
+    else lb('Report',()=>openReport('grouppost',x.id,'this post'),true);
+    d.insertBefore(a,null);
+    return d;
+  }
+  tops.forEach(x=>{
+    box.appendChild(line(x,false));
+    reps.filter(y=>y.parent_id===x.id).forEach(y=>box.appendChild(line(y,true)));
+  });
+}
+(function(){
+  const f=byId('grpForm');if(!f)return;
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();const msg=byId('grpMsg');msg.textContent='';
+    const v=byId('grpBody').value;if(!v.trim()){msg.textContent='Please write something first.';return}
+    const r=await aveliSupabase.rpc('create_group_post',{p_group:curGroup.id,p_body:v,p_parent:null});
+    if(r.error){msg.textContent=r.error.message;return}
+    byId('grpBody').value='';loadGroupPosts();
+  });
+  byId('grpBack').addEventListener('click',()=>loadGroups());
+})();
 </script>
 </body></html>
