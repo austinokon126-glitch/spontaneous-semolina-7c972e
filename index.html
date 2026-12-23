@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Aveli — a welcoming space for adults to build genuine love, friendship and connections.">
 <meta name="theme-color" content="#211033">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Aveli"><meta property="og:title" content="Aveli | Love, Friendship, Connections"><meta property="og:description" content="A welcoming, inclusive space for adults to find love, friendship and community. Free to join."><meta property="og:url" content="https://joinaveli.github.io/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Aveli | Love, Friendship, Connections"><meta name="twitter:description" content="A welcoming, inclusive space for adults to find love, friendship and community. Free to join.">
 <title>Aveli | Love, Friendship, Connections</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -145,7 +146,7 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 <div id="discoverGuest" class="panel"><h3>Log in to meet members</h3><p class="muted">Profiles and photos are visible only to logged-in members.</p><p><a class="btn" href="#login" data-page="login">Log in</a> <a class="btn outline" style="color:var(--purple)" href="#signup" data-page="signup">Create an account</a></p></div>
 <div id="discoverMember" hidden>
 <div id="discoverGate" class="panel" hidden><h3>Take the selfie check first</h3><p class="muted">To keep Aveli safe, every member sends a live selfie before browsing. It is stored privately and never shown to other members.</p><p><a class="btn" href="#profile" data-page="profile">Take my selfie</a></p></div>
-<div id="discoverBrowse"><div class="panel" style="margin-bottom:18px"><div class="formgrid"><div class="field"><label for="dsGoal">Connection type</label><select id="dsGoal"><option value="all">All interests</option><option>Friendship</option><option>Romantic relationship</option><option>Both friendship and relationships</option><option>Community and conversation</option></select></div><div class="field"><label for="dsGender">Show</label><select id="dsGender"><option value="all">Everyone</option><option value="Female">Women</option><option value="Male">Men</option></select></div><div class="field"><label for="dsSearch">Search</label><input id="dsSearch" placeholder="name, country or interest"></div><div class="field"><label for="dsAgeMin">Age from</label><select id="dsAgeMin"></select></div><div class="field"><label for="dsAgeMax">Age to</label><select id="dsAgeMax"></select></div><div class="field"><label for="dsInterest">Interest</label><select id="dsInterest"></select></div><div class="field"><label for="dsSort">Sort by</label><select id="dsSort"><option value="new">Newest</option><option value="match">Best match</option></select></div></div><label class="small"><input type="checkbox" id="dsActive"> Only members active recently</label></div><div id="topPicks" class="panel" hidden style="margin-bottom:18px"></div><div class="memberGrid" id="memberGrid"></div></div>
+<div id="discoverBrowse"><div class="panel" style="margin-bottom:18px"><div class="formgrid"><div class="field"><label for="dsGoal">Connection type</label><select id="dsGoal"><option value="all">All interests</option><option>Friendship</option><option>Romantic relationship</option><option>Both friendship and relationships</option><option>Community and conversation</option></select></div><div class="field"><label for="dsGender">Show</label><select id="dsGender"><option value="all">Everyone</option><option value="Female">Women</option><option value="Male">Men</option></select></div><div class="field"><label for="dsSearch">Search</label><input id="dsSearch" placeholder="name, country, city or interest"></div><div class="field"><label for="dsAgeMin">Age from</label><select id="dsAgeMin"></select></div><div class="field"><label for="dsAgeMax">Age to</label><select id="dsAgeMax"></select></div><div class="field"><label for="dsInterest">Interest</label><select id="dsInterest"></select></div><div class="field"><label for="dsSort">Sort by</label><select id="dsSort"><option value="new">Newest</option><option value="match">Best match</option></select></div></div><label class="small"><input type="checkbox" id="dsActive"> Only members active recently</label></div><div id="topPicks" class="panel" hidden style="margin-bottom:18px"></div><div class="memberGrid" id="memberGrid"></div></div>
 <p id="discoverStatus" class="small" role="status" aria-live="polite"></p>
 </div></div></section></div>
 
@@ -822,7 +823,7 @@ async function loadDiscover(){
   }
   gate.hidden=true;byId('discoverBrowse').hidden=false;
   const {data,error}=await aveliSupabase.from('profiles')
-    .select('user_id,display_name,bio,connection_goal,country,photo_path,gender,interests,prompts,seeking_gender,seeking_age_min,seeking_age_max')
+    .select('user_id,display_name,bio,connection_goal,country,city,photo_path,gender,interests,prompts,seeking_gender,seeking_age_min,seeking_age_max')
     .eq('is_visible',true).neq('user_id',currentUser.id).not('display_name','is',null)
     .order('updated_at',{ascending:false}).limit(60);
   if(error){st.textContent='We could not load members: '+error.message;return}
@@ -861,7 +862,7 @@ function renderMembers(){
     if(it&&!(m.interests||[]).includes(it))return false;
     if(byId('dsActive').checked&&!(m.activity==='online'||m.activity==='today'))return false;
     if(!term)return true;
-    return [m.display_name,m.bio,m.country,m.connection_goal,(m.interests||[]).join(' '),(m.disabilities||[]).join(' ')].some(v=>v&&v.toLowerCase().includes(term));
+    return [m.display_name,m.bio,m.country,m.city,m.connection_goal,(m.interests||[]).join(' '),(m.disabilities||[]).join(' ')].some(v=>v&&v.toLowerCase().includes(term));
   });
   discoverList.forEach(m=>{m.score=matchScore(m)});
   renderTopPicks();
@@ -883,7 +884,7 @@ function renderMembers(){
     const pl=promptLines(m.prompts)[0];
     if(pl){const pc=document.createElement('div');pc.className='promptCard';const ps=document.createElement('strong');ps.textContent=pl.q;pc.appendChild(ps);pc.appendChild(document.createTextNode(pl.a));body.appendChild(pc)}
     const chips=document.createElement('div');chips.className='chips';
-    [m.score?m.score+'% match':null,m.activity==='online'?'Active now':null,m.gender,m.connection_goal,m.country,...(m.interests||[]).slice(0,4),...(m.disabilities||[])].filter(Boolean).forEach(t=>{const c=document.createElement('span');c.className='chip';c.textContent=t;chips.appendChild(c)});
+    [m.score?m.score+'% match':null,m.activity==='online'?'Active now':null,m.gender,m.connection_goal,[m.city,m.country].filter(Boolean).join(', ')||null,...(m.interests||[]).slice(0,4),...(m.disabilities||[])].filter(Boolean).forEach(t=>{const c=document.createElement('span');c.className='chip';c.textContent=t;chips.appendChild(c)});
     body.appendChild(chips);
     const vbox2=document.createElement('div');vbox2.className='cbox';
     const vb=document.createElement('button');vb.type='button';vb.className='btn outline';vb.style.color='var(--purple)';vb.textContent='View profile';
