@@ -67,6 +67,7 @@ html.tx-lg{font-size:118%}html.tx-xl{font-size:135%}
 #chatView.themed .chatHead{background:var(--chatc);border-radius:16px;padding:10px;color:#fff}#chatView.themed .chatHead strong,#chatView.themed .chatHead small{color:#fff!important}#chatView.themed .bubble.me{background:var(--chatc);color:#fff}#chatView.themed .bubble.me *{color:#fff}#chatView.themed #chatSend{background:var(--chatc)}
 .meterTrack{height:10px;background:#e4d8f5;border-radius:99px;margin-top:8px;overflow:hidden}.meterBar{height:100%;background:linear-gradient(90deg,var(--coral),var(--coral2));border-radius:99px}html.dark .meterTrack{background:#3a2d4d}
 .dbMeterBox{background:linear-gradient(135deg,#f3eaff,#ffe9ee);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:16px}.dbMeterBox[hidden]{display:none}html.dark .dbMeterBox{background:linear-gradient(135deg,#2a1d3d,#3a1d2c)}
+.lbWinner{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#fff4d6,#ffe1ea);border:1px solid #f0d28a;border-radius:20px;padding:16px;margin-bottom:16px}.lbWinImg{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #e9b949;flex:none;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;color:var(--purple);background:var(--lav)}html.dark .lbWinner{background:linear-gradient(135deg,#3a3012,#3a1d2c);border-color:#7a6320}
 /*s15*/
 .dbBanner{display:flex;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#f3eaff,#ffe9ee);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:16px}
 .dbStats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.dbStat{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 6px;text-decoration:none;box-shadow:0 8px 22px #3a156a10}.dbStat b{font-size:1.9rem;color:var(--purple)}.dbStat span{font-size:.8rem;color:var(--muted);text-align:center}
@@ -117,7 +118,7 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 <header><div class="wrap nav">
 <a class="brand" href="#home" data-page="home"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 rx=%2240%22 fill=%22%23211033%22/%3E%3Cpath d=%22M100 154C80 137 43 111 43 77c0-34 43-47 57-14 14-33 57-20 57 14 0 34-37 60-57 77Z%22 fill=%22none%22 stroke=%22%23d3adff%22 stroke-width=%2210%22 stroke-linecap=%22round%22/%3E%3Ctext x=%22100%22 y=%22183%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2213%22 letter-spacing=%223%22 fill=%22white%22%3EAVELI%3C/text%3E%3C/svg%3E" alt="Aveli logo"><span>AVELI</span></a>
 <nav class="navlinks" id="navlinks" aria-label="Main navigation">
-<a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login" data-guest-only>Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#welcome" data-page="welcome" data-auth-only hidden>My Aveli</a><a href="#profile" data-page="profile" data-auth-only hidden>My profile</a><a href="#feed" data-page="feed" data-auth-only hidden>Feed</a><a href="#groups" data-page="groups" data-auth-only hidden>Groups</a><a href="#events" data-page="events" data-auth-only hidden>Events</a><a href="#photos" data-page="photos" data-auth-only hidden>Photos</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages<span class="badge" id="navBadge" hidden></span></a><a href="#admin" data-page="admin" data-admin-only hidden>Admin</a><button type="button" class="themeBtn" id="themeBtn" aria-label="Switch to dark mode">🌙</button><button class="btn outline" id="signOutBtn" data-signout type="button" data-auth-only hidden>Log out</button>
+<a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login" data-guest-only>Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#welcome" data-page="welcome" data-auth-only hidden>My Aveli</a><a href="#profile" data-page="profile" data-auth-only hidden>My profile</a><a href="#feed" data-page="feed" data-auth-only hidden>Feed</a><a href="#groups" data-page="groups" data-auth-only hidden>Groups</a><a href="#events" data-page="events" data-auth-only hidden>Events</a><a href="#leaderboard" data-page="leaderboard" data-auth-only hidden>Leaderboard</a><a href="#photos" data-page="photos" data-auth-only hidden>Photos</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages<span class="badge" id="navBadge" hidden></span></a><a href="#admin" data-page="admin" data-admin-only hidden>Admin</a><button type="button" class="themeBtn" id="themeBtn" aria-label="Switch to dark mode">🌙</button><button class="btn outline" id="signOutBtn" data-signout type="button" data-auth-only hidden>Log out</button>
 </nav><button class="hamb" id="hamb" aria-expanded="false" aria-controls="navlinks">Menu</button></div></header>
 <main>
 <div class="page active" id="home">
@@ -232,6 +233,18 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 <p><button class="btn" type="submit">Save profile</button></p><div id="profileStatus" role="status" aria-live="polite"></div></form></div>
 </div></section></div>
 
+<div class="page" id="leaderboard"><div class="pageTop"><div class="wrap"><div class="kicker">Play and win</div><h2>Leaderboard</h2><p>Play tic-tac-toe in your chats to win coins and climb the weekly board. Coins are just for fun. They have no cash value and cannot be bought.</p></div></div><section class="section"><div class="wrap" style="max-width:760px">
+<div id="lbGate" class="panel" hidden><h3>The leaderboard opens after approval</h3><p class="muted" id="lbGateText"></p><p><a class="btn" href="#profile" data-page="profile">Go to my profile</a></p></div>
+<div id="lbMain" hidden>
+<div id="lbWinner" hidden></div>
+<div class="dbStats" style="grid-template-columns:1fr 1fr"><div class="dbStat"><b id="lbCoins">–</b><span>🪙 My coins</span></div><div class="dbStat"><b id="lbPts">–</b><span>Points this week</span></div></div>
+<p><button type="button" class="btn" id="lbDaily">Claim daily bonus</button></p>
+<div class="panel" style="margin-bottom:16px"><h3 style="margin-top:0">Earn more coins</h3><p class="small muted">Each tic-tac-toe game costs 10 coins from each player. The winner takes 20. Draws return your coins. Finish these tasks for free coins:</p><div id="lbTasks" class="clist"></div></div>
+<div class="tabs" role="tablist"><button type="button" class="tab active" id="lbTab_week" role="tab">This week</button><button type="button" class="tab" id="lbTab_last_week" role="tab">Last week</button><button type="button" class="tab" id="lbTab_coins" role="tab">Richest</button></div>
+<div id="lbList" class="clist" style="margin-top:12px"></div>
+<p class="small muted" style="margin-top:14px">Win = 3 points, draw = 1 point. Only the first 3 games between the same two members each week count for points. The week starts on Monday.</p>
+</div><p id="lbStatus" class="small" role="status" aria-live="polite"></p>
+</div></section></div>
 <div class="page" id="events"><div class="pageTop"><div class="wrap"><div class="kicker">Events</div><h2>Meet up, online or in person.</h2><p>Join a hangout or host your own. For first meetings, choose a public place and tell a friend.</p></div></div><section class="section"><div class="wrap" style="max-width:760px">
 <div id="evGate" class="panel" hidden><h3>Events open after approval</h3><p class="muted" id="evGateText"></p><p><a class="btn" href="#profile" data-page="profile">Go to my profile</a></p></div>
 <p><button type="button" class="btn" id="evNew" hidden>+ Create an event</button></p>
@@ -376,7 +389,7 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 <footer><div class="wrap foot"><strong>AVELI</strong><span>LOVE • FRIENDSHIP • CONNECTIONS</span><span><a href="#contact" data-page="contact">Contact</a> · <a href="#legal" data-page="legal">Policies</a> · <a href="#safety" data-page="safety">Safety</a></span><a href="#home" data-page="home">Back to top ↑</a></div></footer>
 <script>
 const pages=[...document.querySelectorAll('.page')];
-const authPages=['messages','welcome','profile','photos','member','admin','feed','groups','events'];
+const authPages=['messages','welcome','profile','photos','member','admin','feed','groups','events','leaderboard'];
 let signedIn=false,appReady=false,currentUser=null,myProfile=null,myStatus='none',cameraStream=null,selfieBlob=null,discoverList=[],myHasDob=false,connMap={},connList=[],openChat=null,chatTimer=null,chatSig='',pendingOpenId=null,pendingTab=null,viewUserId=null,replyTo=null,isAdmin=false;
 function currentId(){const h=location.hash.slice(1);return h.split('&')[0].split('?')[0]}
 function showPage(id){
@@ -397,6 +410,7 @@ function showPage(id){
     if(id==='welcome')loadDashboard();
     if(id==='groups')loadGroups();
     if(id==='events')loadEvents();
+    if(id==='leaderboard')loadLeaderboard();
     if(id==='admin')loadAdmin();
     if(id==='member')loadMember();
     if(id==='profile')loadMyProfile();
@@ -2375,7 +2389,7 @@ async function openGameMenu(){
   const h=document.createElement('h3');h.style.marginTop='0';h.textContent='Games with '+(c.other_name||'this member');box.appendChild(h);
   const p=document.createElement('p');p.className='small muted';p.textContent='No winners in the question games, they are just something fun to talk about.';box.appendChild(p);
   const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
-  [['thisorthat','This or That'],['compat','Compatibility test'],['tictactoe','Tic-tac-toe']].forEach(([k,l])=>{
+  [['thisorthat','This or That'],['compat','Compatibility test'],['tictactoe','Tic-tac-toe (10 🪙 each)']].forEach(([k,l])=>{
     const b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=l;
     b.addEventListener('click',async()=>{
       const r=await aveliSupabase.rpc('start_game',{p_connection:c.id,p_kind:k});
@@ -2414,8 +2428,8 @@ async function renderGame(){
   if(g.kind==='tictactoe'){
     const s=g.state,b=s.board,me=g.me;
     const myMark=s.x===me?'X':'O';
-    if(s.winner)say(s.winner==='draw'?'It is a draw!':(s.winner===me?'You won! 🎉':other+' won this one.'));
-    else say(s.turn===me?'Your turn ('+myMark+')':'Waiting for '+other+'…','small');
+    if(s.winner)say(s.winner==='draw'?'It is a draw! Your 10 coins are back.':s.winner==='cancelled'?'Game cancelled. Coins refunded.':(s.winner===me?'You won! 🎉 +20 coins':other+' won this one. Better luck next time!'));
+    else say((s.turn===me?'Your turn ('+myMark+')':'Waiting for '+other+'…')+' · prize: 20 🪙','small');
     const grid=document.createElement('div');grid.style.cssText='display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin:8px 0';
     for(let i=0;i<9;i++){
       const c=document.createElement('button');c.type='button';c.className='tttCell';c.setAttribute('aria-label','Square '+(i+1));
@@ -2425,7 +2439,7 @@ async function renderGame(){
       grid.appendChild(c);
     }
     body.appendChild(grid);
-    if(g.status==='active'){const e=document.createElement('button');e.type='button';e.className='btn outline sm';e.textContent='End game';e.addEventListener('click',async()=>{await aveliSupabase.rpc('game_end',{p_session:id});openGameMenu()});body.appendChild(e)}
+    if(g.status==='active'){const e=document.createElement('button');e.type='button';e.className='btn outline sm';e.textContent='Leave game';e.title='Leaving after the first move loses your coins';e.addEventListener('click',async()=>{if(Object.keys(s).length&&s.board!=='---------'&&!confirm('If you leave now, '+other+' wins the 20 coins. Leave?'))return;await aveliSupabase.rpc('game_end',{p_session:id});openGameMenu()});body.appendChild(e)}
     else{const n=document.createElement('button');n.type='button';n.className='btn sm';n.textContent='Play again';n.addEventListener('click',async()=>{const x=await aveliSupabase.rpc('start_game',{p_connection:openChat.id,p_kind:'tictactoe'});if(!x.error)openGame(x.data)});body.appendChild(n)}
     return;
   }
@@ -2578,5 +2592,73 @@ async function loadMeter(){
   byId('dbMeterPct').textContent=pct+'% complete';byId('dbMeterBar').style.width=pct+'%';
   const todo=items.find(x=>!x[1]);const a=byId('dbMeterNext');a.textContent=todo[0]+' →';a.dataset.page=todo[2];a.setAttribute('href','#'+todo[2]);
 }
+
+/* ===== Stage 20: coins + leaderboard ===== */
+let lbScope='week';
+async function loadLeaderboard(){
+  const st=byId('lbStatus'),gate=byId('lbGate');
+  if(!signedIn||!aveliSupabase||!currentUser)return;
+  st.textContent='Loading…';
+  await refreshMyState();
+  if(myStatus!=='approved'||!myHasDob){
+    byId('lbGateText').textContent=myStatus==='suspended'?'Your account is suspended.':'The leaderboard opens once your selfie check is approved and your date of birth is saved.';
+    gate.hidden=false;byId('lbMain').hidden=true;st.textContent='';return;
+  }
+  gate.hidden=true;byId('lbMain').hidden=false;
+  const [w,t,lw]=await Promise.all([aveliSupabase.rpc('my_wallet'),aveliSupabase.rpc('my_tasks'),aveliSupabase.rpc('leaderboard',{p_scope:'last_week'})]);
+  const wal=(!w.error&&w.data&&w.data[0])||{coins:0,daily_ready:false,week_points:0};
+  byId('lbCoins').textContent=wal.coins;byId('lbPts').textContent=wal.week_points;
+  const d=byId('lbDaily');d.disabled=!wal.daily_ready;d.textContent=wal.daily_ready?'Claim daily bonus (+10 🪙)':'Daily bonus claimed ✓';
+  // tasks
+  const tl=byId('lbTasks');tl.replaceChildren();
+  ((!t.error&&t.data)||[]).forEach(x=>{
+    const row=document.createElement('div');row.className='crow';
+    const i=document.createElement('div');i.className='cinfo';i.textContent=x.label+'  (+'+x.reward+' 🪙)';
+    row.appendChild(i);
+    const b=document.createElement('button');b.type='button';b.className='btn sm'+(x.claimed?' outline':'');
+    b.textContent=x.claimed?'Claimed ✓':(x.done?'Claim':'Not done yet');b.disabled=x.claimed||!x.done;
+    b.addEventListener('click',async()=>{const q=await aveliSupabase.rpc('claim_task',{p_task:x.task});if(q.error){st.textContent=q.error.message;return}loadLeaderboard()});
+    row.appendChild(b);tl.appendChild(row);
+  });
+  // last week winner
+  const box=byId('lbWinner');box.replaceChildren();
+  const win=(!lw.error&&lw.data&&lw.data[0]&&lw.data[0].score>=3)?lw.data[0]:null;
+  if(win){
+    const u=await signedMap('profile-photos',[win.photo_path]);
+    const c=document.createElement('div');c.className='lbWinner';
+    const pic=avatarEl(u[win.photo_path]||null,win.display_name,'lbWinImg');
+    const tx=document.createElement('div');
+    const k=document.createElement('div');k.className='kicker';k.style.margin='0';k.textContent='🏆 Winner of last week';
+    const n=document.createElement('h3');n.style.margin='2px 0';n.textContent=win.display_name;
+    const s=document.createElement('p');s.className='small muted';s.style.margin='0';s.textContent=win.score+' points · '+win.wins+(win.wins===1?' win':' wins');
+    tx.appendChild(k);tx.appendChild(n);tx.appendChild(s);c.appendChild(pic);c.appendChild(tx);
+    c.style.cursor='pointer';c.addEventListener('click',()=>{if(win.user_id!==currentUser.id)openMember(win.user_id)});
+    box.appendChild(c);box.hidden=false;
+  }else{box.hidden=true}
+  st.textContent='';
+  loadLbList();
+}
+async function loadLbList(){
+  const list=byId('lbList');list.replaceChildren();
+  ['week','last_week','coins'].forEach(k=>{const b=byId('lbTab_'+k);b.classList.toggle('active',k===lbScope);b.setAttribute('aria-selected',String(k===lbScope))});
+  const r=await aveliSupabase.rpc('leaderboard',{p_scope:lbScope});
+  if(r.error){list.textContent=r.error.message;return}
+  const rows=r.data||[];
+  if(!rows.length){const p=document.createElement('p');p.className='small muted';p.textContent=lbScope==='coins'?'No players yet.':'No games finished yet. Play tic-tac-toe in a chat to get on the board!';list.appendChild(p);return}
+  const urls=await signedMap('profile-photos',rows.map(x=>x.photo_path));
+  rows.forEach(x=>{
+    const row=document.createElement('div');row.className='crow';row.style.cursor='pointer';
+    const rk=document.createElement('strong');rk.style.cssText='width:30px;text-align:center';rk.textContent=x.rank===1?'🥇':x.rank===2?'🥈':x.rank===3?'🥉':String(x.rank);
+    row.appendChild(rk);row.appendChild(avatarEl(urls[x.photo_path]||null,x.display_name,'mini'));
+    const i=document.createElement('div');i.className='cinfo';
+    const n=document.createElement('strong');n.textContent=x.display_name+(x.user_id===currentUser.id?' (you)':'');i.appendChild(n);
+    const s=document.createElement('div');s.className='small muted';s.textContent=lbScope==='coins'?x.score+' 🪙':x.score+' points · '+x.wins+(x.wins===1?' win':' wins');i.appendChild(s);
+    row.appendChild(i);
+    row.addEventListener('click',()=>{if(x.user_id!==currentUser.id)openMember(x.user_id)});
+    list.appendChild(row);
+  });
+}
+['week','last_week','coins'].forEach(k=>{byId('lbTab_'+k).addEventListener('click',()=>{lbScope=k;loadLbList()})});
+byId('lbDaily').addEventListener('click',async()=>{const q=await aveliSupabase.rpc('claim_daily');if(q.error){byId('lbStatus').textContent=q.error.message;return}loadLeaderboard()});
 </script>
 </body></html>
