@@ -63,6 +63,8 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 .a11yRow{display:block;margin:10px 0}
 html.tx-lg{font-size:118%}html.tx-xl{font-size:135%}
 .gamePanel{margin:10px 0;padding:14px}.chatHead{flex-wrap:wrap}.chatBtns{flex-wrap:wrap}#chatGames,.chatBtns .btn{padding:6px 12px;font-size:.8rem}.tttCell{width:64px;height:64px;font-size:1.8rem;font-weight:800;border:2px solid var(--purple);border-radius:14px;background:#fff;color:var(--purple);cursor:pointer}.tttCell:disabled{opacity:.7;cursor:default}html.dark .tttCell{background:#261a39;color:#d6bcff}
+.themeRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.themeDot{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+#chatView.themed .chatHead{background:var(--chatc);border-radius:16px;padding:10px;color:#fff}#chatView.themed .chatHead strong,#chatView.themed .chatHead small{color:#fff!important}#chatView.themed .bubble.me{background:var(--chatc);color:#fff}#chatView.themed .bubble.me *{color:#fff}#chatView.themed #chatSend{background:var(--chatc)}
 /*s15*/
 .dbBanner{display:flex;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#f3eaff,#ffe9ee);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:16px}
 .dbStats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.dbStat{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 6px;text-decoration:none;box-shadow:0 8px 22px #3a156a10}.dbStat b{font-size:1.9rem;color:var(--purple)}.dbStat span{font-size:.8rem;color:var(--muted);text-align:center}
@@ -150,7 +152,8 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 <div id="reqPane" hidden><h3>Received</h3><div id="reqIn" class="clist"></div><p id="reqInEmpty" class="muted" hidden>No requests waiting for you.</p><h3>Sent</h3><div id="reqOut" class="clist"></div><p id="reqOutEmpty" class="muted" hidden>You have no requests waiting for an answer.</p></div>
 </div>
 <div id="chatView" class="panel" hidden>
-<div class="chatHead"><button type="button" class="btn outline" id="chatBack" style="color:var(--purple)">&larr; Back</button><span class="chatWho"><strong id="chatName"></strong><small id="chatActive" class="small" style="display:block;color:#1f7a3d"></small></span><span class="chatBtns"><button type="button" class="btn outline small" id="chatGames">🎮 Games</button><button type="button" class="btn outline small" id="chatEnd" style="color:#a02323">End chat</button><button type="button" class="btn outline small" id="chatBlock" style="color:#a02323">Block</button></span></div>
+<div class="chatHead"><button type="button" class="btn outline" id="chatBack" style="color:var(--purple)">&larr; Back</button><span class="chatWho"><strong id="chatName"></strong><small id="chatActive" class="small" style="display:block;color:#1f7a3d"></small></span><span class="chatBtns"><button type="button" class="btn outline small" id="chatTheme" aria-label="Chat colour">🎨</button><button type="button" class="btn outline small" id="chatGames">🎮 Games</button><button type="button" class="btn outline small" id="chatEnd" style="color:#a02323">End chat</button><button type="button" class="btn outline small" id="chatBlock" style="color:#a02323">Block</button></span></div>
+<div id="themeRow" class="themeRow" hidden></div>
 <div id="gamePanel" class="panel gamePanel" hidden></div>
 <div id="chatLog" class="chatLog" aria-live="polite"></div>
 <div id="replyBar" class="replyBar" hidden><span id="replyText"></span><button type="button" class="btn outline sm" id="replyCancel" style="color:var(--purple)">Cancel</button></div>
@@ -209,6 +212,8 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 <div class="field"><label for="pfName">Display name</label><input id="pfName" maxlength="50" required></div>
 <div class="field"><label for="pfGoal">What are you looking for?</label><select id="pfGoal"><option>Friendship</option><option>Romantic relationship</option><option>Both friendship and relationships</option><option>Community and conversation</option></select></div>
 <div class="field"><label for="pfCountry">Country</label><input id="pfCountry" maxlength="60"></div>
+<div class="field"><label for="pfCity">City</label><input id="pfCity" maxlength="60"></div>
+<div class="field"><label for="pfMarital">Marital status</label><select id="pfMarital"><option value="">Choose one</option><option>Single (never married)</option><option>Divorced</option><option>Widowed</option><option>Separated</option><option>Prefer not to say</option></select></div>
 <div class="field"><label for="pfGender">Gender</label><select id="pfGender"><option value="">Choose one</option><option>Male</option><option>Female</option></select></div>
 <div class="field"><label for="pfSeek">I am interested in</label><select id="pfSeek"><option value="">Choose one</option><option>Men</option><option>Women</option><option>Everyone</option></select></div>
 <div class="field"><label for="pfAgeMin">Ages I am interested in</label><div class="ageRange"><select id="pfAgeMin" aria-label="From age"></select><span>to</span><select id="pfAgeMax" aria-label="To age"></select></div></div>
@@ -650,7 +655,7 @@ async function loadMyProfile(){
   if(!signedIn||!aveliSupabase||!currentUser)return;
   st.textContent='Loading your profile…';
   const {data,error}=await aveliSupabase.from('profiles')
-    .select('display_name,bio,connection_goal,country,photo_path,is_visible,verification_status,gender,has_birthdate,seeking_gender,seeking_age_min,seeking_age_max,interests,prompts')
+    .select('display_name,bio,connection_goal,country,city,marital_status,photo_path,is_visible,verification_status,gender,has_birthdate,seeking_gender,seeking_age_min,seeking_age_max,interests,prompts')
     .eq('user_id',currentUser.id).maybeSingle();
   if(error){st.textContent='We could not load your profile: '+error.message;return}
   myProfile=data||{};
@@ -660,6 +665,7 @@ async function loadMyProfile(){
   const goal=myProfile.connection_goal||meta.connection_goal||'Friendship';
   const sel=byId('pfGoal');sel.value=[...sel.options].some(o=>o.value===goal)?goal:'Friendship';
   byId('pfCountry').value=myProfile.country||meta.country||'';
+  byId('pfCity').value=myProfile.city||'';byId('pfMarital').value=myProfile.marital_status||'';
   byId('pfBio').value=myProfile.bio||'';
   byId('pfVisible').checked=!!myProfile.is_visible;
   byId('pfPhoto').value='';
@@ -730,6 +736,8 @@ byId('profileForm').addEventListener('submit',async e=>{
       bio:byId('pfBio').value.trim().slice(0,300)||null,
       connection_goal:byId('pfGoal').value,
       country:byId('pfCountry').value.trim().slice(0,60)||null,
+      city:byId('pfCity').value.trim().slice(0,60)||null,
+      marital_status:byId('pfMarital').value||null,
       photo_path,
       gender:byId('pfGender').value||null,
       seeking_gender:byId('pfSeek').value||null,
@@ -1112,7 +1120,7 @@ async function loadMember(){
   }
   await loadConnections();
   const pr=await aveliSupabase.from('profiles')
-    .select('user_id,display_name,bio,connection_goal,country,photo_path,gender,seeking_gender,seeking_age_min,seeking_age_max,interests,prompts')
+    .select('user_id,display_name,bio,connection_goal,country,city,marital_status,photo_path,gender,seeking_gender,seeking_age_min,seeking_age_max,interests,prompts')
     .eq('user_id',uid).maybeSingle();
   if(pr.error||!pr.data){st.textContent='This member is not available.';return}
   const m=pr.data;
@@ -1126,11 +1134,16 @@ async function loadMember(){
   const h=document.createElement('h3');h.textContent=m.display_name+(det.age?', '+det.age:'');
   const chips=document.createElement('div');chips.className='chips';
   [m.gender,m.connection_goal,m.country,...(det.disabilities||[])].filter(Boolean).forEach(t=>{const c=document.createElement('span');c.className='chip';c.textContent=t;chips.appendChild(c)});
-  let jd=null;try{const tr=await aveliSupabase.rpc('member_trust',{p_ids:[uid]});if(!tr.error&&tr.data&&tr.data[0])jd=tr.data[0].joined_days}catch(e){}
+  let jd=null,tinfo={};try{const tr=await aveliSupabase.rpc('member_trust',{p_ids:[uid]});if(!tr.error&&tr.data&&tr.data[0]){tinfo=tr.data[0];jd=tinfo.joined_days}}catch(e){}
   meta.appendChild(h);meta.appendChild(trustBadges(jd));meta.appendChild(chips);top.appendChild(pic);top.appendChild(meta);body.appendChild(top);
   const dl=document.createElement('dl');dl.className='ovList';
   const add=(k,v)=>{const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;dl.appendChild(dt);dl.appendChild(dd)};
   add('About',m.bio||'Nothing written yet.');
+  if(tinfo.joined_on)add('Registered',new Date(tinfo.joined_on).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}));
+  if(m.country)add('Country',m.country);
+  if(m.city)add('City',m.city);
+  if(m.marital_status)add('Marital status',m.marital_status);
+  if(typeof tinfo.views==='number')add('Profile views',String(tinfo.views));
   add('Interested in',seekText(m));
   if((m.interests||[]).length)add('Interests',m.interests.join(', '));
   body.appendChild(dl);
@@ -1318,7 +1331,7 @@ function stopChatPoll(){
 }
 function openChatWith(c){
   stopChatPoll();
-  openChat=c;lastMarked=null;
+  openChat=c;lastMarked=null;applyChatTheme();byId('themeRow').hidden=true;
   byId('chatName').textContent=c.other_name||'Member';byId('chatActive').textContent='';showChatActivity(c);
   byId('msgLists').hidden=true;byId('chatView').hidden=false;
   byId('chatLog').replaceChildren();byId('chatStatus').textContent='';byId('chatInput').value='';clearReply();
@@ -2428,5 +2441,30 @@ async function renderGame(){
   }
 }
 byId('chatGames').addEventListener('click',()=>{const p=byId('gamePanel');if(!p.hidden){p.hidden=true;stopGamePoll()}else openGameMenu()});
+
+/* ===== Stage 17: chat colour themes ===== */
+const CHAT_THEMES={Purple:'#6c2bd9',Blue:'#2f6fed',Coral:'#d92f55',Green:'#16875a',Orange:'#d9660b',Teal:'#0f8b9c'};
+function applyChatTheme(){
+  const v=byId('chatView');if(!v||!openChat)return;
+  let c=null;try{c=localStorage.getItem('aveliChatTheme_'+openChat.id)}catch(e){}
+  if(c&&/^#[0-9a-f]{6}$/i.test(c)){v.style.setProperty('--chatc',c);v.classList.add('themed')}
+  else{v.style.removeProperty('--chatc');v.classList.remove('themed')}
+}
+(function(){
+  const b=byId('chatTheme');if(!b)return;
+  b.addEventListener('click',()=>{
+    const box=byId('themeRow');
+    if(!box.hidden){box.hidden=true;return}
+    box.replaceChildren();
+    Object.entries(CHAT_THEMES).forEach(([n,c])=>{
+      const s=document.createElement('button');s.type='button';s.className='themeDot';s.style.background=c;s.setAttribute('aria-label',n+' chat colour');
+      s.addEventListener('click',()=>{try{localStorage.setItem('aveliChatTheme_'+openChat.id,c)}catch(e){}applyChatTheme();box.hidden=true});
+      box.appendChild(s);
+    });
+    const r=document.createElement('button');r.type='button';r.className='btn outline sm';r.textContent='Reset';
+    r.addEventListener('click',()=>{try{localStorage.removeItem('aveliChatTheme_'+openChat.id)}catch(e){}applyChatTheme();box.hidden=true});
+    box.appendChild(r);box.hidden=false;
+  });
+})();
 </script>
 </body></html>
