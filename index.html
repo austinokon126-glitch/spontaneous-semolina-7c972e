@@ -62,6 +62,7 @@ footer{background:#140b20;color:#d8cbe5;padding:28px 0;margin-top:0}.foot{displa
 .postText{padding:4px 16px 8px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.02rem}#postBody{width:100%;padding:12px;border:1px solid #d8cfe1;border-radius:12px;font:inherit}.bubble{-webkit-touch-callout:none}.btns .btn{margin:2px 0}.emojiRow{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}.emo{border:1px solid var(--line);background:#fff;border-radius:10px;font-size:1.2rem;padding:4px 8px;cursor:pointer}.seen{font-size:.72rem;opacity:.85;text-align:right;margin:-3px 4px 4px;align-self:flex-end}.chatWho{flex:1;min-width:0}.legalDoc{margin:20px 0}.legalDoc h4{margin:16px 0 4px}.legalDoc li{margin:4px 0}.a11yBtn{position:fixed;left:12px;bottom:12px;z-index:40;width:48px;height:48px;border-radius:50%;border:2px solid var(--purple);background:#fff;color:var(--purple);font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 4px 14px rgba(33,16,51,.25)}
 .a11yRow{display:block;margin:10px 0}
 html.tx-lg{font-size:118%}html.tx-xl{font-size:135%}
+.gamePanel{margin:10px 0;padding:14px}.chatHead{flex-wrap:wrap}.chatBtns{flex-wrap:wrap}#chatGames,.chatBtns .btn{padding:6px 12px;font-size:.8rem}.tttCell{width:64px;height:64px;font-size:1.8rem;font-weight:800;border:2px solid var(--purple);border-radius:14px;background:#fff;color:var(--purple);cursor:pointer}.tttCell:disabled{opacity:.7;cursor:default}html.dark .tttCell{background:#261a39;color:#d6bcff}
 /*s15*/
 .dbBanner{display:flex;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#f3eaff,#ffe9ee);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:16px}
 .dbStats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.dbStat{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 6px;text-decoration:none;box-shadow:0 8px 22px #3a156a10}.dbStat b{font-size:1.9rem;color:var(--purple)}.dbStat span{font-size:.8rem;color:var(--muted);text-align:center}
@@ -149,7 +150,8 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 <div id="reqPane" hidden><h3>Received</h3><div id="reqIn" class="clist"></div><p id="reqInEmpty" class="muted" hidden>No requests waiting for you.</p><h3>Sent</h3><div id="reqOut" class="clist"></div><p id="reqOutEmpty" class="muted" hidden>You have no requests waiting for an answer.</p></div>
 </div>
 <div id="chatView" class="panel" hidden>
-<div class="chatHead"><button type="button" class="btn outline" id="chatBack" style="color:var(--purple)">&larr; Back</button><span class="chatWho"><strong id="chatName"></strong><small id="chatActive" class="small" style="display:block;color:#1f7a3d"></small></span><span class="chatBtns"><button type="button" class="btn outline small" id="chatEnd" style="color:#a02323">End chat</button><button type="button" class="btn outline small" id="chatBlock" style="color:#a02323">Block</button></span></div>
+<div class="chatHead"><button type="button" class="btn outline" id="chatBack" style="color:var(--purple)">&larr; Back</button><span class="chatWho"><strong id="chatName"></strong><small id="chatActive" class="small" style="display:block;color:#1f7a3d"></small></span><span class="chatBtns"><button type="button" class="btn outline small" id="chatGames">🎮 Games</button><button type="button" class="btn outline small" id="chatEnd" style="color:#a02323">End chat</button><button type="button" class="btn outline small" id="chatBlock" style="color:#a02323">Block</button></span></div>
+<div id="gamePanel" class="panel gamePanel" hidden></div>
 <div id="chatLog" class="chatLog" aria-live="polite"></div>
 <div id="replyBar" class="replyBar" hidden><span id="replyText"></span><button type="button" class="btn outline sm" id="replyCancel" style="color:var(--purple)">Cancel</button></div>
 <div id="chatTip" class="notice tip" hidden><span><strong>Stay safe:</strong> never send money or share passwords. Meet in a public place and tell a friend where you are going.</span><button type="button" class="btn outline small" id="chatTipClose" style="color:var(--purple)">Got it</button></div>
@@ -1310,6 +1312,7 @@ async function loadMessages(){
   }
 }
 function stopChatPoll(){
+  try{const gp=byId('gamePanel');if(gp)gp.hidden=true;stopGamePoll()}catch(e){}
   if(chatTimer){clearInterval(chatTimer);chatTimer=null}
   openChat=null;chatSig='';
 }
@@ -2317,5 +2320,113 @@ async function loadDashboard(){
     a.addEventListener('click',()=>openMember(r.user_id));rg.appendChild(a);
   });
 }
+
+/* ===== Stage 16: chat games ===== */
+const GAME_TOT=[['Beach','Mountains'],['Coffee','Tea'],['Movies at home','Cinema'],['Early bird','Night owl'],['Cooking','Eating out'],['Music','Podcasts'],['City life','Countryside'],['Texting','Calling'],['Adventure','Relaxing'],['Sweet food','Savoury food']];
+const GAME_CMP=[
+ ['A perfect weekend is…',['Staying in','A day trip','Time with friends','Learning something new']],
+ ['When I am stressed I…',['Talk it out','Go for a walk','Listen to music','Need quiet time']],
+ ['My ideal first date is…',['Coffee and a chat','A meal','An outdoor walk','An online chat first']],
+ ['I show care by…',['Kind words','Helping out','Small gifts','Spending time']],
+ ['Money for me is…',['Save carefully','Enjoy it now','Balance of both','Not a big worry']],
+ ['Family in my life is…',['Very central','Important','Balanced with friends','Fairly independent']],
+ ['In a disagreement I…',['Talk straight away','Cool off first','Write it down','Look for a compromise']],
+ ['My daily rhythm is…',['Very planned','Mostly planned','Go with the flow','Different every day']],
+ ['Faith or values guide me…',['A lot','Somewhat','A little','I keep it private']],
+ ['I want to meet someone who…',['Makes me laugh','Is calm and kind','Is ambitious','Is adventurous']],
+ ['Messaging style: I prefer…',['Daily chats','A few times a week','Long messages','Voice or calls']],
+ ['Five years from now I see…',['A partner','Great friends','Career growth','Still figuring it out']]];
+let curGame=null,gameTimer=null;
+function stopGamePoll(){if(gameTimer){clearInterval(gameTimer);gameTimer=null}curGame=null}
+async function openGameMenu(){
+  const c=openChat;if(!c)return;stopGamePoll();
+  const box=byId('gamePanel');box.hidden=false;box.replaceChildren();
+  const h=document.createElement('h3');h.style.marginTop='0';h.textContent='Games with '+(c.other_name||'this member');box.appendChild(h);
+  const p=document.createElement('p');p.className='small muted';p.textContent='No winners in the question games, they are just something fun to talk about.';box.appendChild(p);
+  const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+  [['thisorthat','This or That'],['compat','Compatibility test'],['tictactoe','Tic-tac-toe']].forEach(([k,l])=>{
+    const b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent=l;
+    b.addEventListener('click',async()=>{
+      const r=await aveliSupabase.rpc('start_game',{p_connection:c.id,p_kind:k});
+      if(r.error){byId('chatStatus').textContent=r.error.message;return}
+      openGame(r.data);
+    });row.appendChild(b);
+  });
+  const cl=document.createElement('button');cl.type='button';cl.className='btn outline sm';cl.textContent='Close';cl.addEventListener('click',()=>{box.hidden=true;stopGamePoll()});row.appendChild(cl);
+  box.appendChild(row);
+  const l=await aveliSupabase.rpc('game_list',{p_connection:c.id});
+  const rows=(!l.error&&Array.isArray(l.data))?l.data.filter(x=>x.status==='active'):[];
+  if(rows.length){
+    const t=document.createElement('p');t.className='small';t.style.marginTop='12px';t.textContent='In progress:';box.appendChild(t);
+    rows.forEach(g=>{const b=document.createElement('button');b.type='button';b.className='btn outline sm';b.style.marginRight='6px';b.textContent='Continue '+({thisorthat:'This or That',compat:'Compatibility test',tictactoe:'Tic-tac-toe'})[g.kind];b.addEventListener('click',()=>openGame(g.id));box.appendChild(b)});
+  }
+}
+async function openGame(id){
+  curGame=id;if(gameTimer)clearInterval(gameTimer);
+  await renderGame();
+  gameTimer=setInterval(()=>{if(!document.hidden&&curGame===id)renderGame()},4000);
+}
+async function renderGame(){
+  const id=curGame;if(!id||!openChat)return;
+  const r=await aveliSupabase.rpc('game_get',{p_session:id});
+  if(curGame!==id)return;
+  const box=byId('gamePanel');
+  if(r.error){byId('chatStatus').textContent=r.error.message;stopGamePoll();box.hidden=true;return}
+  const g=r.data,other=openChat.other_name||'your match';
+  box.replaceChildren();
+  const top=document.createElement('div');top.style.cssText='display:flex;justify-content:space-between;gap:8px;align-items:center';
+  const title=document.createElement('strong');title.textContent=({thisorthat:'This or That',compat:'Compatibility test',tictactoe:'Tic-tac-toe'})[g.kind];top.appendChild(title);
+  const bk=document.createElement('button');bk.type='button';bk.className='btn outline sm';bk.textContent='← Games';bk.addEventListener('click',openGameMenu);top.appendChild(bk);
+  box.appendChild(top);
+  const body=document.createElement('div');body.style.marginTop='10px';box.appendChild(body);
+  const say=(t,cls)=>{const p=document.createElement('p');if(cls)p.className=cls;p.textContent=t;body.appendChild(p);return p};
+  if(g.kind==='tictactoe'){
+    const s=g.state,b=s.board,me=g.me;
+    const myMark=s.x===me?'X':'O';
+    if(s.winner)say(s.winner==='draw'?'It is a draw!':(s.winner===me?'You won! 🎉':other+' won this one.'));
+    else say(s.turn===me?'Your turn ('+myMark+')':'Waiting for '+other+'…','small');
+    const grid=document.createElement('div');grid.style.cssText='display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin:8px 0';
+    for(let i=0;i<9;i++){
+      const c=document.createElement('button');c.type='button';c.className='tttCell';c.setAttribute('aria-label','Square '+(i+1));
+      c.textContent=b[i]==='-'?'':b[i];
+      c.disabled=!!s.winner||b[i]!=='-'||s.turn!==me||g.status!=='active';
+      c.addEventListener('click',async()=>{const m=await aveliSupabase.rpc('ttt_move',{p_session:id,p_cell:i});if(m.error){byId('chatStatus').textContent=m.error.message}renderGame()});
+      grid.appendChild(c);
+    }
+    body.appendChild(grid);
+    if(g.status==='active'){const e=document.createElement('button');e.type='button';e.className='btn outline sm';e.textContent='End game';e.addEventListener('click',async()=>{await aveliSupabase.rpc('game_end',{p_session:id});openGameMenu()});body.appendChild(e)}
+    else{const n=document.createElement('button');n.type='button';n.className='btn sm';n.textContent='Play again';n.addEventListener('click',async()=>{const x=await aveliSupabase.rpc('start_game',{p_connection:openChat.id,p_kind:'tictactoe'});if(!x.error)openGame(x.data)});body.appendChild(n)}
+    return;
+  }
+  const Q=g.kind==='thisorthat'?GAME_TOT.map((o,i)=>['Which do you prefer?',o]):GAME_CMP;
+  const N=Q.length,mine={};g.my.forEach(a=>{mine[a.q]=a.c});
+  const next=Q.findIndex((_,i)=>mine[i]===undefined);
+  if(next>=0){
+    say('Question '+(next+1)+' of '+N,'small muted');
+    const q=document.createElement('p');q.style.fontWeight='700';q.textContent=Q[next][0];body.appendChild(q);
+    Q[next][1].forEach((o,ci)=>{
+      const b=document.createElement('button');b.type='button';b.className='btn outline';b.style.cssText='display:block;width:100%;margin-bottom:8px';b.textContent=o;
+      b.addEventListener('click',async()=>{const a=await aveliSupabase.rpc('game_answer',{p_session:id,p_q:next,p_choice:ci});if(a.error){byId('chatStatus').textContent=a.error.message;return}renderGame()});
+      body.appendChild(b);
+    });
+  }else if(!g.both_done){
+    say('You are done! Waiting for '+other+' to finish. Your answers stay secret until you have both answered.');
+    const e=document.createElement('button');e.type='button';e.className='btn outline sm';e.textContent='End game';e.addEventListener('click',async()=>{await aveliSupabase.rpc('game_end',{p_session:id});openGameMenu()});body.appendChild(e);
+  }else{
+    const theirs={};g.other.forEach(a=>{theirs[a.q]=a.c});
+    let same=0;const lines=[];
+    Q.forEach((q,i)=>{const m=mine[i]===theirs[i];if(m)same++;lines.push([q,m,q[1][mine[i]],q[1][theirs[i]]])});
+    const pct=Math.round(same*100/N);
+    const big=document.createElement('p');big.style.cssText='font-size:1.6rem;font-weight:800;color:var(--purple);margin:0';big.textContent=pct+'% alike';body.appendChild(big);
+    say('You and '+other+' chose the same on '+same+' of '+N+'. Great things to talk about!','small');
+    lines.forEach(([q,m,a,b])=>{
+      const d=document.createElement('div');d.className='small';d.style.cssText='padding:6px 0;border-top:1px solid var(--line)';
+      d.textContent=(m?'✓ ':'• ')+(g.kind==='compat'?q[0]+' ':'')+(m?'Both: '+a:'You: '+a+' · '+other+': '+b);body.appendChild(d);
+    });
+    const n=document.createElement('button');n.type='button';n.className='btn sm';n.style.marginTop='10px';n.textContent='Play again';n.addEventListener('click',async()=>{const x=await aveliSupabase.rpc('start_game',{p_connection:openChat.id,p_kind:g.kind});if(!x.error)openGame(x.data)});body.appendChild(n);
+    if(gameTimer){clearInterval(gameTimer);gameTimer=null}
+  }
+}
+byId('chatGames').addEventListener('click',()=>{const p=byId('gamePanel');if(!p.hidden){p.hidden=true;stopGamePoll()}else openGameMenu()});
 </script>
 </body></html>
