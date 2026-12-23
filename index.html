@@ -65,6 +65,8 @@ html.tx-lg{font-size:118%}html.tx-xl{font-size:135%}
 .gamePanel{margin:10px 0;padding:14px}.chatHead{flex-wrap:wrap}.chatBtns{flex-wrap:wrap}#chatGames,.chatBtns .btn{padding:6px 12px;font-size:.8rem}.tttCell{width:64px;height:64px;font-size:1.8rem;font-weight:800;border:2px solid var(--purple);border-radius:14px;background:#fff;color:var(--purple);cursor:pointer}.tttCell:disabled{opacity:.7;cursor:default}html.dark .tttCell{background:#261a39;color:#d6bcff}
 .themeRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.themeDot{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
 #chatView.themed .chatHead{background:var(--chatc);border-radius:16px;padding:10px;color:#fff}#chatView.themed .chatHead strong,#chatView.themed .chatHead small{color:#fff!important}#chatView.themed .bubble.me{background:var(--chatc);color:#fff}#chatView.themed .bubble.me *{color:#fff}#chatView.themed #chatSend{background:var(--chatc)}
+.meterTrack{height:10px;background:#e4d8f5;border-radius:99px;margin-top:8px;overflow:hidden}.meterBar{height:100%;background:linear-gradient(90deg,var(--coral),var(--coral2));border-radius:99px}html.dark .meterTrack{background:#3a2d4d}
+.dbMeterBox{background:linear-gradient(135deg,#f3eaff,#ffe9ee);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:16px}.dbMeterBox[hidden]{display:none}html.dark .dbMeterBox{background:linear-gradient(135deg,#2a1d3d,#3a1d2c)}
 /*s15*/
 .dbBanner{display:flex;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#f3eaff,#ffe9ee);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:16px}
 .dbStats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.dbStat{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 6px;text-decoration:none;box-shadow:0 8px 22px #3a156a10}.dbStat b{font-size:1.9rem;color:var(--purple)}.dbStat span{font-size:.8rem;color:var(--muted);text-align:center}
@@ -167,6 +169,7 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 
 <div class="page" id="welcome"><div class="pageTop"><div class="wrap"><div class="kicker">Your space</div><h2>Welcome, <span id="welcomeName">member</span>.</h2><p id="welcomeNote">Here is what is happening on your Aveli today.</p><span id="welcomeEmail" hidden></span></div></div><section class="section"><div class="wrap" style="max-width:860px">
 <div id="dbVerify" class="dbBanner" hidden><div><strong>Get verified</strong><br><span class="small">One live selfie shows everyone your photos are real and earns the green ✓ Verified badge.</span></div><a class="btn small" href="#profile" data-page="profile">Get verified</a></div>
+<div id="dbMeter" class="dbMeterBox" hidden><strong>Your profile is <span id="dbMeterPct"></span></strong><div class="meterTrack"><div id="dbMeterBar" class="meterBar"></div></div><p class="small" style="margin:8px 0 0">Next step: <a id="dbMeterNext" href="#profile" data-page="profile"></a></p></div>
 <div class="dbStats"><a class="dbStat" href="#messages" data-page="messages"><b id="dbMsgs">–</b><span>New messages</span></a><a class="dbStat" href="#profile" data-page="profile"><b id="dbViews">–</b><span>Profile views</span></a><a class="dbStat" href="#profile" data-page="profile"><b id="dbFans">–</b><span>Liked you</span></a><a class="dbStat" href="#profile" data-page="profile"><b id="dbMatches">–</b><span>Matches</span></a></div>
 <div class="dbActions"><a class="card" href="#discover" data-page="discover">🔍 Search matches</a><a class="card" href="#photos" data-page="photos">📷 Photos</a><a class="card" href="#groups" data-page="groups">👥 Groups</a><a class="card" href="#profile" data-page="profile">⚙️ My profile</a></div>
 <div class="panel"><h3 style="margin-top:0">Recent activity</h3><div id="dbRecent"></div></div>
@@ -271,10 +274,11 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 <div id="adminDenied" class="panel" hidden><h3>Not allowed</h3><p class="muted">This page is only for Aveli admins.</p></div>
 <div id="adminMain" hidden>
 <div id="adminCounts" class="adminCounts"></div>
-<div class="tabs" role="tablist"><button type="button" class="tab active" id="adTabRep" role="tab" aria-selected="true">Reports</button><button type="button" class="tab" id="adTabSelfie" role="tab" aria-selected="false">Selfies</button><button type="button" class="tab" id="adTabMem" role="tab" aria-selected="false">Members</button><button type="button" class="tab" id="adTabSup" role="tab" aria-selected="false">Support</button></div>
+<div class="tabs" role="tablist"><button type="button" class="tab active" id="adTabRep" role="tab" aria-selected="true">Reports</button><button type="button" class="tab" id="adTabSelfie" role="tab" aria-selected="false">Selfies</button><button type="button" class="tab" id="adTabMem" role="tab" aria-selected="false">Members</button><button type="button" class="tab" id="adTabSup" role="tab" aria-selected="false">Support</button><button type="button" class="tab" id="adTabGrp" role="tab" aria-selected="false">Groups</button></div>
 <div id="adRep"><div class="field"><label for="adRepStatus">Show</label><select id="adRepStatus"><option value="open">Open reports</option><option value="all">All reports</option><option value="actioned">Actioned</option><option value="dismissed">Dismissed</option></select></div><div id="adRepList"></div></div>
 <div id="adSelfie" hidden><p class="muted">Look at the live selfie and the age the member entered. Approve only if it looks like a real adult. The selfie is deleted after your decision.</p><div id="adSelfieList"></div></div>
 <div id="adSup" hidden><div class="field"><label for="adSupStatus">Show</label><select id="adSupStatus"><option value="open">Open</option><option value="closed">Done</option><option value="all">All</option></select></div><div id="adSupList"></div></div>
+<div id="adGrp" hidden><form id="adGrpForm" class="panel"><div class="field"><label for="adGrpName">New group name</label><input id="adGrpName" maxlength="60" required></div><div class="field"><label for="adGrpDesc">Short description</label><input id="adGrpDesc" maxlength="300"></div><p><button class="btn sm" type="submit">Create group</button></p></form><div id="adGrpList" class="clist"></div></div>
 <div id="adMem" hidden><div class="field"><label for="adMemSearch">Search members by name</label><input id="adMemSearch" placeholder="name"></div><div id="adMemList" class="clist"></div></div>
 <p id="adminStatus" class="small" role="status" aria-live="polite"></p>
 </div></div></section></div>
@@ -1514,7 +1518,7 @@ async function checkAdmin(){
   document.querySelectorAll('[data-admin-only]').forEach(el=>el.hidden=!isAdmin);
 }
 function showAdTab(which){
-  const map={rep:['adTabRep','adRep'],selfie:['adTabSelfie','adSelfie'],mem:['adTabMem','adMem'],sup:['adTabSup','adSup']};
+  const map={rep:['adTabRep','adRep'],selfie:['adTabSelfie','adSelfie'],mem:['adTabMem','adMem'],sup:['adTabSup','adSup'],grp:['adTabGrp','adGrp']};
   Object.keys(map).forEach(k=>{
     const on=k===which;
     byId(map[k][0]).classList.toggle('active',on);byId(map[k][0]).setAttribute('aria-selected',String(on));
@@ -1524,6 +1528,7 @@ function showAdTab(which){
   if(which==='selfie')loadAdminSelfies();
   if(which==='mem')loadAdminMembers();
   if(which==='sup')loadAdminSupport();
+  if(which==='grp')loadAdminGroups();
 }
 byId('adTabRep').addEventListener('click',()=>showAdTab('rep'));
 byId('adTabSelfie').addEventListener('click',()=>showAdTab('selfie'));
@@ -2306,6 +2311,7 @@ async function loadDashboard(){
   if(!signedIn||!aveliSupabase||!currentUser)return;
   await refreshMyState();
   byId('dbVerify').hidden=(myStatus==='approved');
+  loadMeter();
   const R=n=>aveliSupabase.rpc(n);
   const [c,v,lm,mt,lk]=await Promise.all([R('my_counts'),R('my_visitors'),R('who_liked_me'),R('my_matches'),R('my_liked_ids')]);
   const ok=x=>(!x.error&&Array.isArray(x.data))?x.data:[];
@@ -2527,5 +2533,50 @@ async function loadEvents(){
     f.reset();f.hidden=true;loadEvents();
   });
 })();
+
+/* ===== Stage 19: admin groups + profile completeness ===== */
+async function loadAdminGroups(){
+  const box=byId('adGrpList'),st=byId('adminStatus');box.replaceChildren();
+  const r=await aveliSupabase.rpc('list_groups');
+  if(r.error){st.textContent=r.error.message;return}
+  (r.data||[]).forEach(g=>{
+    const row=document.createElement('div');row.className='crow';
+    const i=document.createElement('div');i.className='cinfo';
+    const s=document.createElement('strong');s.textContent=g.name;
+    const d=document.createElement('div');d.className='small muted';d.textContent=(g.description||'')+' · '+g.member_count+' members';
+    i.appendChild(s);i.appendChild(d);row.appendChild(i);
+    const a=document.createElement('div');a.style.cssText='display:flex;gap:6px';
+    const rn=document.createElement('button');rn.type='button';rn.className='btn outline sm';rn.textContent='Rename';
+    rn.addEventListener('click',async()=>{
+      const n=prompt('New group name',g.name);if(!n)return;
+      const x=await aveliSupabase.rpc('admin_save_group',{p_id:g.id,p_name:n,p_description:g.description});
+      if(x.error){st.textContent=x.error.message;return}loadAdminGroups();
+    });
+    const dl=document.createElement('button');dl.type='button';dl.className='btn outline sm';dl.style.color='#a02323';dl.textContent='Delete';
+    dl.addEventListener('click',async()=>{
+      if(!confirm('Delete "'+g.name+'" and all its posts?'))return;
+      const x=await aveliSupabase.rpc('admin_delete_group',{p_id:g.id});
+      if(x.error){st.textContent=x.error.message;return}loadAdminGroups();
+    });
+    a.appendChild(rn);a.appendChild(dl);row.appendChild(a);box.appendChild(row);
+  });
+}
+byId('adGrpForm').addEventListener('submit',async e=>{
+  e.preventDefault();const st=byId('adminStatus');st.textContent='';
+  const r=await aveliSupabase.rpc('admin_save_group',{p_id:null,p_name:byId('adGrpName').value,p_description:byId('adGrpDesc').value});
+  if(r.error){st.textContent=r.error.message;return}
+  byId('adGrpForm').reset();loadAdminGroups();
+});
+byId('adTabGrp').addEventListener('click',()=>showAdTab('grp'));
+async function loadMeter(){
+  const box=byId('dbMeter');if(!box)return;
+  const r=await aveliSupabase.from('profiles').select('bio,photo_path,gender,country,city,marital_status,interests,prompts,has_birthdate,verification_status').eq('user_id',currentUser.id).maybeSingle();
+  const p=r.data;if(!p){box.hidden=true;return}
+  const items=[['Add a profile photo',!!p.photo_path,'photos'],['Write a short bio',!!(p.bio&&p.bio.trim()),'profile'],['Choose your interests',(p.interests||[]).length>0,'profile'],['Answer a conversation starter',(p.prompts||[]).length>0,'profile'],['Add your city',!!p.city,'profile'],['Save your date of birth',!!p.has_birthdate,'profile'],['Pass the selfie check',p.verification_status==='approved','profile']];
+  const done=items.filter(x=>x[1]).length,pct=Math.round(done*100/items.length);
+  box.hidden=pct===100;if(pct===100)return;
+  byId('dbMeterPct').textContent=pct+'% complete';byId('dbMeterBar').style.width=pct+'%';
+  const todo=items.find(x=>!x[1]);const a=byId('dbMeterNext');a.textContent=todo[0]+' →';a.dataset.page=todo[2];a.setAttribute('href','#'+todo[2]);
+}
 </script>
 </body></html>
