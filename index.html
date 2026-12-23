@@ -115,7 +115,7 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 <header><div class="wrap nav">
 <a class="brand" href="#home" data-page="home"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 rx=%2240%22 fill=%22%23211033%22/%3E%3Cpath d=%22M100 154C80 137 43 111 43 77c0-34 43-47 57-14 14-33 57-20 57 14 0 34-37 60-57 77Z%22 fill=%22none%22 stroke=%22%23d3adff%22 stroke-width=%2210%22 stroke-linecap=%22round%22/%3E%3Ctext x=%22100%22 y=%22183%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2213%22 letter-spacing=%223%22 fill=%22white%22%3EAVELI%3C/text%3E%3C/svg%3E" alt="Aveli logo"><span>AVELI</span></a>
 <nav class="navlinks" id="navlinks" aria-label="Main navigation">
-<a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login" data-guest-only>Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#welcome" data-page="welcome" data-auth-only hidden>My Aveli</a><a href="#profile" data-page="profile" data-auth-only hidden>My profile</a><a href="#feed" data-page="feed" data-auth-only hidden>Feed</a><a href="#groups" data-page="groups" data-auth-only hidden>Groups</a><a href="#photos" data-page="photos" data-auth-only hidden>Photos</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages<span class="badge" id="navBadge" hidden></span></a><a href="#admin" data-page="admin" data-admin-only hidden>Admin</a><button type="button" class="themeBtn" id="themeBtn" aria-label="Switch to dark mode">🌙</button><button class="btn outline" id="signOutBtn" data-signout type="button" data-auth-only hidden>Log out</button>
+<a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login" data-guest-only>Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#welcome" data-page="welcome" data-auth-only hidden>My Aveli</a><a href="#profile" data-page="profile" data-auth-only hidden>My profile</a><a href="#feed" data-page="feed" data-auth-only hidden>Feed</a><a href="#groups" data-page="groups" data-auth-only hidden>Groups</a><a href="#events" data-page="events" data-auth-only hidden>Events</a><a href="#photos" data-page="photos" data-auth-only hidden>Photos</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages<span class="badge" id="navBadge" hidden></span></a><a href="#admin" data-page="admin" data-admin-only hidden>Admin</a><button type="button" class="themeBtn" id="themeBtn" aria-label="Switch to dark mode">🌙</button><button class="btn outline" id="signOutBtn" data-signout type="button" data-auth-only hidden>Log out</button>
 </nav><button class="hamb" id="hamb" aria-expanded="false" aria-controls="navlinks">Menu</button></div></header>
 <main>
 <div class="page active" id="home">
@@ -229,6 +229,17 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 <p><button class="btn" type="submit">Save profile</button></p><div id="profileStatus" role="status" aria-live="polite"></div></form></div>
 </div></section></div>
 
+<div class="page" id="events"><div class="pageTop"><div class="wrap"><div class="kicker">Events</div><h2>Meet up, online or in person.</h2><p>Join a hangout or host your own. For first meetings, choose a public place and tell a friend.</p></div></div><section class="section"><div class="wrap" style="max-width:760px">
+<div id="evGate" class="panel" hidden><h3>Events open after approval</h3><p class="muted" id="evGateText"></p><p><a class="btn" href="#profile" data-page="profile">Go to my profile</a></p></div>
+<p><button type="button" class="btn" id="evNew" hidden>+ Create an event</button></p>
+<form id="evForm" class="panel" hidden><div class="field"><label for="evTitle">Event title</label><input id="evTitle" maxlength="80" required></div>
+<div class="field"><label for="evDesc">What is it about? (optional)</label><textarea id="evDesc" maxlength="500" rows="3"></textarea></div>
+<div class="field"><label for="evWhere">Where (a place, or a link/app for online)</label><input id="evWhere" maxlength="100" required></div>
+<div class="field"><label><input type="checkbox" id="evOnline"> This is an online event</label></div>
+<div class="field"><label for="evWhen">Date and time</label><input type="datetime-local" id="evWhen" required></div>
+<p><button class="btn" type="submit">Publish event</button></p><p class="small" id="evMsg" role="status" aria-live="polite"></p></form>
+<div id="evList"></div><p id="evStatus" class="small" role="status" aria-live="polite"></p>
+</div></section></div>
 <div class="page" id="groups"><div class="pageTop"><div class="wrap"><div class="kicker">Groups</div><h2>Find your people.</h2><p>Join groups about the things you care about. Chat, share and support each other. Please be kind.</p></div></div><section class="section"><div class="wrap" style="max-width:760px">
 <div id="grpGate" class="panel" hidden><h3>Groups open after approval</h3><p class="muted" id="grpGateText"></p><p><a class="btn" href="#profile" data-page="profile">Go to my profile</a></p></div>
 <div id="grpList"></div>
@@ -361,7 +372,7 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 <footer><div class="wrap foot"><strong>AVELI</strong><span>LOVE • FRIENDSHIP • CONNECTIONS</span><span><a href="#contact" data-page="contact">Contact</a> · <a href="#legal" data-page="legal">Policies</a> · <a href="#safety" data-page="safety">Safety</a></span><a href="#home" data-page="home">Back to top ↑</a></div></footer>
 <script>
 const pages=[...document.querySelectorAll('.page')];
-const authPages=['messages','welcome','profile','photos','member','admin','feed','groups'];
+const authPages=['messages','welcome','profile','photos','member','admin','feed','groups','events'];
 let signedIn=false,appReady=false,currentUser=null,myProfile=null,myStatus='none',cameraStream=null,selfieBlob=null,discoverList=[],myHasDob=false,connMap={},connList=[],openChat=null,chatTimer=null,chatSig='',pendingOpenId=null,pendingTab=null,viewUserId=null,replyTo=null,isAdmin=false;
 function currentId(){const h=location.hash.slice(1);return h.split('&')[0].split('?')[0]}
 function showPage(id){
@@ -381,6 +392,7 @@ function showPage(id){
     if(id==='feed')loadFeed();
     if(id==='welcome')loadDashboard();
     if(id==='groups')loadGroups();
+    if(id==='events')loadEvents();
     if(id==='admin')loadAdmin();
     if(id==='member')loadMember();
     if(id==='profile')loadMyProfile();
@@ -1577,7 +1589,7 @@ async function loadAdminReports(){
       };
       bs.appendChild(actBtn('Dismiss','outline',()=>resolve('dismissed','none')));
       bs.appendChild(actBtn('Mark reviewed','outline',()=>resolve('reviewed','none')));
-      if(['photo','comment','post','postcomment','grouppost'].includes(x.target_type))bs.appendChild(actBtn('Remove '+(x.target_type==='postcomment'?'comment':x.target_type),'',async()=>{if(confirm('Remove this '+(x.target_type==='postcomment'?'comment':x.target_type)+'?'))await resolve('actioned','remove_content')}));
+      if(['photo','comment','post','postcomment','grouppost','event'].includes(x.target_type))bs.appendChild(actBtn('Remove '+(x.target_type==='postcomment'?'comment':x.target_type),'',async()=>{if(confirm('Remove this '+(x.target_type==='postcomment'?'comment':x.target_type)+'?'))await resolve('actioned','remove_content')}));
       if(x.reported_status!=='suspended'&&x.reported_id)bs.appendChild(actBtn('Suspend member','',async()=>{if(confirm('Suspend '+(x.reported_name||'this member')+'? They will lose access and be hidden.'))await resolve('actioned','suspend')}));
       card.appendChild(bs);
     }
@@ -2464,6 +2476,55 @@ function applyChatTheme(){
     const r=document.createElement('button');r.type='button';r.className='btn outline sm';r.textContent='Reset';
     r.addEventListener('click',()=>{try{localStorage.removeItem('aveliChatTheme_'+openChat.id)}catch(e){}applyChatTheme();box.hidden=true});
     box.appendChild(r);box.hidden=false;
+  });
+})();
+
+/* ===== Stage 18: Events ===== */
+async function loadEvents(){
+  const st=byId('evStatus'),gate=byId('evGate'),list=byId('evList');
+  if(!signedIn||!aveliSupabase||!currentUser)return;
+  st.textContent='Loading…';list.replaceChildren();
+  await refreshMyState();
+  if(myStatus!=='approved'||!myHasDob){
+    byId('evGateText').textContent=myStatus==='suspended'?'Your account is suspended.':myStatus!=='approved'?'Events open once your selfie check is approved.':'Events open once your date of birth is saved in My profile.';
+    gate.hidden=false;byId('evForm').hidden=true;byId('evNew').hidden=true;st.textContent='';return;
+  }
+  gate.hidden=true;byId('evNew').hidden=false;
+  const r=await aveliSupabase.rpc('list_events');
+  if(r.error){st.textContent='We could not load events: '+r.error.message;return}
+  const rows=r.data||[];st.textContent=rows.length?'':'No upcoming events yet. Be the first to create one!';
+  rows.forEach(e=>{
+    const c=document.createElement('div');c.className='card';c.style.marginBottom='14px';
+    const d=new Date(e.starts_at);
+    const when=document.createElement('p');when.className='kicker';when.style.margin='0 0 4px';
+    when.textContent=d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})+' · '+d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});
+    const h=document.createElement('h3');h.textContent=e.title;h.style.margin='0 0 6px';
+    const w=document.createElement('p');w.className='small muted';w.textContent=(e.is_online?'💻 Online: ':'📍 ')+e.location+' · hosted by '+(e.mine?'you':e.creator_name);
+    const t=document.createElement('p');t.textContent=e.description||'';t.style.whiteSpace='pre-wrap';t.style.overflowWrap='anywhere';
+    const g=document.createElement('p');g.className='small muted';g.textContent=e.going_count+(e.going_count===1?' person is going':' people are going');
+    const a=document.createElement('div');a.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center';
+    if(!e.mine){
+      const b=document.createElement('button');b.type='button';b.className=e.i_going?'btn outline sm':'btn sm';b.textContent=e.i_going?'✓ Going (tap to cancel)':"I'm going";
+      b.addEventListener('click',async()=>{const q=await aveliSupabase.rpc('rsvp_event',{p_event:e.id,p_going:!e.i_going});if(q.error){st.textContent=q.error.message;return}loadEvents()});
+      a.appendChild(b);
+      const rb=document.createElement('button');rb.type='button';rb.className='linkBtn';rb.style.color='#a02323';rb.textContent='Report';rb.addEventListener('click',()=>openReport('event',e.id,'this event'));a.appendChild(rb);
+    }else{
+      const db=document.createElement('button');db.type='button';db.className='btn outline sm';db.style.color='#a02323';db.textContent='Delete event';
+      db.addEventListener('click',async()=>{if(!confirm('Delete this event?'))return;const q=await aveliSupabase.rpc('delete_event',{p_event:e.id});if(q.error){st.textContent=q.error.message;return}loadEvents()});
+      a.appendChild(db);
+    }
+    [when,h,w,t,g,a].forEach(x=>c.appendChild(x));list.appendChild(c);
+  });
+}
+(function(){
+  const f=byId('evForm');if(!f)return;
+  byId('evNew').addEventListener('click',()=>{f.hidden=!f.hidden});
+  f.addEventListener('submit',async ev=>{
+    ev.preventDefault();const m=byId('evMsg');m.textContent='';
+    const when=byId('evWhen').value;if(!when){m.textContent='Please choose a date and time.';return}
+    const r=await aveliSupabase.rpc('create_event',{p_title:byId('evTitle').value,p_description:byId('evDesc').value,p_location:byId('evWhere').value,p_online:byId('evOnline').checked,p_starts:new Date(when).toISOString()});
+    if(r.error){m.textContent=r.error.message.includes('check constraint')?'Please check the title (3 to 80 characters) and place.':r.error.message;return}
+    f.reset();f.hidden=true;loadEvents();
   });
 })();
 </script>
