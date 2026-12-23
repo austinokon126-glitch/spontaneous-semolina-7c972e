@@ -69,6 +69,8 @@ html.tx-lg{font-size:118%}html.tx-xl{font-size:135%}
 .dbMeterBox{background:linear-gradient(135deg,#f3eaff,#ffe9ee);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:16px}.dbMeterBox[hidden]{display:none}html.dark .dbMeterBox{background:linear-gradient(135deg,#2a1d3d,#3a1d2c)}
 .lbWinner{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#fff4d6,#ffe1ea);border:1px solid #f0d28a;border-radius:20px;padding:16px;margin-bottom:16px}.lbWinImg{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #e9b949;flex:none;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;color:var(--purple);background:var(--lav)}html.dark .lbWinner{background:linear-gradient(135deg,#3a3012,#3a1d2c);border-color:#7a6320}
 @media(max-width:1320px){.navlinks{display:none;position:absolute;top:71px;left:0;right:0;padding:16px 20px;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:14px;max-height:calc(100vh - 80px);overflow-y:auto}.navlinks.open{display:flex}.hamb{display:block}html.dark .navlinks{background:#1a1226}.navlinks .themeBtn{align-self:flex-start}}
+.coinPill{border:1px solid #f0d28a;background:linear-gradient(135deg,#fff4d6,#ffe9c2);color:#6b4a00;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.9rem;cursor:pointer}.coinPill[hidden]{display:none}.coinRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.coinChip{display:inline-block;background:linear-gradient(135deg,#fff4d6,#ffe9c2);color:#6b4a00;border:1px solid #f0d28a;border-radius:999px;padding:5px 12px;font-weight:800;font-size:.85rem}.coinChip.alt{background:#f1e8ff;border-color:#d9c2ff;color:#5b1fa8}html.dark .coinPill,html.dark .coinChip{background:#3a3012;border-color:#7a6320;color:#ffe4a0}html.dark .coinChip.alt{background:#33205a;border-color:#5a3b99;color:#e2d2ff}
+.navRight{display:flex;align-items:center;gap:8px}.navRight .coinPill{padding:7px 12px}
 /*s15*/
 .dbBanner{display:flex;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#f3eaff,#ffe9ee);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:16px}
 .dbStats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.dbStat{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 6px;text-decoration:none;box-shadow:0 8px 22px #3a156a10}.dbStat b{font-size:1.9rem;color:var(--purple)}.dbStat span{font-size:.8rem;color:var(--muted);text-align:center}
@@ -120,7 +122,7 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 <a class="brand" href="#home" data-page="home"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 rx=%2240%22 fill=%22%23211033%22/%3E%3Cpath d=%22M100 154C80 137 43 111 43 77c0-34 43-47 57-14 14-33 57-20 57 14 0 34-37 60-57 77Z%22 fill=%22none%22 stroke=%22%23d3adff%22 stroke-width=%2210%22 stroke-linecap=%22round%22/%3E%3Ctext x=%22100%22 y=%22183%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2213%22 letter-spacing=%223%22 fill=%22white%22%3EAVELI%3C/text%3E%3C/svg%3E" alt="Aveli logo"><span>AVELI</span></a>
 <nav class="navlinks" id="navlinks" aria-label="Main navigation">
 <a href="#home" data-page="home">Home</a><a href="#about" data-page="about">About</a><a href="#discover" data-page="discover">Discover</a><a href="#safety" data-page="safety">Safety</a><a href="#faq" data-page="faq">FAQ</a><a href="#login" data-page="login" data-guest-only>Log in</a><a class="btn" href="#signup" data-page="signup" data-guest-only>Join Aveli</a><a href="#welcome" data-page="welcome" data-auth-only hidden>My Aveli</a><a href="#profile" data-page="profile" data-auth-only hidden>My profile</a><a href="#feed" data-page="feed" data-auth-only hidden>Feed</a><a href="#groups" data-page="groups" data-auth-only hidden>Groups</a><a href="#events" data-page="events" data-auth-only hidden>Events</a><a href="#leaderboard" data-page="leaderboard" data-auth-only hidden>Leaderboard</a><a href="#photos" data-page="photos" data-auth-only hidden>Photos</a><a href="#messages" data-page="messages" data-auth-only hidden>Messages<span class="badge" id="navBadge" hidden></span></a><a href="#admin" data-page="admin" data-admin-only hidden>Admin</a><button type="button" class="themeBtn" id="themeBtn" aria-label="Switch to dark mode">🌙</button><button class="btn outline" id="signOutBtn" data-signout type="button" data-auth-only hidden>Log out</button>
-</nav><button class="hamb" id="hamb" aria-expanded="false" aria-controls="navlinks">Menu</button></div></header>
+</nav><span class="navRight"><button type="button" class="coinPill" id="coinPill" hidden aria-label="My coins"></button><button class="hamb" id="hamb" aria-expanded="false" aria-controls="navlinks">Menu</button></span></div></header>
 <main>
 <div class="page active" id="home">
 <section class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">Love • Friendship • Connections</div><h1>A space for<br><em>meaningful connections.</em></h1><p>A welcoming online community being prepared for adults who want to meet, make friends and explore relationships with respect, dignity and inclusion at the heart of every connection.</p><div class="heroActions"><a class="btn light" href="#signup" data-page="signup">Create an account</a><a class="btn outline" href="#about" data-page="about">Discover Aveli</a></div></div><div class="heroLogo"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 rx=%2240%22 fill=%22%23211033%22/%3E%3Cpath d=%22M100 154C80 137 43 111 43 77c0-34 43-47 57-14 14-33 57-20 57 14 0 34-37 60-57 77Z%22 fill=%22none%22 stroke=%22%23d3adff%22 stroke-width=%2210%22 stroke-linecap=%22round%22/%3E%3Ctext x=%22100%22 y=%22183%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2213%22 letter-spacing=%223%22 fill=%22white%22%3EAVELI%3C/text%3E%3C/svg%3E" alt="Aveli logo and motto"></div></div></section>
@@ -190,7 +192,7 @@ html.rm *{animation:none!important;transition:none!important;scroll-behavior:aut
 <p class="small">This confirms a live person is using the camera. It is not a government age check.</p></div>
 <div class="tabs" role="tablist"><button type="button" class="tab active" id="pfTabOv" role="tab" aria-selected="true">Overview</button><button type="button" class="tab" id="pfTabPh" role="tab" aria-selected="false">My photos</button><button type="button" class="tab" id="pfTabEd" role="tab" aria-selected="false">Edit profile</button><button type="button" class="tab" id="pfTabFv" role="tab" aria-selected="false">Saved</button><button type="button" class="tab" id="pfTabLk" role="tab" aria-selected="false">Likes</button><button type="button" class="tab" id="pfTabVs" role="tab" aria-selected="false">Visitors</button><button type="button" class="tab" id="pfTabSf" role="tab" aria-selected="false">Safety</button><button type="button" class="tab" id="pfTabAc" role="tab" aria-selected="false">Account</button></div>
 <div class="panel" id="pfOverview">
-<div class="ovTop"><div id="ovPic" class="ovPic"></div><div><h3 id="ovName"></h3><p class="muted" id="ovMeta"></p><p class="small" id="ovVis"></p></div></div>
+<div class="ovTop"><div id="ovPic" class="ovPic"></div><div><h3 id="ovName"></h3><p class="muted" id="ovMeta"></p><p class="small" id="ovVis"></p><div id="ovCoins" class="coinRow" hidden></div></div></div>
 <dl class="ovList"><dt>Email</dt><dd id="ovEmail"></dd><dt>Looking for</dt><dd id="ovGoal"></dd><dt>Interests</dt><dd id="ovInt"></dd><dt>Interested in</dt><dd id="ovSeek"></dd><dt>About me</dt><dd id="ovBio"></dd><dt>Disabilities</dt><dd id="ovDis"></dd><dt>Selfie check</dt><dd id="ovVer"></dd></dl>
 <p><button class="btn" id="ovEdit" type="button">Edit profile</button> <button class="btn outline" id="ovPhotos" type="button" style="color:var(--purple)">My photos</button></p>
 </div>
@@ -412,6 +414,7 @@ function showPage(id){
     if(id==='groups')loadGroups();
     if(id==='events')loadEvents();
     if(id==='leaderboard')loadLeaderboard();
+    try{refreshCoins()}catch(e){}
     if(id==='admin')loadAdmin();
     if(id==='member')loadMember();
     if(id==='profile')loadMyProfile();
@@ -2419,6 +2422,7 @@ async function renderGame(){
   const box=byId('gamePanel');
   if(r.error){byId('chatStatus').textContent=r.error.message;stopGamePoll();box.hidden=true;return}
   const g=r.data,other=openChat.other_name||'your match';
+  if(g.kind==='tictactoe'&&g.state&&g.state.winner){try{refreshCoins()}catch(e){}}
   box.replaceChildren();
   const top=document.createElement('div');top.style.cssText='display:flex;justify-content:space-between;gap:8px;align-items:center';
   const title=document.createElement('strong');title.textContent=({thisorthat:'This or That',compat:'Compatibility test',tictactoe:'Tic-tac-toe'})[g.kind];top.appendChild(title);
@@ -2661,5 +2665,24 @@ async function loadLbList(){
 }
 ['week','last_week','coins'].forEach(k=>{byId('lbTab_'+k).addEventListener('click',()=>{lbScope=k;loadLbList()})});
 byId('lbDaily').addEventListener('click',async()=>{const q=await aveliSupabase.rpc('claim_daily');if(q.error){byId('lbStatus').textContent=q.error.message;return}loadLeaderboard()});
+
+/* ===== Stage 21: coin balance visible ===== */
+let walletCache=null;
+async function refreshCoins(){
+  const pill=byId('coinPill');if(!pill)return;
+  if(!signedIn||!aveliSupabase||!currentUser){pill.hidden=true;return}
+  try{
+    const w=await aveliSupabase.rpc('my_wallet');
+    if(w.error||!w.data||!w.data[0]){walletCache=null;byId('ovCoins').hidden=true;return}
+    walletCache=w.data[0];
+    pill.hidden=false;pill.textContent='🪙 '+walletCache.coins;pill.title='Your coins. Tap to open the leaderboard.';
+    const o=byId('ovCoins');o.hidden=false;
+    o.textContent='';
+    const a=document.createElement('span');a.className='coinChip';a.textContent='🪙 '+walletCache.coins+' coins';
+    const b=document.createElement('span');b.className='coinChip alt';b.textContent='🏆 '+walletCache.week_points+' points this week';
+    o.appendChild(a);o.appendChild(b);
+  }catch(e){}
+}
+byId('coinPill').addEventListener('click',()=>{if(typeof showPage==='function'){history.pushState(null,'','#leaderboard');showPage('leaderboard')}});
 </script>
 </body></html>
