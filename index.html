@@ -1780,7 +1780,7 @@ async function loadFeed(){
     gate.hidden=false;byId('feedCompose').hidden=true;st.textContent='';return;
   }
   gate.hidden=true;byId('feedCompose').hidden=false;
-  try{const mp=myProfile||{};const mu=await signedMap('profile-photos',[mp.photo_path]);const slot=byId('fbMeAv');slot.replaceChildren(avatarEl(mu[mp.photo_path]||null,mp.display_name||'Me','mini'))}catch(e){}
+  try{let mp=myProfile;if(!mp||!mp.display_name){const q=await aveliSupabase.from('profiles').select('display_name,photo_path').eq('user_id',currentUser.id).maybeSingle();mp=q.data||{}}const mu=await signedMap('profile-photos',[mp.photo_path]);const slot=byId('fbMeAv');slot.replaceChildren(avatarEl(mu[mp.photo_path]||null,mp.display_name||'Me','mini'))}catch(e){}
   const r=await aveliSupabase.rpc('post_feed',{p_author:null,p_limit:40});
   if(r.error){st.textContent='We could not load the feed: '+r.error.message;return}
   const rows=r.data||[];
